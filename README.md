@@ -1,6 +1,6 @@
-# PoE 시세 오버레이 (카카오 서버)
+# PoE 시세 오버레이
 
-패스 오브 엑자일 **카카오 서버**용 무료 시세 확인 도구입니다.
+패스 오브 엑자일 무료 시세 확인 도구입니다.
 게임에서 아이템에 마우스를 올리고 `Ctrl+D`를 누르면, 게임 화면 위에 시세 창이 뜹니다.
 
 ### [⬇ 최신 버전 받기](https://github.com/Sulhwa99/poe-price-overlay-releases/releases/latest)
