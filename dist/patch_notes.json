@@ -6,7 +6,7 @@
     "highlights": [
       {
         "badge": "✨ 새 기능",
-        "image_url": "",
+        "image_url": "https://raw.githubusercontent.com/Sulhwa99/poe-price-overlay-releases/main/dist/assets/patch_notes/poe2_rune_simulator.webp",
         "desc": "PoE 2를 시험 지원해요. 설정에서 게임 모드(자동 감지 / PoE 1 / PoE 2 (시험))를 고르면 PoE 2 아이템을 읽고 공식 거래소로 시세를 찾아 줘요.\n장비·젬·화폐·룬·경로석·고유 아이템 시세 창, 합산 옵션과 핵심 옵션(★) 자동 체크, 무기 DPS·기본 방어 수치 필터, 가상 룬·영혼 핵 시뮬레이터, 화폐 단건 조회 카드, PoE 2 맵 타이머를 쓸 수 있어요.\nPoE 2는 아직 시험 단계라 일부 아이템이나 검색 결과가 실제와 다를 수 있어요. 문제를 발견하면 시세 창의 신고 버튼으로 알려 주세요. PoE 2 1.0 개편 반영은 다음 업데이트에서 진행해요.\nPoE 2 고유 아이템·특수 옵션 자료는 poe2db.tw(CC BY-NC-SA 3.0)를 참고했어요."
       },
       {
