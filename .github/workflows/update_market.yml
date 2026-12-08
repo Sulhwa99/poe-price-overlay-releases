@@ -3,12 +3,13 @@
 # 운영·이전 절차: 원본 저장소 docs/시세-수집-운영.md
 #
 # 공개 저장소의 표준 러너는 무료·무제한이라 분(minutes) 걱정 없이 자주 돌릴 수 있다.
-# 컷오버 전에는 schedule을 켜지 않는다 (비공개 저장소의 같은 이름 워크플로가 같은 market-data 브랜치에 쓰고 있다).
+# 2026-12-09 컷오버 완료: 비공개 저장소의 같은 워크플로는 수동 전용으로 바꿨다. 이 파일이 정기 수집의 유일한 실행 주체다.
+# 주의: 깃허브 schedule은 "요청"일 뿐이라 실제 간격은 5~25시간이다 (더 자주 필요하면 외부에서 workflow_dispatch 호출).
 name: Update Faustus Market History
 
 on:
-  # schedule:
-  #   - cron: "12 * * * *"   # 컷오버 때 주석을 풀고, 비공개 저장소의 schedule과 공개 저장소 배포 단계를 끈다
+  schedule:
+    - cron: "12 * * * *"
   workflow_dispatch:
     inputs:
       backfill_hours:
