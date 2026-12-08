@@ -1,0 +1,96 @@
+# 파우스투스 화폐거래소 시계열 수집·요약 (공개 저장소 버전).
+# 원본 스크립트: Sulhwa99/poe-price-overlay(비공개) scripts/fetch_and_build.py — 이 저장소의 사본은 직접 고치지 말 것.
+# 운영·이전 절차: 원본 저장소 docs/시세-수집-운영.md
+#
+# 공개 저장소의 표준 러너는 무료·무제한이라 분(minutes) 걱정 없이 자주 돌릴 수 있다.
+# 컷오버 전에는 schedule을 켜지 않는다 (비공개 저장소의 같은 이름 워크플로가 같은 market-data 브랜치에 쓰고 있다).
+name: Update Faustus Market History
+
+on:
+  # schedule:
+  #   - cron: "12 * * * *"   # 컷오버 때 주석을 풀고, 비공개 저장소의 schedule과 공개 저장소 배포 단계를 끈다
+  workflow_dispatch:
+    inputs:
+      backfill_hours:
+        description: "누락 시간 최대 역수집 범위(시간)"
+        required: false
+        default: "168"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: market-history
+  cancel-in-progress: false
+
+jobs:
+  collect-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout source scripts
+        uses: actions/checkout@v7
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: Restore history DBs and previous summaries from market-data branch
+        run: |
+          mkdir -p data dist
+          if git fetch origin market-data --depth=1 2>/dev/null; then
+            # DB는 gzip(.db.gz)으로 저장한다 (PoE1 약 63MB는 깃허브 파일 경고 한도 50MB를 넘는다).
+            for f in history history_poe2; do
+              git show "origin/market-data:data/$f.db.gz" 2>/dev/null | gunzip > "data/$f.db" || rm -f "data/$f.db"
+            done
+            # 이번 수집이 실패해도 직전 정상 요약이 사라지지 않게 미리 복원한다.
+            for f in market_summary market_summary_poe2; do
+              git show "origin/market-data:dist/$f.json" > "dist/$f.json" 2>/dev/null || rm -f "dist/$f.json"
+            done
+          fi
+
+      - name: Collect snapshots and build market_summary.json
+        env:
+          POE_USER_AGENT: ${{ secrets.POE_USER_AGENT }}
+        run: |
+          python scripts/fetch_and_build.py \
+            --db data/history.db \
+            --out dist/market_summary.json \
+            --backfill-hours "${{ inputs.backfill_hours || '168' }}"
+
+      - name: Collect PoE2 snapshots and build market_summary_poe2.json
+        # PoE2 수집이 일시 실패해도(또는 품목이 너무 적어 저장을 건너뛰어도) PoE1 배포는 그대로 진행한다.
+        continue-on-error: true
+        env:
+          POE_USER_AGENT: ${{ secrets.POE_USER_AGENT }}
+        run: |
+          python scripts/fetch_and_build.py --game poe2 \
+            --db data/history_poe2.db \
+            --out dist/market_summary_poe2.json \
+            --backfill-hours "${{ inputs.backfill_hours || '168' }}"
+
+      - name: Publish DBs (gzip) and summaries to market-data branch (single commit)
+        env:
+          PUSH_URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
+        run: |
+          work=$(mktemp -d)
+          cd "$work"
+          git init -q
+          git checkout --orphan market-data
+          git remote add origin "$PUSH_URL"
+          mkdir -p data dist
+          cp "$GITHUB_WORKSPACE/dist/market_summary.json" dist/market_summary.json
+          gzip -9 -n -c "$GITHUB_WORKSPACE/data/history.db" > data/history.db.gz
+          if [ -f "$GITHUB_WORKSPACE/data/history_poe2.db" ]; then
+            gzip -9 -n -c "$GITHUB_WORKSPACE/data/history_poe2.db" > data/history_poe2.db.gz
+          fi
+          if [ -f "$GITHUB_WORKSPACE/dist/market_summary_poe2.json" ]; then
+            cp "$GITHUB_WORKSPACE/dist/market_summary_poe2.json" dist/market_summary_poe2.json
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data dist
+          git commit -q -m "chore: update market history ($(date -u +%Y-%m-%dT%H:%MZ))"
+          # 이력 누적 방지: 매 실행 단일 커밋(orphan)만 force push 한다.
+          git push --force origin market-data
