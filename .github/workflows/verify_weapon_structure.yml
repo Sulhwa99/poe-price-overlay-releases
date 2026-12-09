@@ -17,6 +17,10 @@ on:
         description: "무기 분류(쉼표 구분)"
         required: false
         default: "weapon.crossbow,weapon.onemace"
+      only_stat:
+        description: "옵션 id에 이 문자열이 든 것만 검색(비우면 미확인 옵션 전부). 예: 1967051901"
+        required: false
+        default: ""
       max_calls:
         description: "호스트당 최대 호출 수"
         required: false
@@ -42,8 +46,9 @@ jobs:
           LEAGUE: ${{ inputs.league || 'Standard' }}
           WEAPONS: ${{ inputs.weapons || 'weapon.crossbow,weapon.onemace' }}
           MAX_CALLS: ${{ inputs.max_calls || '60' }}
+          ONLY_STAT: ${{ inputs.only_stat || '' }}
         run: |
-          python scripts/weapon_curve/verify_structure.py --league "$LEAGUE" --weapons "$WEAPONS" --max-calls "$MAX_CALLS" --out-dir out
+          python scripts/weapon_curve/verify_structure.py --league "$LEAGUE" --weapons "$WEAPONS" --max-calls "$MAX_CALLS" --only-stat "$ONLY_STAT" --out-dir out
 
       - name: Publish summary
         if: always()

@@ -57,6 +57,17 @@ def clean(text):
     return BRACKET_RE.sub(r"\2", text) if isinstance(text, str) else text
 
 
+def line_text(x) -> str:
+    """옵션 문구 한 줄. 문자열이면 그대로, 객체(dict)면 text/name/mod/line 중 문자열 값을 쓴다."""
+    if isinstance(x, str):
+        return clean(x)
+    if isinstance(x, dict):
+        for k in ("text", "name", "mod", "line"):
+            if isinstance(x.get(k), str):
+                return clean(x[k])
+    return ""
+
+
 def parse_range(text) -> tuple[float, float] | None:
     """'49-197' → (49.0, 197.0). 단일 숫자면 같은 값 두 개."""
     if not isinstance(text, str):
@@ -127,8 +138,8 @@ def mod_lines(item: dict, stat_id: str) -> list[str]:
     for h in (((item or {}).get("extended") or {}).get("hashes") or {}).get(group) or []:
         if isinstance(h, list) and len(h) >= 2 and h[0] == stat_id and isinstance(h[1], list):
             for i in h[1]:
-                if isinstance(i, int) and not isinstance(i, bool) and 0 <= i < len(lines) and isinstance(lines[i], str):
-                    out.append(clean(lines[i]))
+                if isinstance(i, int) and not isinstance(i, bool) and 0 <= i < len(lines) and line_text(lines[i]):
+                    out.append(line_text(lines[i]))
     return out
 
 
@@ -306,7 +317,7 @@ def run_host(t, host, presets: dict, weapons: list[str], opts, rep: Report) -> N
                 rep.structure.append("속성 이름(첫 매물): " + ", ".join(
                     f"`{clean(pp.get('name'))}`" for pp in item0.get("properties") or [] if isinstance(pp, dict)))
                 rep.samples.append("옵션 문구 예(첫 매물 explicitMods 앞 3줄): " + " / ".join(
-                    clean(x) for x in (item0.get("explicitMods") or [])[:3] if isinstance(x, str)))
+                    line_text(x) for x in (item0.get("explicitMods") or [])[:3]))
                 for k, r in enumerate(results[:3]):
                     ex = ((r or {}).get("item") or {}).get("extended") or {}
                     rep.samples.append(f"extended 값 {k + 1}번째 매물: " + ", ".join(
@@ -320,7 +331,9 @@ def run_host(t, host, presets: dict, weapons: list[str], opts, rep: Report) -> N
             # 2-b. 옵션 id별 검색
             for s in w.get("chase_stats", []):
                 sid, mn = s["id"], s.get("min")
-                if s.get("status") == "verified" and mn is None and not opts.all_stats:
+                if opts.only_stat and opts.only_stat not in sid:
+                    continue
+                if s.get("status") == "verified" and mn is None and not opts.all_stats and not opts.only_stat:
                     rec.setdefault("skipped", []).append(f"`{sid}` {s['label']}")
                     continue
                 row = {"id": sid, "label": s["label"], "min": mn, "total": None, "fetched": 0, "present": 0,
@@ -345,8 +358,11 @@ def run_host(t, host, presets: dict, weapons: list[str], opts, rep: Report) -> N
                     ent = [h for h in (((it0.get("extended") or {}).get("hashes") or {}).get(grp) or [])
                            if isinstance(h, list) and h and h[0] == sid]
                     lines0 = it0.get(f"{grp}Mods") or []
-                    hash_samples.append(f"hashes 예 `{sid}`: 항목={ent}, {grp}Mods {len(lines0)}줄: " + " / ".join(
-                        clean(x) for x in lines0[:6] if isinstance(x, str)))
+                    texts = [line_text(x) for x in lines0[:6]]
+                    hash_samples.append(f"hashes 예 `{sid}`: 항목={ent}, {grp}Mods {len(lines0)}줄: " + " / ".join(texts))
+                    if lines0 and not any(texts):
+                        hash_samples.append(f"{grp}Mods 원본 형식: 자료형={sorted({type(x).__name__ for x in lines0})}, "
+                                            f"앞 2개={repr(lines0[:2])[:300]}")
                 if res2 and not row["present"]:
                     row["note"] = "매물에서 이 옵션을 못 찾음 (필드 구조 확인 필요)"
             # 3. pdps/edps 하한, 4. 제외 필터는 첫 무기에서만 (--extras 를 줬을 때)
@@ -491,6 +507,7 @@ def main(argv=None) -> int:
     ap.add_argument("--search-gap", type=float, default=5.0, help="검색 호출 사이 최소 간격(초)")
     ap.add_argument("--hosts", default=",".join(DEFAULT_HOSTS))
     ap.add_argument("--extras", action="store_true", help="pdps/edps 하한과 제외 필터 시험도 한다 (검색 9회 추가)")
+    ap.add_argument("--only-stat", default="", help="이 문자열이 id에 들어 있는 옵션만 검색한다 (확인된 옵션도 포함)")
     ap.add_argument("--all-stats", action="store_true", help="이미 확인된 옵션 id도 다시 검색한다")
     ap.add_argument("--pdps-min", type=int, default=300)
     ap.add_argument("--edps-min", type=int, default=150)
