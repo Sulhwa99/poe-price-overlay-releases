@@ -36,7 +36,7 @@ import test_poe2_trade_access as ta  # noqa: E402
 from presets import load_presets  # noqa: E402
 
 DEFAULT_HOSTS = ["https://www.pathofexile.com"]   # 수집 기본 호스트 (GGG). 카카오는 --hosts로 추가
-DEFAULT_WEAPONS = "weapon.bow,weapon.crossbow"
+DEFAULT_WEAPONS = "weapon.crossbow,weapon.onemace"
 STAT_GROUPS = ("explicit", "implicit", "fractured", "desecrated", "enchant", "crafted", "rune")
 # 속성 이름은 GGG 영문 응답 기준이다. 카카오(한국어) 응답은 이름이 달라 계산을 건너뛴다 (추측하지 않는다).
 PROP_PHYS = "Physical Damage"
@@ -280,6 +280,7 @@ def run_host(t, host, presets: dict, weapons: list[str], opts, rep: Report) -> N
         excl = exclusion_filter_ids(filters)
 
         first = True
+        hash_samples = rep.samples
         for cat in weapons:
             w = (presets.get("weapons") or {}).get(cat)
             rec = {"cat": cat, "label": (w or {}).get("label", "?"), "in_filters": cat in cat_ids if cat_ids else None,
@@ -319,6 +320,9 @@ def run_host(t, host, presets: dict, weapons: list[str], opts, rep: Report) -> N
             # 2-b. 옵션 id별 검색
             for s in w.get("chase_stats", []):
                 sid, mn = s["id"], s.get("min")
+                if s.get("status") == "verified" and mn is None and not opts.all_stats:
+                    rec.setdefault("skipped", []).append(f"`{sid}` {s['label']}")
+                    continue
                 row = {"id": sid, "label": s["label"], "min": mn, "total": None, "fetched": 0, "present": 0,
                        "values": [], "note": ""}
                 rec["stats"].append(row)
@@ -335,10 +339,18 @@ def run_host(t, host, presets: dict, weapons: list[str], opts, rep: Report) -> N
                     if stat_present(item, sid):
                         row["present"] += 1
                         row["values"] += [(a + b) / 2 for a, b in stat_values(item, sid)]
+                if res2 and len(hash_samples) < 10:
+                    it0 = (res2[0] or {}).get("item") or {}
+                    grp = sid.split(".", 1)[0]
+                    ent = [h for h in (((it0.get("extended") or {}).get("hashes") or {}).get(grp) or [])
+                           if isinstance(h, list) and h and h[0] == sid]
+                    lines0 = it0.get(f"{grp}Mods") or []
+                    hash_samples.append(f"hashes 예 `{sid}`: 항목={ent}, {grp}Mods {len(lines0)}줄: " + " / ".join(
+                        clean(x) for x in lines0[:6] if isinstance(x, str)))
                 if res2 and not row["present"]:
                     row["note"] = "매물에서 이 옵션을 못 찾음 (필드 구조 확인 필요)"
-            # 3. pdps/edps 하한, 4. 제외 필터는 첫 무기에서만
-            if first:
+            # 3. pdps/edps 하한, 4. 제외 필터는 첫 무기에서만 (--extras 를 줬을 때)
+            if first and opts.extras:
                 for key, floor in (("pdps", opts.pdps_min), ("edps", opts.edps_min)):
                     fr = {"key": key, "floor": floor, "total": None, "fetched": 0, "ok": 0, "values": [], "note": ""}
                     rep.floors.append(fr)
@@ -406,6 +418,8 @@ def render(host, rep: Report, league: str, max_calls: int) -> str:
             L.append("")
             continue
         L.append(f"- 기본 검색 총 {base['total']}건, 조회 {base['fetched']}건")
+        if w.get("skipped"):
+            L.append("- 이미 확인되어 건너뜀: " + ", ".join(w["skipped"]))
         L.append("")
         L.append("| 옵션 id | 문구 | 최소값 | 검색 총 건수 | 조회 | 옵션 확인 | 값 범위(10건) | 비고 |")
         L.append("|---|---|---|---|---|---|---|---|")
@@ -455,15 +469,13 @@ def render(host, rep: Report, league: str, max_calls: int) -> str:
     L.append("")
     L.append("## 속도 제한 헤더 (마지막 6회 호출)")
     L.append("")
-    L.append("| 단계 | 상태 | Ip-State | Retry-After |")
-    L.append("|---|---|---|---|")
+    L.append("| 단계 | 상태 | 규칙(Ip) | Ip-State | Retry-After |")
+    L.append("|---|---|---|---|---|")
     for r in host.rows[-6:]:
         v = r["rate"]
-        L.append(f"| {r['step']} | {r['status']} | {v['X-Rate-Limit-Ip-State'] or '-'} | {v['Retry-After'] or '-'} |")
+        L.append(f"| {r['step']} | {r['status']} | {v['X-Rate-Limit-Ip'] or '-'} | "
+                 f"{v['X-Rate-Limit-Ip-State'] or '-'} | {v['Retry-After'] or '-'} |")
     L.append("")
-    if host.rows:
-        L.append(f"- 규칙(Ip): `{host.rows[-1]['rate']['X-Rate-Limit-Ip'] or '-'}`")
-        L.append("")
     body = ta.mask("\n".join(L)) + "\n"
     if ta.MASK_HITS:
         body += f"\n> 경고: 출력 직전 검사에서 매물 id가 {ta.MASK_HITS}곳 섞여 있어 `***`로 가렸습니다.\n"
@@ -478,6 +490,8 @@ def main(argv=None) -> int:
     ap.add_argument("--delay", type=float, default=2.5, help="호출 사이 최소 대기(초)")
     ap.add_argument("--search-gap", type=float, default=5.0, help="검색 호출 사이 최소 간격(초)")
     ap.add_argument("--hosts", default=",".join(DEFAULT_HOSTS))
+    ap.add_argument("--extras", action="store_true", help="pdps/edps 하한과 제외 필터 시험도 한다 (검색 9회 추가)")
+    ap.add_argument("--all-stats", action="store_true", help="이미 확인된 옵션 id도 다시 검색한다")
     ap.add_argument("--pdps-min", type=int, default=300)
     ap.add_argument("--edps-min", type=int, default=150)
     ap.add_argument("--presets", default=os.path.join(HERE, "weapon_curve_presets.json"))
