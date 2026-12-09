@@ -146,6 +146,7 @@ class Tester:
             reason = f"{step}: 429 (Retry-After {row['rate']['Retry-After'] or '없음'})"
         elif status in (401, 403):
             reason = f"{step}: HTTP {status} ({'HTML 차단 화면' if 'html' in ctype.lower() else '접근 거부'})"
+            reason += " " + block_diag(resp_headers, raw)
         elif "text/html" in ctype.lower():
             reason = f"{step}: HTML 응답 (HTTP {status})"
         elif status is not None and status >= 500:
@@ -154,6 +155,14 @@ class Tester:
             host.stopped = reason
             raise HostStop(reason)
         return status, ctype, raw
+
+
+def block_diag(resp_headers, raw: bytes) -> str:
+    """차단(401/403) 원인 구분용: 서버·cf-ray·본문 앞부분(공백 정리, 160자). 쿠키 등 민감 헤더는 쓰지 않는다."""
+    h = resp_headers or {}
+    parts = [f"{k}={h.get(k)}" for k in ("Server", "CF-Ray", "CF-Mitigated", "Content-Type") if h.get(k)]
+    body = " ".join((raw or b"")[:600].decode("utf-8", "replace").split())[:160]
+    return "[" + ", ".join(parts) + (f"; 본문: {body}" if body else "") + "]"
 
 
 def display_path(path: str) -> str:
