@@ -58,11 +58,11 @@ def clean(text):
 
 
 def line_text(x) -> str:
-    """옵션 문구 한 줄. 문자열이면 그대로, 객체(dict)면 text/name/mod/line 중 문자열 값을 쓴다."""
+    """옵션 문구 한 줄. 문자열이면 그대로, 객체(dict)면 description(GGG 실측) 등 문자열 값을 쓴다."""
     if isinstance(x, str):
         return clean(x)
     if isinstance(x, dict):
-        for k in ("text", "name", "mod", "line"):
+        for k in ("description", "text", "name", "mod", "line"):
             if isinstance(x.get(k), str):
                 return clean(x[k])
     return ""
@@ -121,25 +121,47 @@ def dps_ratios(item: dict) -> dict | None:
 
 
 def stat_present(item: dict, stat_id: str) -> bool:
-    """매물이 이 옵션 id를 가졌는가: extended.hashes 또는 extended.mods의 magnitudes로 본다."""
-    ext = (item or {}).get("extended") or {}
-    for group in (ext.get("hashes") or {}).values():
+    """매물이 이 옵션을 가졌는가: extended.hashes에 같은 옵션(분류 무관)이 있거나 magnitudes로 값이 잡히면 참."""
+    hashes = ((item or {}).get("extended") or {}).get("hashes") or {}
+    for group in hashes.values():
         for h in group or []:
-            if isinstance(h, list) and h and h[0] == stat_id:
+            if isinstance(h, list) and h and isinstance(h[0], str) and _stat_num(h[0]) == _stat_num(stat_id):
                 return True
     return bool(stat_values(item, stat_id))
 
 
-def mod_lines(item: dict, stat_id: str) -> list[str]:
-    """extended.hashes가 가리키는 옵션 문구 줄 (explicitMods 등)."""
-    group = stat_id.split(".", 1)[0]
-    lines = (item or {}).get(f"{group}Mods") or []
+def _stat_num(stat_id: str) -> str:
+    return str(stat_id).split(".", 1)[-1]
+
+
+def mod_entries(item: dict, stat_id: str) -> list[dict]:
+    """extended.hashes가 가리키는 옵션 항목(dict). hashes의 두 번째 값은 <분류>Mods 목록의 줄 번호다.
+    분류(explicit/desecrated/fractured 등)가 달라도 숫자 부분이 같으면 같은 옵션으로 본다."""
     out = []
-    for h in (((item or {}).get("extended") or {}).get("hashes") or {}).get(group) or []:
-        if isinstance(h, list) and len(h) >= 2 and h[0] == stat_id and isinstance(h[1], list):
-            for i in h[1]:
-                if isinstance(i, int) and not isinstance(i, bool) and 0 <= i < len(lines) and line_text(lines[i]):
-                    out.append(line_text(lines[i]))
+    hashes = ((item or {}).get("extended") or {}).get("hashes") or {}
+    for grp, entries in hashes.items():
+        lines = (item or {}).get(f"{grp}Mods") or []
+        for h in entries or []:
+            if isinstance(h, list) and len(h) >= 2 and isinstance(h[0], str) and _stat_num(h[0]) == _stat_num(stat_id) \
+                    and isinstance(h[1], list):
+                for i in h[1]:
+                    if isinstance(i, int) and not isinstance(i, bool) and 0 <= i < len(lines) and isinstance(lines[i], dict):
+                        out.append(lines[i])
+    return out
+
+
+def mod_lines(item: dict, stat_id: str) -> list[str]:
+    """옵션 문구 줄 (굴린 값이 들어 있다. 예: '+3.5% to Critical Hit Chance')."""
+    return [t for t in (line_text(e) for e in mod_entries(item, stat_id)) if t]
+
+
+def mod_tiers(item: dict, stat_id: str) -> list[str]:
+    """옵션의 티어 표기(P5, S3 등). 접두는 P, 접미는 S로 시작한다."""
+    out = []
+    for e in mod_entries(item, stat_id):
+        for m in e.get("mods") or []:
+            if isinstance(m, dict) and isinstance(m.get("tier"), str):
+                out.append(m["tier"])
     return out
 
 
@@ -337,7 +359,7 @@ def run_host(t, host, presets: dict, weapons: list[str], opts, rep: Report) -> N
                     rec.setdefault("skipped", []).append(f"`{sid}` {s['label']}")
                     continue
                 row = {"id": sid, "label": s["label"], "min": mn, "total": None, "fetched": 0, "present": 0,
-                       "values": [], "note": ""}
+                       "values": [], "tiers": {}, "note": ""}
                 rec["stats"].append(row)
                 d2, ids2, st2, msg2 = _search(t, host, f"{cat} 옵션 {sid.split('.')[-1]}", league_q,
                                               build_query(cat, stats=[(sid, mn)]))
@@ -352,6 +374,8 @@ def run_host(t, host, presets: dict, weapons: list[str], opts, rep: Report) -> N
                     if stat_present(item, sid):
                         row["present"] += 1
                         row["values"] += [(a + b) / 2 for a, b in stat_values(item, sid)]
+                        for tr in mod_tiers(item, sid):
+                            row["tiers"][tr] = row["tiers"].get(tr, 0) + 1
                 if res2 and len(hash_samples) < 10:
                     it0 = (res2[0] or {}).get("item") or {}
                     grp = sid.split(".", 1)[0]
@@ -437,12 +461,13 @@ def render(host, rep: Report, league: str, max_calls: int) -> str:
         if w.get("skipped"):
             L.append("- 이미 확인되어 건너뜀: " + ", ".join(w["skipped"]))
         L.append("")
-        L.append("| 옵션 id | 문구 | 최소값 | 검색 총 건수 | 조회 | 옵션 확인 | 값 범위(10건) | 비고 |")
-        L.append("|---|---|---|---|---|---|---|---|")
+        L.append("| 옵션 id | 문구 | 최소값 | 검색 총 건수 | 조회 | 옵션 확인 | 값 범위(10건) | 티어(10건) | 비고 |")
+        L.append("|---|---|---|---|---|---|---|---|---|")
         for s in w["stats"]:
             L.append(f"| `{s['id']}` | {s['label']} | {'-' if s['min'] is None else s['min']} | "
                      f"{'-' if s['total'] is None else s['total']} | {s['fetched']} | {s['present']}/{s['fetched']} | "
-                     f"{span(s['values'])} | {s['note'] or '-'} |")
+                     f"{span(s['values'])} | "
+                     f"{', '.join(f'{k}×{v}' for k, v in sorted(s['tiers'].items())) or '-'} | {s['note'] or '-'} |")
         L.append("")
     if rep.floors:
         L.append("## pdps / edps 최소값 필터")
