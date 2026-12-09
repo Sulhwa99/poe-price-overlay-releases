@@ -16,7 +16,7 @@ on:
       weapons:
         description: "무기 분류(쉼표 구분)"
         required: false
-        default: "weapon.bow,weapon.crossbow"
+        default: "weapon.crossbow,weapon.onemace"
       max_calls:
         description: "호스트당 최대 호출 수"
         required: false
@@ -40,7 +40,7 @@ jobs:
           POE_UA_VERSION: collector-verify
           POE_UA_CONTACT: ${{ vars.POE_UA_CONTACT || 'https://github.com/Sulhwa99/poe-price-overlay-releases/issues' }}
           LEAGUE: ${{ inputs.league || 'Standard' }}
-          WEAPONS: ${{ inputs.weapons || 'weapon.bow,weapon.crossbow' }}
+          WEAPONS: ${{ inputs.weapons || 'weapon.crossbow,weapon.onemace' }}
           MAX_CALLS: ${{ inputs.max_calls || '60' }}
         run: |
           python scripts/weapon_curve/verify_structure.py --league "$LEAGUE" --weapons "$WEAPONS" --max-calls "$MAX_CALLS" --out-dir out
