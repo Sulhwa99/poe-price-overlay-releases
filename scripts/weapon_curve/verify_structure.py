@@ -127,22 +127,44 @@ def stat_present(item: dict, stat_id: str) -> bool:
         for h in group or []:
             if isinstance(h, list) and h and isinstance(h[0], str) and _stat_num(h[0]) == _stat_num(stat_id):
                 return True
-    return bool(stat_values(item, stat_id))
+    return bool(mod_entries(item, stat_id)) or bool(stat_values(item, stat_id))
 
 
 def _stat_num(stat_id: str) -> str:
     return str(stat_id).split(".", 1)[-1]
 
 
+_STAT_NUM_RE = re.compile(r"stat_(\d+)")
+
+
+def _stat_digits(text) -> str:
+    m = _STAT_NUM_RE.search(str(text or ""))
+    return m.group(1) if m else ""
+
+
 def mod_entries(item: dict, stat_id: str) -> list[dict]:
-    """extended.hashes가 가리키는 옵션 항목(dict). hashes의 두 번째 값은 <분류>Mods 목록의 줄 번호다.
-    분류(explicit/desecrated/fractured 등)가 달라도 숫자 부분이 같으면 같은 옵션으로 본다."""
+    """이 옵션에 해당하는 옵션 항목(dict). 각 항목이 가진 `hash`(예: stat.explicit.stat_518292764)의 숫자로 찾는다.
+    5차 실측: extended.hashes의 줄 번호는 <분류>Mods 목록의 위치와 맞지 않는 매물이 많아(10건 중 7건) 쓰지 않는다.
+    항목에 hash가 하나도 없을 때만 예전 방식(hashes 줄 번호)으로 찾는다. 분류(explicit/desecrated 등)는 가리지 않는다."""
+    want = _stat_digits(stat_id)
+    it = item or {}
     out = []
-    hashes = ((item or {}).get("extended") or {}).get("hashes") or {}
+    saw_hash = False
+    for key, lines in it.items():
+        if not (isinstance(key, str) and key.endswith("Mods") and isinstance(lines, list)):
+            continue
+        for e in lines:
+            if isinstance(e, dict) and e.get("hash"):
+                saw_hash = True
+                if _stat_digits(e.get("hash")) == want:
+                    out.append(e)
+    if out or saw_hash:
+        return out
+    hashes = (it.get("extended") or {}).get("hashes") or {}
     for grp, entries in hashes.items():
-        lines = (item or {}).get(f"{grp}Mods") or []
+        lines = it.get(f"{grp}Mods") or []
         for h in entries or []:
-            if isinstance(h, list) and len(h) >= 2 and isinstance(h[0], str) and _stat_num(h[0]) == _stat_num(stat_id) \
+            if isinstance(h, list) and len(h) >= 2 and isinstance(h[0], str) and _stat_digits(h[0]) == want \
                     and isinstance(h[1], list):
                 for i in h[1]:
                     if isinstance(i, int) and not isinstance(i, bool) and 0 <= i < len(lines) and isinstance(lines[i], dict):
@@ -385,7 +407,8 @@ def run_host(t, host, presets: dict, weapons: list[str], opts, rep: Report) -> N
                     picks = [f"{line_text(e)} [{', '.join(m.get('tier', '?') for m in e.get('mods') or [] if isinstance(m, dict))}]"
                              for e in mod_entries(item, sid)]
                     cnts = {g: len(item.get(f"{g}Mods") or []) for g in hs}
-                    hash_samples.append(f"선택 진단 `{sid}` {n}번째: hashes={ent}, 줄 수={cnts}, 집은 줄={picks}")
+                    hl = [(_stat_digits(e.get("hash")) or "-") for e in (item.get("explicitMods") or []) if isinstance(e, dict)]
+                    hash_samples.append(f"선택 진단 `{sid}` {n}번째: hashes={ent}, 줄 수={cnts}, 줄별 hash={hl}, 집은 줄={picks}")
                 if res2 and len(hash_samples) < 40:
                     it0 = (res2[0] or {}).get("item") or {}
                     grp = sid.split(".", 1)[0]
