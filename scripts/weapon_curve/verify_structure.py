@@ -376,7 +376,17 @@ def run_host(t, host, presets: dict, weapons: list[str], opts, rep: Report) -> N
                         row["values"] += [(a + b) / 2 for a, b in stat_values(item, sid)]
                         for tr in mod_tiers(item, sid):
                             row["tiers"][tr] = row["tiers"].get(tr, 0) + 1
-                if res2 and len(hash_samples) < 10:
+                for n, r in enumerate(res2, 1):
+                    item = (r or {}).get("item") or {}
+                    hs = (item.get("extended") or {}).get("hashes") or {}
+                    ent = {g: [h for h in (v or []) if isinstance(h, list) and h and _stat_num(str(h[0])) == _stat_num(sid)]
+                           for g, v in hs.items()}
+                    ent = {g: v for g, v in ent.items() if v}
+                    picks = [f"{line_text(e)} [{', '.join(m.get('tier', '?') for m in e.get('mods') or [] if isinstance(m, dict))}]"
+                             for e in mod_entries(item, sid)]
+                    cnts = {g: len(item.get(f"{g}Mods") or []) for g in hs}
+                    hash_samples.append(f"선택 진단 `{sid}` {n}번째: hashes={ent}, 줄 수={cnts}, 집은 줄={picks}")
+                if res2 and len(hash_samples) < 40:
                     it0 = (res2[0] or {}).get("item") or {}
                     grp = sid.split(".", 1)[0]
                     ent = [h for h in (((it0.get("extended") or {}).get("hashes") or {}).get(grp) or [])
