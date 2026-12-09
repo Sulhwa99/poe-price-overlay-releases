@@ -1,0 +1,44 @@
+name: Test PoE2 Trade Access
+
+# 1회용 접속 시험 (설계서 "PoE2 무기 DPS-가격 곡선" 게이트 A).
+# 수동 실행 전용이다. 예약 실행(schedule/cron)을 넣지 않는다.
+# 공개 저장소(Sulhwa99/poe-price-overlay-releases)에 같은 경로로 복사해 실행한다 (docs/시세-수집-운영.md §5).
+# 결과는 실행 화면의 요약(Summary)에 표로 나온다. 로그와 요약은 공개되므로 판매자 정보는 출력하지 않는다.
+on:
+  workflow_dispatch:
+    inputs:
+      league:
+        description: "리그 이름"
+        required: false
+        default: "Standard"
+      max_calls:
+        description: "호스트당 최대 호출 수"
+        required: false
+        default: "20"
+
+jobs:
+  trade-access:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: Run access test
+        env:
+          # User-Agent에 실리는 공개 값이다 (비밀 아님). 저장소 변수가 없으면 프로젝트 주소를 쓴다.
+          POE_UA_VERSION: collector-test
+          POE_UA_CONTACT: ${{ vars.POE_UA_CONTACT || 'https://github.com/Sulhwa99/poe-price-overlay-releases/issues' }}
+          LEAGUE: ${{ inputs.league || 'Standard' }}
+          MAX_CALLS: ${{ inputs.max_calls || '20' }}
+        run: |
+          python scripts/test_poe2_trade_access.py --league "$LEAGUE" --max-calls "$MAX_CALLS" --out-dir out
+
+      - name: Publish summary
+        if: always()
+        run: |
+          if [ -f out/summary.md ]; then cat out/summary.md >> "$GITHUB_STEP_SUMMARY"; fi
