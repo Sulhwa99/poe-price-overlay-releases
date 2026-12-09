@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import re
 import sys
 import time
 import urllib.parse
@@ -35,17 +36,27 @@ import test_poe2_trade_access as ta  # noqa: E402
 from presets import load_presets  # noqa: E402
 
 DEFAULT_HOSTS = ["https://www.pathofexile.com"]   # 수집 기본 호스트 (GGG). 카카오는 --hosts로 추가
-DEFAULT_WEAPONS = "weapon.bow,weapon.crossbow,weapon.onemace"
+DEFAULT_WEAPONS = "weapon.bow,weapon.crossbow"
 STAT_GROUPS = ("explicit", "implicit", "fractured", "desecrated", "enchant", "crafted", "rune")
 # 속성 이름은 GGG 영문 응답 기준이다. 카카오(한국어) 응답은 이름이 달라 계산을 건너뛴다 (추측하지 않는다).
 PROP_PHYS = "Physical Damage"
 PROP_ELE = "Elemental Damage"
 PROP_APS = "Attacks per Second"
+SEARCH_GAP = 5.0            # 검색 호출 사이 최소 간격(초). 거래소 규칙 중 15회/60초에 걸리지 않게 한다.
+EXCL_FLOORS = (600, 1000, 1500)   # 제외 필터 시험용 pdps 하한 후보 (총 건수가 1만 건 미만이 되는 첫 값)
+_LAST_SEARCH = [0.0]
+BRACKET_RE = re.compile(r"\[([^\]|]*\|)?([^\]]*)\]")
+NUM_RE = re.compile(r"-?\d+(?:\.\d+)?")
 
 
 # ---------------------------------------------------------------------------
 # 응답 해석 (순수 함수 — core/tests/test_weapon_curve_verify.py가 시험한다)
 # ---------------------------------------------------------------------------
+def clean(text):
+    """'[Physical|Physical] Damage' 같은 표시 표기를 화면 글자로 바꾼다."""
+    return BRACKET_RE.sub(r"\2", text) if isinstance(text, str) else text
+
+
 def parse_range(text) -> tuple[float, float] | None:
     """'49-197' → (49.0, 197.0). 단일 숫자면 같은 값 두 개."""
     if not isinstance(text, str):
@@ -64,7 +75,7 @@ def parse_range(text) -> tuple[float, float] | None:
 def _prop_values(item: dict, name: str) -> list[tuple[float, float]]:
     out = []
     for p in (item or {}).get("properties") or []:
-        if isinstance(p, dict) and p.get("name") == name:
+        if isinstance(p, dict) and clean(p.get("name")) == name:
             for v in p.get("values") or []:
                 if isinstance(v, list) and v:
                     r = parse_range(v[0])
@@ -108,8 +119,21 @@ def stat_present(item: dict, stat_id: str) -> bool:
     return bool(stat_values(item, stat_id))
 
 
+def mod_lines(item: dict, stat_id: str) -> list[str]:
+    """extended.hashes가 가리키는 옵션 문구 줄 (explicitMods 등)."""
+    group = stat_id.split(".", 1)[0]
+    lines = (item or {}).get(f"{group}Mods") or []
+    out = []
+    for h in (((item or {}).get("extended") or {}).get("hashes") or {}).get(group) or []:
+        if isinstance(h, list) and len(h) >= 2 and h[0] == stat_id and isinstance(h[1], list):
+            for i in h[1]:
+                if isinstance(i, int) and not isinstance(i, bool) and 0 <= i < len(lines) and isinstance(lines[i], str):
+                    out.append(clean(lines[i]))
+    return out
+
+
 def stat_values(item: dict, stat_id: str) -> list[tuple[float, float]]:
-    """extended.mods.<분류>[].magnitudes 중 hash가 stat_id인 (min, max) 목록."""
+    """옵션 값 (min, max) 목록. extended.mods의 magnitudes가 있으면 그것을, 없으면 옵션 문구의 첫 숫자를 쓴다."""
     out = []
     mods = ((item or {}).get("extended") or {}).get("mods") or {}
     for g in STAT_GROUPS:
@@ -120,6 +144,11 @@ def stat_values(item: dict, stat_id: str) -> list[tuple[float, float]]:
                         out.append((float(mag.get("min")), float(mag.get("max"))))
                     except (TypeError, ValueError):
                         pass
+    if not out:
+        for line in mod_lines(item, stat_id):
+            m = NUM_RE.search(line)
+            if m:
+                out.append((float(m.group()), float(m.group())))
     return out
 
 
@@ -210,9 +239,15 @@ class Report:
         self.exclusions: list[dict] = []
         self.structure: list[str] = []
         self.dps_ratio: list[dict] = []
+        self.samples: list[str] = []
+        self.excl_base: dict = {}
 
 
 def _search(t, host, step, league_q, query):
+    wait = SEARCH_GAP - (time.monotonic() - _LAST_SEARCH[0])
+    if wait > 0:
+        time.sleep(wait)
+    _LAST_SEARCH[0] = time.monotonic()
     status, _c, raw = t.call(host, step, "POST", f"/api/trade2/search/poe2/{league_q}", query)
     data = ta.parse_json(raw) if status == 200 else None
     if not isinstance(data, dict) or not data.get("id"):
@@ -267,6 +302,14 @@ def run_host(t, host, presets: dict, weapons: list[str], opts, rep: Report) -> N
                 rep.structure.append("item 키: " + ", ".join(sorted(k for k in item0 if k not in ("id",))))
                 rep.structure.append("item.extended 키: " + ", ".join(sorted(ext0)))
                 rep.structure.append("listing 키: " + ", ".join(sorted(k for k in lst0 if k not in ("account", "whisper", "whisper_token"))))
+                rep.structure.append("속성 이름(첫 매물): " + ", ".join(
+                    f"`{clean(pp.get('name'))}`" for pp in item0.get("properties") or [] if isinstance(pp, dict)))
+                rep.samples.append("옵션 문구 예(첫 매물 explicitMods 앞 3줄): " + " / ".join(
+                    clean(x) for x in (item0.get("explicitMods") or [])[:3] if isinstance(x, str)))
+                for k, r in enumerate(results[:3]):
+                    ex = ((r or {}).get("item") or {}).get("extended") or {}
+                    rep.samples.append(f"extended 값 {k + 1}번째 매물: " + ", ".join(
+                        f"{kk}={ex.get(kk)}" for kk in ("dps", "dps_aug", "pdps", "pdps_aug", "edps") if kk in ex))
                 ages = [age_minutes(r, now) for r in results]
                 rep.structure.append("등록 후 경과(분) 범위(가격 낮은 순 10건): " + span(ages))
                 for r in results:
@@ -310,15 +353,28 @@ def run_host(t, host, presets: dict, weapons: list[str], opts, rep: Report) -> N
                     fr["fetched"] = len(res3)
                     fr["values"] = vals
                     fr["ok"] = sum(1 for v in vals if v is not None and v >= floor)
-                for fid in excl:
-                    ex = {"id": fid, "total": None, "base_total": rec["base"]["total"], "note": ""}
-                    rep.exclusions.append(ex)
-                    d4, _i4, st4, msg4 = _search(t, host, f"{cat} 제외 {fid}", league_q,
-                                                 build_query(cat, misc={fid: {"option": "false"}}))
-                    if d4:
-                        ex["total"] = d4.get("total")
-                    else:
-                        ex["note"] = f"검색 실패 HTTP {st4} {msg4}".strip()
+                # 총 건수가 1만 건 상한이면 비교가 안 되므로, 1만 건 미만이 되는 pdps 하한을 찾아서 쓴다.
+                base_eq = None
+                for floor in EXCL_FLOORS:
+                    dN, _iN, stN, msgN = _search(t, host, f"{cat} 제외 시험 기준 pdps≥{floor}", league_q,
+                                                 build_query(cat, equip={"pdps": {"min": floor}}))
+                    if dN and isinstance(dN.get("total"), int) and dN["total"] < 10000:
+                        base_eq = (floor, dN["total"])
+                        break
+                if base_eq:
+                    rep.excl_base = {"floor": base_eq[0], "total": base_eq[1]}
+                    for fid in excl:
+                        ex = {"id": fid, "any": base_eq[1], "false": None, "true": None, "note": ""}
+                        rep.exclusions.append(ex)
+                        for opt in ("false", "true"):
+                            dX, _iX, stX, msgX = _search(t, host, f"{cat} {fid}={opt}", league_q,
+                                                         build_query(cat, equip={"pdps": {"min": base_eq[0]}},
+                                                                     misc={fid: {"option": opt}}))
+                            if dX:
+                                ex[opt] = dX.get("total")
+                            else:
+                                ex["note"] = f"검색 실패 HTTP {stX} {msgX}".strip()
+                                break
             first = False
     except ta.HostStop:
         pass
@@ -369,16 +425,24 @@ def render(host, rep: Report, league: str, max_calls: int) -> str:
                      f"{f['ok']}/{f['fetched']} | {vals or '-'} | {f['note'] or '-'} |")
         L.append("")
     if rep.exclusions:
-        L.append("## 제외 필터 (옵션 `false`)")
+        L.append(f"## 제외 필터 (pdps ≥ {rep.excl_base['floor']} 으로 좁힌 검색, 전체 {rep.excl_base['total']}건 기준)")
         L.append("")
-        L.append("| 필터 | 제외 전 총 건수 | 제외 후 총 건수 | 비고 |")
-        L.append("|---|---|---|---|")
+        L.append("| 필터 | 전체 | 옵션 false(제외) | 옵션 true(해당만) | false+true | 비고 |")
+        L.append("|---|---|---|---|---|---|")
         for e in rep.exclusions:
-            L.append(f"| `{e['id']}` | {e['base_total']} | {'-' if e['total'] is None else e['total']} | {e['note'] or '-'} |")
+            f, tr = e["false"], e["true"]
+            tot = "-" if f is None or tr is None else f + tr
+            L.append(f"| `{e['id']}` | {e['any']} | {'-' if f is None else f} | {'-' if tr is None else tr} | {tot} | {e['note'] or '-'} |")
+        L.append("")
+    elif rep.floors:
+        L.append("## 제외 필터")
+        L.append("")
+        L.append("- 1만 건 미만이 되는 pdps 하한을 찾지 못해 시험하지 못함")
         L.append("")
     L.append("## 매물 응답 구조")
     L.append("")
     L += [f"- {x}" for x in rep.structure] or ["- (매물을 받지 못함)"]
+    L += [f"- {x}" for x in rep.samples]
     L.append("")
     L.append("## DPS 숫자와 속성 계산값의 비 (1.0이면 속성만으로 설명됨 = 치명타 미반영)")
     L.append("")
@@ -389,6 +453,17 @@ def render(host, rep: Report, league: str, max_calls: int) -> str:
     else:
         L.append("- 계산 못 함 (속성 이름이 영문 기준과 다름. GGG 호스트에서만 계산)")
     L.append("")
+    L.append("## 속도 제한 헤더 (마지막 6회 호출)")
+    L.append("")
+    L.append("| 단계 | 상태 | Ip-State | Retry-After |")
+    L.append("|---|---|---|---|")
+    for r in host.rows[-6:]:
+        v = r["rate"]
+        L.append(f"| {r['step']} | {r['status']} | {v['X-Rate-Limit-Ip-State'] or '-'} | {v['Retry-After'] or '-'} |")
+    L.append("")
+    if host.rows:
+        L.append(f"- 규칙(Ip): `{host.rows[-1]['rate']['X-Rate-Limit-Ip'] or '-'}`")
+        L.append("")
     body = ta.mask("\n".join(L)) + "\n"
     if ta.MASK_HITS:
         body += f"\n> 경고: 출력 직전 검사에서 매물 id가 {ta.MASK_HITS}곳 섞여 있어 `***`로 가렸습니다.\n"
@@ -401,6 +476,7 @@ def main(argv=None) -> int:
     ap.add_argument("--weapons", default=DEFAULT_WEAPONS, help="프리셋의 무기 분류(쉼표 구분)")
     ap.add_argument("--max-calls", type=int, default=60, help="호스트당 최대 호출 수")
     ap.add_argument("--delay", type=float, default=2.5, help="호출 사이 최소 대기(초)")
+    ap.add_argument("--search-gap", type=float, default=5.0, help="검색 호출 사이 최소 간격(초)")
     ap.add_argument("--hosts", default=",".join(DEFAULT_HOSTS))
     ap.add_argument("--pdps-min", type=int, default=300)
     ap.add_argument("--edps-min", type=int, default=150)
@@ -408,6 +484,8 @@ def main(argv=None) -> int:
     ap.add_argument("--out-dir", default="out")
     args = ap.parse_args(argv)
 
+    global SEARCH_GAP
+    SEARCH_GAP = max(0.0, args.search_gap)
     presets = load_presets(args.presets)
     weapons = [w.strip() for w in args.weapons.split(",") if w.strip()]
     t = ta.Tester(args.league, max(1, args.max_calls), max(0.0, args.delay), ta.user_agent(), [])
