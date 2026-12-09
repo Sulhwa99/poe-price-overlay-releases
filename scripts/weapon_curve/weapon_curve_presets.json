@@ -36,10 +36,10 @@
       "chase_stats": [
         {"id": "explicit.stat_1202301673", "label": "모든 투사체 스킬 레벨 #", "status": "verified"},
         {"id": "explicit.stat_518292764", "label": "치명타 확률 #%", "status": "verified"},
-        {"id": "explicit.stat_2694482655", "label": "치명타 피해 보너스 #%", "status": "candidate"},
-        {"id": "explicit.stat_210067635", "label": "공격 속도 #% 증가(특정)", "status": "candidate"},
+        {"id": "explicit.stat_2694482655", "label": "치명타 피해 보너스 #%", "status": "verified"},
+        {"id": "explicit.stat_210067635", "label": "공격 속도 #% 증가(특정)", "status": "verified"},
         {"id": "explicit.stat_1967051901", "label": "볼트 1개 추가 장전", "status": "verified", "min": 2},
-        {"id": "explicit.stat_3192728503", "label": "석궁 재장전 속도 #% 증가", "status": "candidate"}
+        {"id": "explicit.stat_710476746", "label": "재장전 속도 #% 증가", "status": "candidate"}
       ],
       "bands": {"top_pct": 1, "upper_pct": 10, "dense_pct": 50},
       "limits": {"top": 50, "upper_per_band": 35, "dense_base": 15, "dense_slice": 15, "pool_max": 500, "fetch_window": 20},
@@ -52,10 +52,10 @@
       "enabled": false,
       "metric": "dps",
       "chase_stats": [
-        {"id": "explicit.stat_9187492", "label": "모든 근접 스킬 레벨 #", "status": "candidate"},
-        {"id": "explicit.stat_518292764", "label": "치명타 확률 #%", "status": "candidate"},
-        {"id": "explicit.stat_2694482655", "label": "치명타 피해 보너스 #%", "status": "candidate"},
-        {"id": "explicit.stat_210067635", "label": "공격 속도 #% 증가(특정)", "status": "candidate"}
+        {"id": "explicit.stat_9187492", "label": "모든 근접 스킬 레벨 #", "status": "verified"},
+        {"id": "explicit.stat_518292764", "label": "치명타 확률 #%", "status": "verified"},
+        {"id": "explicit.stat_2694482655", "label": "치명타 피해 보너스 #%", "status": "verified"},
+        {"id": "explicit.stat_210067635", "label": "공격 속도 #% 증가(특정)", "status": "verified"}
       ],
       "bands": {"top_pct": 1, "upper_pct": 10, "dense_pct": 50},
       "limits": {"top": 50, "upper_per_band": 35, "dense_base": 15, "dense_slice": 15, "pool_max": 500, "fetch_window": 20},
