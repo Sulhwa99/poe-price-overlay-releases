@@ -33,6 +33,8 @@ RATE_HEADERS = ["X-Rate-Limit-Rules", "X-Rate-Limit-Ip", "X-Rate-Limit-Ip-State"
 STATIC_PATHS = ["data/static", "data/stats", "data/items"]
 WINDOWS = [(0, 10), (40, 50), (90, 100)]  # 검색 결과 id 중 조회할 구간 (깊이별)
 DPS_KEYS = ["dps", "pdps", "edps"]
+MIX_WINDOWS = [(0, 10), (90, 100)]  # DPS 하한 필터를 건 통화 혼합 시험에서 조회할 구간
+DEFAULT_MIX_DPS = "400,800"          # 가격 바닥(1 ex)을 벗어난 구간에서 통화가 섞이는지 보기 위한 DPS 하한
 REQUEST_TIMEOUT = 30
 MIN_SECRET_LEN = 8  # 이보다 짧은 문자열은 id로 보지 않는다 (마스킹 오탐 방지)
 
@@ -81,6 +83,7 @@ class Host:
         self.windows: list[dict] = []       # 통화 혼합 구간 기록
         self.dps_field: dict[str, str] = {}  # DPS 키 → 값이 있던 위치 (또는 '없음')
         self.dps_tests: list[dict] = []     # DPS 정렬 후보 기록
+        self.mix: list[dict] = []           # DPS 하한 필터를 건 통화 혼합 기록
         self.search_total: int | None = None
         self.search_ids = 0
         self.stopped = ""                   # 중단 사유 (비어 있으면 끝까지 진행)
@@ -91,7 +94,8 @@ class Host:
 
 
 class Tester:
-    def __init__(self, league: str, max_calls: int, delay: float, ua: str) -> None:
+    def __init__(self, league: str, max_calls: int, delay: float, ua: str, mix_dps: list[int] | None = None) -> None:
+        self.mix_dps = mix_dps or []
         self.league = league
         self.max_calls = max_calls
         self.delay = delay
@@ -224,12 +228,16 @@ def is_descending(values: list) -> str:
 # ---------------------------------------------------------------------------
 # 시험 본문
 # ---------------------------------------------------------------------------
-def base_query(sort: dict | None = None) -> dict:
-    """활, 즉시 구매, 가격 필터 없음. 형식은 앱의 build_poe2_query()와 같다."""
+def base_query(sort: dict | None = None, dps_min: int | None = None) -> dict:
+    """활, 즉시 구매, 가격 필터 없음. 형식은 앱의 build_poe2_query()와 같다.
+    dps_min이 있으면 장비 필터(equipment_filters)의 dps 하한을 건다."""
+    filters: dict = {"type_filters": {"filters": {"category": {"option": "weapon.bow"}}}}
+    if dps_min:
+        filters["equipment_filters"] = {"filters": {"dps": {"min": dps_min}}}
     return {
         "query": {
             "status": {"option": "securable"},
-            "filters": {"type_filters": {"filters": {"category": {"option": "weapon.bow"}}}},
+            "filters": filters,
             "stats": [{"type": "and", "filters": []}],
         },
         "sort": sort or {"price": "asc"},
@@ -308,6 +316,28 @@ def run_host(t: Tester, host: Host) -> None:
             else:
                 rec["verdict"] = f"HTTP {status}"
             host.dps_tests.append(rec)
+
+        # E. 통화 혼합 (DPS 하한 필터): 맨 앞 100건이 전부 1 ex 바닥값이면 혼합 여부를 알 수 없으므로,
+        #    DPS 하한을 걸어 가격대가 높은 구간에서 다시 본다.
+        for dmin in t.mix_dps:
+            status, _c, raw = t.call(host, f"검색(DPS≥{dmin}, 가격↑)", "POST", f"/api/trade2/search/poe2/{league_q}",
+                                     base_query(dps_min=dmin))
+            data = parse_json(raw) if status == 200 else None
+            rec = {"dps_min": dmin, "total": None, "windows": []}
+            if isinstance(data, dict) and data.get("id"):
+                mids = [i for i in (data.get("result") or []) if isinstance(i, str)]
+                remember_ids(mids)
+                rec["total"] = data.get("total")
+                for a, b in MIX_WINDOWS:
+                    chunk = mids[a:b]
+                    if not chunk:
+                        rec["windows"].append({"range": f"[{a}:{b}]", "items": None})
+                        continue
+                    results = fetch_window(t, host, f"조회 (DPS≥{dmin}) [{a}:{b}]", chunk, str(data["id"]))
+                    rec["windows"].append({"range": f"[{a}:{b}]", "items": [price_of(r) for r in results]})
+            else:
+                rec["error"] = f"HTTP {status}"
+            host.mix.append(rec)
     except HostStop:
         pass  # 사유는 host.stopped에 기록되어 있다
 
@@ -357,7 +387,8 @@ def render(hosts: list[Host], league: str, max_calls: int) -> str:
                          f"{v['X-Rate-Limit-Ip-State'] or '-'} | {v['Retry-After'] or '-'} |")
         L.append("")
         if h.search_total is not None:
-            L.append(f"검색 결과: 총 {h.search_total}건, 받은 id {h.search_ids}개")
+            cap = " (거래소 표시 상한 10000건에 걸린 값일 수 있음)" if isinstance(h.search_total, int) and h.search_total >= 10000 else ""
+            L.append(f"검색 결과: 총 {h.search_total}건{cap}, 받은 id {h.search_ids}개")
             L.append("")
         if h.windows:
             L.append("### 통화 혼합 (가격 필터 없음, 가격 오름차순, 구간별 정렬 순서대로)")
@@ -379,6 +410,19 @@ def render(hosts: list[Host], league: str, max_calls: int) -> str:
             for d in h.dps_tests:
                 L.append(f"| `{d['key']}` | {d['status']} | {d['verdict']} | {d['detail'] or '-'} |")
             L.append("")
+        if h.mix:
+            L.append("### 통화 혼합 (DPS 하한 필터, 가격 오름차순)")
+            L.append("")
+            L.append("| DPS 하한 | 검색 총 건수 | 구간 | 통화 종류 수 | (통화×수량) 목록 |")
+            L.append("|---|---|---|---|---|")
+            for m in h.mix:
+                if m.get("error"):
+                    L.append(f"| {m['dps_min']} | - | - | - | 검색 실패 ({m['error']}) |")
+                    continue
+                for w in m["windows"]:
+                    kinds = "-" if w["items"] is None else str(len({c for c, _a in w["items"]}))
+                    L.append(f"| {m['dps_min']} | {m['total']} | {w['range']} | {kinds} | {fmt_items(w['items'])} |")
+            L.append("")
     body = mask("\n".join(L)) + "\n"
     if MASK_HITS:
         body += f"\n> 경고: 출력 직전 검사에서 매물 id가 {MASK_HITS}곳 섞여 있어 `***`로 가렸습니다.\n"
@@ -392,9 +436,11 @@ def main(argv=None) -> int:
     ap.add_argument("--out-dir", default="out")
     ap.add_argument("--hosts", default=",".join(DEFAULT_HOSTS), help="시험할 호스트(쉼표 구분). 기본은 카카오, GGG")
     ap.add_argument("--delay", type=float, default=2.0, help="호출 사이 최소 대기(초)")
+    ap.add_argument("--mix-dps", default=DEFAULT_MIX_DPS, help="통화 혼합 추가 시험의 DPS 하한(쉼표 구분, 비우면 생략)")
     args = ap.parse_args(argv)
 
-    t = Tester(args.league, max(1, args.max_calls), max(0.0, args.delay), user_agent())
+    mix = [int(x) for x in args.mix_dps.split(",") if x.strip().isdigit()]
+    t = Tester(args.league, max(1, args.max_calls), max(0.0, args.delay), user_agent(), mix)
     hosts = [Host(b) for b in args.hosts.split(",") if b.strip()]
     for n, host in enumerate(hosts):
         if n:
