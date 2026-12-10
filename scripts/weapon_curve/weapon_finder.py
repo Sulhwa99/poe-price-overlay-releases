@@ -26,6 +26,11 @@ DATA_PATH = Path(__file__).resolve().parent.parent / "data" / "weapon_finder.jso
 DEFAULT_CURRENCY = ""
 FETCH_MAX = 10
 DPS_KEYS = ("dps", "pdps", "edps")   # 총합 / 물리 / 원소
+# 거래소 통화 id → 시세 요약의 영문 이름 (가격을 엑잘로 환산할 때 쓴다. 요약에 없으면 환산하지 않는다)
+CURRENCY_EN_NAMES = {
+    "annul": "Orb of Annulment", "aug": "Orb of Augmentation", "transmute": "Orb of Transmutation",
+    "regal": "Regal Orb", "vaal": "Vaal Orb", "alch": "Orb of Alchemy", "mirror": "Mirror of Kalandra",
+}
 TRADE_MODES = ("securable", "online", "available", "any")   # 즉시 구매 / 온라인 / 둘 다 / 전체 (앱 설정과 같다)
 
 
@@ -228,6 +233,23 @@ def score(dps: float, d0: float, values: dict, stats: list[dict], alpha: float =
     return (dps / d0) ** alpha * (1.0 + beta * suffix_bonus(values, stats))
 
 
+def price_tiebreak(pool: list[dict], tol: float = 0.02) -> list[dict]:
+    """점수 내림차순 목록에서, 맨 앞 점수의 tol(기본 2%) 안에 드는 이웃끼리만 싼 순으로 다시 늘어놓는다.
+    점수 차이가 분명하면 순서를 바꾸지 않는다. 환산할 수 없는 가격(None)은 같은 묶음의 맨 뒤."""
+    out: list[dict] = []
+    i = 0
+    while i < len(pool):
+        top = pool[i]["score"]
+        j = i + 1
+        while j < len(pool) and pool[j]["score"] >= top * (1.0 - tol):
+            j += 1
+        group = pool[i:j]
+        group.sort(key=lambda c: (c.get("price_ex") is None, c.get("price_ex") or 0.0, -c["score"]))
+        out.extend(group)
+        i = j
+    return out
+
+
 # ---------------------------------------------------------------------------
 # 예산으로 찾기
 # ---------------------------------------------------------------------------
@@ -283,11 +305,13 @@ async def find_by_budget(search: SearchFn, fetch: FetchFn, category: str, budget
         ids = list((res or {}).get("result") or [])[:fetch_n]
         if not ids:
             return 0
-        rows = await fetch(ids, str((res or {}).get("id") or ""))
+        qid = str((res or {}).get("id") or "")
+        rows = await fetch(ids, qid)
         got = 0
         for r in rows:
             it = read_result(r, stats, rates, dps_key)
             if it and it["id"] and it["id"] not in cands:
+                it["query_id"] = qid          # 같은 조건으로 거래소 웹 검색을 열 때 쓴다
                 cands[it["id"]] = it
                 got += 1
         return got
@@ -326,6 +350,7 @@ async def find_by_budget(search: SearchFn, fetch: FetchFn, category: str, budget
         c["score"] = round(score(c["dps"], d0, c["values"], stats, alpha, beta), 4)
         c["dps_pct"] = round(c["dps"] / d0 * 100, 1)
     pool.sort(key=lambda c: -c["score"])
+    pool = price_tiebreak(pool, float(d.get("price_tie", 0.02)))
     if len(pool) < top:
         notes.append("조건에 맞는 매물이 적습니다. DPS 하한 비율을 낮추거나 예산을 올려 보세요.")
     return {"dps_key": dps_key, "trade_mode": trade_mode, "d0": d0, "dps_floor": floor, "searches": searches, "candidates": pool[:top],
@@ -366,7 +391,8 @@ async def budget_for(search: SearchFn, fetch: FetchFn, category: str, *, dps_min
         q = build_query(category, dps_min=dmin, dps_key=dps_key, stats=stats, base_type=base_type, sort={"price": "asc"}, trade_mode=trade_mode)
         res = await search(q)
         ids = list((res or {}).get("result") or [])[:fetch_n]
-        rows = await fetch(ids, str((res or {}).get("id") or "")) if ids else []
+        qid = str((res or {}).get("id") or "")
+        rows = await fetch(ids, qid) if ids else []
         prices, unknown = [], 0
         for r in rows:
             it = read_result(r, chase, rates, dps_key)
@@ -376,7 +402,7 @@ async def budget_for(search: SearchFn, fetch: FetchFn, category: str, *, dps_min
                 unknown += 1
             else:
                 prices.append(it["price_ex"])
-        return {"dps_min": dmin, "total": (res or {}).get("total"), "summary": summarize_prices(prices),
+        return {"dps_min": dmin, "query_id": qid or None, "total": (res or {}).get("total"), "summary": summarize_prices(prices),
                 "unknown_currency": unknown}
 
     steps = list(dps_steps or [])
