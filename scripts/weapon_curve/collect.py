@@ -18,6 +18,7 @@ import argparse
 import asyncio
 import json
 import os
+import random
 import sys
 import time
 import urllib.parse
@@ -37,7 +38,11 @@ GROUPS = {
     "b": ("weapon.onesword", "weapon.twosword", "weapon.dagger"),
 }
 DPS_KEYS = ("pdps", "edps")
-RATIOS = (0.4, 0.55, 0.7, 0.85, 1.0)
+RATIOS = (0.4, 0.55, 0.7, 0.85, 1.0)                 # 보통
+RATIOS_HIGH = (0.3, 0.45, 0.6, 0.7, 0.8, 0.9, 1.0)      # 유저가 많은 무기: 촘촘히
+RATIOS_LOW = (0.5, 0.75, 1.0)                            # 유저가 적은 무기: 뼈대만 (+ 무작위 1단계)
+WEIGHTS_PATH = os.path.join(HERE, "weapon_weights.json")
+DEFAULT_WEIGHT = 0.5
 SEARCH_GAP = 8.0          # 검색 한도(분당 15회 규칙)의 절반 이하
 SCHEMA = 1
 
@@ -46,6 +51,28 @@ def median(xs: list[float]) -> float:
     xs = sorted(xs)
     n = len(xs)
     return xs[n // 2] if n % 2 else (xs[n // 2 - 1] + xs[n // 2]) / 2
+
+
+def load_weights(path: str = WEIGHTS_PATH) -> dict:
+    """무기별 수집 비중. 파일이 없거나 깨져도 수집은 돌아간다 (모두 보통)."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            w = (json.load(f) or {}).get("weights") or {}
+    except (OSError, json.JSONDecodeError, AttributeError):
+        return {}
+    return {k: float(v) for k, v in w.items() if isinstance(v, (int, float)) and not isinstance(v, bool)}
+
+
+def ratios_for(weight: float, rng: random.Random | None = None) -> tuple[float, ...]:
+    """비중 → DPS 하한 비율 목록. 0 이하는 빈 목록(건너뜀)."""
+    if weight <= 0:
+        return ()
+    if weight >= 0.6:
+        return RATIOS_HIGH
+    if weight >= 0.2:
+        return RATIOS
+    extra = round((rng or random).uniform(0.35, 0.95), 2)       # 뼈대 사이를 무작위로 한 점 더
+    return tuple(sorted(set(RATIOS_LOW + (extra,))))
 
 
 def point(entry: dict) -> dict:
@@ -113,7 +140,11 @@ def main(argv=None) -> int:
         p = wf.load_presets()
         return {"defaults": p.get("defaults") or {}, "weapons": {cat: {"label": cat, "stats": []}}}
 
+    weights = load_weights()
+
     async def one_combo(cat: str, key: str) -> dict | None:
+        if weights.get(cat, DEFAULT_WEIGHT) <= 0:
+            return None                      # 비중 0: 호출하지 않고 건너뜀
         # 1) 상위 DPS: DPS 높은 순 10개의 중앙값
         res = await search(wf.build_query(cat, dps_key=key, trade_mode="securable"))
         ids = list(res.get("result") or [])[:10]
@@ -126,7 +157,8 @@ def main(argv=None) -> int:
         if not vals:
             return None
         d_top = median(vals)
-        steps = [round(d_top * x, 1) for x in RATIOS]
+        ratios = ratios_for(weights.get(cat, DEFAULT_WEIGHT))
+        steps = [round(d_top * x, 1) for x in ratios]
         # 2) 단계별 가장 싼 매물 가격 (dps_min=None 이 맨 아래 "하한 없음" 기준선)
         out = await wf.budget_for(search, fetch, cat, dps_min=None, dps_steps=steps, dps_key=key, presets=presets_for(cat))
         return {"d_top": round(d_top, 1), "points": [point(out["base"])] + [point(c) for c in out["curve"]]}
