@@ -25,6 +25,15 @@ DATA_PATH = Path(__file__).resolve().parent.parent / "data" / "weapon_finder.jso
 DEFAULT_CURRENCY = "exalted_divine"
 FETCH_MAX = 10
 DPS_KEYS = ("dps", "pdps", "edps")   # 총합 / 물리 / 원소
+TRADE_MODES = ("securable", "online", "available", "any")   # 즉시 구매 / 온라인 / 둘 다 / 전체 (앱 설정과 같다)
+
+
+def check_trade_mode(mode: Any) -> str:
+    """거래 방식 값을 검사한다. 비어 있으면 즉시 구매(securable). 실측: 즉시 구매는 오프라인 판매자도 포함한다."""
+    m = str(mode or "securable")
+    if m not in TRADE_MODES:
+        raise FinderError("거래 방식을 확인해 주세요")
+    return m
 
 
 def check_dps_key(key: Any) -> str:
@@ -226,13 +235,14 @@ async def find_by_budget(search: SearchFn, fetch: FetchFn, category: str, budget
                          base_type: str | None = None, presets: dict | None = None,
                          dps_ratio: float | None = None, weights: dict | None = None,
                          rates: dict | None = None, progress: ProgressFn | None = None,
-                         top: int = 5, dps_key: str = "dps") -> dict:
+                         top: int = 5, dps_key: str = "dps", trade_mode: str = "securable") -> dict:
     """예산 이하에서 DPS 와 접미를 함께 본 상위 후보를 찾는다.
 
     weights: {옵션 id: 가중치} 로 화면에서 바꾼 값(없으면 프리셋 값). 가중치 0 은 검색에서도 뺀다.
     반환: {"d0","dps_floor","searches","candidates":[...],"notes":[...]}  (candidates 의 id 는 매물 id)
     """
     dps_key = check_dps_key(dps_key)
+    trade_mode = check_trade_mode(trade_mode)
     p = presets or load_presets()
     w = (p.get("weapons") or {}).get(category)
     if not w:
@@ -285,10 +295,10 @@ async def find_by_budget(search: SearchFn, fetch: FetchFn, category: str, budget
     total_steps = 1 + min(n_single, len(stats)) + n_pair
 
     # 1) 기준점
-    base_q = build_query(category, price_max=budget, currency=currency, base_type=base_type, dps_key=dps_key)
+    base_q = build_query(category, price_max=budget, currency=currency, base_type=base_type, dps_key=dps_key, trade_mode=trade_mode)
     await run(base_q, "기준 DPS 찾는 중", 1, total_steps)
     if not cands:
-        return {"dps_key": dps_key, "d0": None, "dps_floor": None, "searches": searches, "candidates": [],
+        return {"dps_key": dps_key, "trade_mode": trade_mode, "d0": None, "dps_floor": None, "searches": searches, "candidates": [],
                 "notes": ["이 예산으로 살 수 있는 매물이 없습니다. 예산을 올려 보세요."]}
     d0 = max(c["dps"] for c in cands.values())
     floor = round(d0 * ratio, 1)
@@ -298,13 +308,15 @@ async def find_by_budget(search: SearchFn, fetch: FetchFn, category: str, budget
     for s in stats[:n_single]:
         step += 1
         q = build_query(category, price_max=budget, currency=currency, dps_min=floor,
-                        stats=[(s["id"], s.get("min"))], base_type=base_type, dps_key=dps_key)
+                        stats=[(s["id"], s.get("min"))], base_type=base_type, dps_key=dps_key,
+                        trade_mode=trade_mode)
         await run(q, f"{s.get('label', '접미')} 포함 검색 중", step, total_steps)
     if n_pair:
         step += 1
         top2 = stats[:2]
         q = build_query(category, price_max=budget, currency=currency, dps_min=floor,
-                        stats=[(s["id"], s.get("min")) for s in top2], base_type=base_type, dps_key=dps_key)
+                        stats=[(s["id"], s.get("min")) for s in top2], base_type=base_type, dps_key=dps_key,
+                        trade_mode=trade_mode)
         await run(q, "접미 두 개 동시 검색 중", step, total_steps)
 
     # 4) 점수
@@ -315,7 +327,7 @@ async def find_by_budget(search: SearchFn, fetch: FetchFn, category: str, budget
     pool.sort(key=lambda c: -c["score"])
     if len(pool) < top:
         notes.append("조건에 맞는 매물이 적습니다. DPS 하한 비율을 낮추거나 예산을 올려 보세요.")
-    return {"dps_key": dps_key, "d0": d0, "dps_floor": floor, "searches": searches, "candidates": pool[:top],
+    return {"dps_key": dps_key, "trade_mode": trade_mode, "d0": d0, "dps_floor": floor, "searches": searches, "candidates": pool[:top],
             "stats": [{"id": s["id"], "label": s.get("label"), "weight": s.get("weight"), "min": s.get("min")} for s in stats],
             "notes": notes}
 
@@ -335,12 +347,13 @@ async def budget_for(search: SearchFn, fetch: FetchFn, category: str, *, dps_min
                      stats: list[tuple[str, float | None]] = (), base_type: str | None = None,
                      presets: dict | None = None, rates: dict | None = None,
                      dps_steps: list[float] | None = None, progress: ProgressFn | None = None,
-                     dps_key: str = "dps") -> dict:
+                     dps_key: str = "dps", trade_mode: str = "securable") -> dict:
     """조건(DPS 하한·접미·베이스)에 필요한 대략적 예산.
 
     dps_steps 를 주면 DPS 하한을 그 값들로 바꿔 가며 검색해 DPS별 가격 곡선도 돌려준다(단계당 검색 1 + 조회 1).
     """
     dps_key = check_dps_key(dps_key)
+    trade_mode = check_trade_mode(trade_mode)
     p = presets or load_presets()
     if category not in (p.get("weapons") or {}):
         raise FinderError("이 무기 종류는 아직 지원하지 않습니다")
@@ -349,7 +362,7 @@ async def budget_for(search: SearchFn, fetch: FetchFn, category: str, *, dps_min
     chase = [s for s in p["weapons"][category].get("stats") or []]
 
     async def one(dmin: float | None) -> dict:
-        q = build_query(category, dps_min=dmin, dps_key=dps_key, stats=stats, base_type=base_type, sort={"price": "asc"})
+        q = build_query(category, dps_min=dmin, dps_key=dps_key, stats=stats, base_type=base_type, sort={"price": "asc"}, trade_mode=trade_mode)
         res = await search(q)
         ids = list((res or {}).get("result") or [])[:fetch_n]
         rows = await fetch(ids, str((res or {}).get("id") or "")) if ids else []
@@ -366,7 +379,7 @@ async def budget_for(search: SearchFn, fetch: FetchFn, category: str, *, dps_min
                 "unknown_currency": unknown}
 
     steps = list(dps_steps or [])
-    out: dict = {"dps_key": dps_key, "base": None, "curve": []}
+    out: dict = {"dps_key": dps_key, "trade_mode": trade_mode, "base": None, "curve": []}
     if progress:
         progress({"step": "필요 예산 계산 중", "done": 1, "total": 1 + len(steps)})
     out["base"] = await one(dps_min)
