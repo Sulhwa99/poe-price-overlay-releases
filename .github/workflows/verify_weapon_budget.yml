@@ -1,0 +1,56 @@
+name: Verify Weapon Budget Search
+
+# "예산으로 찾기" 실검색 검증 (2026-12-10). 가격 상한 필터·통화 옵션·DPS 종류·거래 방식(securable)의 실제 동작을 확인한다.
+# 수동 실행 전용이다. 예약 실행(schedule/cron)을 넣지 않는다. 호출은 호스트당 약 8~10회.
+# 공개 저장소(Sulhwa99/poe-price-overlay-releases)에 같은 경로로 복사해 실행한다.
+# 필요한 파일: scripts/test_poe2_trade_access.py, scripts/weapon_curve/verify_budget.py,
+#   scripts/weapon_curve/weapon_finder.py, scripts/weapon_curve/weapon_finder.json
+#   (앞의 둘은 core/poe_core/pricing/weapon_finder.py 와 core/poe_core/data/weapon_finder.json 의 복사본)
+# 결과는 실행 화면의 요약(Summary)에 나온다. 로그와 요약은 공개되므로 판매자 정보는 출력하지 않는다.
+on:
+  workflow_dispatch:
+    inputs:
+      league:
+        description: "리그 이름 (새 리그는 개장 후 거래소에 보이는 이름 그대로)"
+        required: false
+        default: "Standard"
+      category:
+        description: "무기 분류"
+        required: false
+        default: "weapon.bow"
+      budget:
+        description: "예산 (엑잘 기준 숫자)"
+        required: false
+        default: "50"
+      dps_key:
+        description: "DPS 종류: dps(총합) / pdps(물리) / edps(원소)"
+        required: false
+        default: "dps"
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: Run budget search check
+        env:
+          POE_UA_VERSION: collector-verify
+          POE_UA_CONTACT: ${{ vars.POE_UA_CONTACT || 'https://github.com/Sulhwa99/poe-price-overlay-releases/issues' }}
+          LEAGUE: ${{ inputs.league || 'Standard' }}
+          CATEGORY: ${{ inputs.category || 'weapon.bow' }}
+          BUDGET: ${{ inputs.budget || '50' }}
+          DPS_KEY: ${{ inputs.dps_key || 'dps' }}
+        run: |
+          python scripts/weapon_curve/verify_budget.py --league "$LEAGUE" --category "$CATEGORY" --budget "$BUDGET" --dps-key "$DPS_KEY" --out-dir out
+
+      - name: Publish summary
+        if: always()
+        run: |
+          if [ -f out/budget_summary.md ]; then cat out/budget_summary.md >> "$GITHUB_STEP_SUMMARY"; fi
