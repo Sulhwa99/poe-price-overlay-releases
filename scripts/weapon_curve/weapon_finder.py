@@ -81,6 +81,40 @@ def weapon_options(presets: dict | None = None) -> list[dict]:
             for cat, w in p["weapons"].items()]
 
 
+# ---------------------------------------------------------------------------
+# 베이스 선택 칩 (2026-12-11)
+# 거래소 아이템 목록에는 "무기" 한 묶음뿐이라 활/석궁/한손 철퇴 구분이 없다. 그래서
+#  (1) 고유 아이템 DB(poe2db)의 영문 클래스로 확실한 베이스를 가리고,
+#  (2) 거기 없는 베이스는 영문 이름 끝말로 보태며(미확인: docs/확인필요-목록.md),
+#  (3) 한글 이름은 프로그램이 받아 둔 카카오 목록(en_to_ko)에서 가져온다 (poe2db 한글은 쓰지 않는다).
+# ---------------------------------------------------------------------------
+_CLASS_BY_CATEGORY = {"weapon.bow": "Bows", "weapon.crossbow": "Crossbows", "weapon.onemace": "One Hand Maces"}
+_NAME_HINTS = {
+    "weapon.bow": re.compile(r"(?<!cross)bow$", re.I),
+    "weapon.crossbow": re.compile(r"(crossbow|cannon)$", re.I),
+    "weapon.onemace": re.compile(r"\b(mace|club|warpick|morning star)$", re.I),
+}
+_TWO_HAND_WORDS = re.compile(r"(greatclub|greathammer|maul|sledge)", re.I)
+
+
+def base_hints(en_to_ko: dict[str, str], uniques: list[dict] | None = None) -> dict[str, list[str]]:
+    """무기 분류 → 카카오 한글 베이스 이름 목록(가나다순). en_to_ko 에 없는 베이스는 뺀다."""
+    known: dict[str, set[str]] = {c: set() for c in _CLASS_BY_CATEGORY}
+    by_class = {v: k for k, v in _CLASS_BY_CATEGORY.items()}
+    for u in uniques or []:
+        cat = by_class.get(str(u.get("class_en") or ""))
+        if cat and u.get("base_en"):
+            known[cat].add(str(u["base_en"]))
+    out: dict[str, list[str]] = {}
+    for cat, rx in _NAME_HINTS.items():
+        names = set(known[cat])
+        for en in en_to_ko:
+            if rx.search(en) and not _TWO_HAND_WORDS.search(en):
+                names.add(en)
+        out[cat] = sorted({en_to_ko[e] for e in names if e in en_to_ko})
+    return out
+
+
 def _digits(stat_id: Any) -> str:
     m = _STAT_RE.search(str(stat_id or ""))
     return m.group(1) if m else ""
