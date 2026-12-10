@@ -21,8 +21,9 @@ from typing import Any, Awaitable, Callable, Iterable
 
 DATA_PATH = Path(__file__).resolve().parent.parent / "data" / "weapon_finder.json"
 
-# 가격 필터에서 쓰는 통화 옵션. 실제 의미(엑잘 상당)는 첫 실측으로 확인한다 (docs/확인필요-목록.md).
-DEFAULT_CURRENCY = "exalted_divine"
+# 가격 필터의 통화 옵션. 거래소 필터 목록(카카오): 옵션 없음 = "엑잘티드 오브 상당"(다른 화폐 표기 매물도 환산해 비교),
+# "exalted_divine" = "엑잘티드 오브 및 신성한 오브"(그 두 화폐로 표시된 매물만). 예산은 환산 값이므로 기본은 옵션 없음("").
+DEFAULT_CURRENCY = ""
 FETCH_MAX = 10
 DPS_KEYS = ("dps", "pdps", "edps")   # 총합 / 물리 / 원소
 TRADE_MODES = ("securable", "online", "available", "any")   # 즉시 구매 / 온라인 / 둘 다 / 전체 (앱 설정과 같다)

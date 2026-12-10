@@ -1,7 +1,7 @@
 {
   "version": 1,
   "note": "PoE2 무기 '예산으로 찾기'용 접미 가중치. scripts/weapon_curve/weapon_curve_presets.json 의 검증된 옵션 id 에 weight(0~1)·min(검색 최소값)을 더한 것이다. 이중 관리 — 옵션 id 를 바꾸면 두 곳을 같이 고친다. weight·min 은 모두 출시용 임시값(미검증): 새 리그 실측으로 고친다.",
-  "defaults": {"dps_ratio": 0.8, "alpha": 2.0, "beta": 0.5, "top_suffix_searches": 3, "pair_search": true, "fetch_count": 10, "currency": "exalted_divine"},
+  "defaults": {"dps_ratio": 0.8, "alpha": 2.0, "beta": 0.5, "top_suffix_searches": 3, "pair_search": true, "fetch_count": 10, "currency": ""},
   "weapons": {
     "weapon.bow": {
       "label": "활",
