@@ -1,0 +1,12 @@
+{
+  "note": "무기별 수집 비중(0~1). poe.ninja 유저풀을 보고 사용자가 정한다. 0.6 이상=많이(DPS 7단계), 0.2~0.6=보통(5단계), 0.2 미만=뼈대(3단계 + 무작위 1단계), 0=건너뜀. 아직 정하지 않은 종류는 0.5(보통).",
+  "weights": {
+    "weapon.bow": 0.5,
+    "weapon.crossbow": 0.5,
+    "weapon.spear": 0.5,
+    "weapon.onemace": 0.5,
+    "weapon.onesword": 0.5,
+    "weapon.twosword": 0.5,
+    "weapon.dagger": 0.5
+  }
+}
