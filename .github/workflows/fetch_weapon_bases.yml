@@ -1,0 +1,21 @@
+name: Fetch Weapon Bases
+
+# 무기 베이스 이름 목록(한국어·영어) 받기 (2026-12-11). 수동 실행 전용(schedule 없음). 호출은 호스트당 1회.
+# 공개 저장소(Sulhwa99/poe-price-overlay-releases)에 같은 경로로 복사해 실행한다. 필요한 파일: scripts/weapon_curve/fetch_bases.py
+# 결과는 실행 요약(Summary)과 bases.json(artifact)에 나온다. 아이템 이름뿐이라 판매자 정보는 없다.
+on:
+  workflow_dispatch:
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - run: python scripts/weapon_curve/fetch_bases.py
+      - uses: actions/upload-artifact@v7
+        with:
+          name: bases
+          path: bases.json
