@@ -3,7 +3,7 @@
 
 앱의 검색 로직(weapon_finder.find_by_budget)을 그대로 돌려, 아직 실측하지 못한 값을 확인한다.
   1. 가격 상한 필터(trade_filters.price {max, option})가 통하는가: 받은 매물이 모두 예산 이하인가
-  2. 통화 옵션 `exalted_divine`의 뜻: 받은 매물의 통화 분포와 가격 (엑잘 상당인지 / 엑잘·디바인만인지)
+  2. 통화 옵션 없음(=엑잘 상당) 검색에서 받은 매물의 통화 분포와 가격 (디바인 등 다른 화폐 표기 매물이 섞여 들어오는가)
   3. DPS 하한 + 접미 조합 검색이 통하는가: 기준 DPS(D0), 하한, 단계별 총 건수와 조회 건수
   4. 거래 방식 `securable`의 뜻: 같은 검색을 online 으로 한 번 더 했을 때 총 건수 차이 (2026-12-10 실측: 즉시 구매, 오프라인 판매자 포함)
   5. DPS 종류(총합/물리/원소) 선택이 통하는가: 선택한 종류의 값이 하한 이상인가
@@ -66,7 +66,7 @@ def summarize_rows(rows: list[dict], price_cap: float) -> dict:
         cur[c] = cur.get(c, 0) + 1
         if isinstance(a, (int, float)) and not isinstance(a, bool):
             amounts.setdefault(c, []).append(float(a))
-            if c in ("exalted", "exalted_divine") and a > price_cap:
+            if c == "exalted" and a > price_cap:
                 over += 1
     return {"currencies": cur, "amounts": {c: (min(v), max(v)) for c, v in amounts.items()},
             "over_cap_exalted": over, "n": len(rows)}
@@ -159,7 +159,7 @@ def render(args, host, log, rows, result, online_total, stop) -> str:
     L += ["### 가격 상한·통화", f"- 조회한 매물 {s['n']}건, 통화 분포 {s['currencies']}",
           f"- 통화별 가격 범위(최소~최대): {s['amounts']}",
           f"- 엑잘 표기 매물 중 예산({args.budget:g}) 초과: {s['over_cap_exalted']}건 "
-          "(0이면 상한 필터가 통한 것. 디바인 표기 매물이 섞이면 `exalted_divine`은 엑잘 환산이 아닐 수 있다)", ""]
+          "(0이면 엑잘 표기 매물에 대해 상한이 통한 것. 다른 화폐 표기 매물이 섞이면 `통화별 가격 범위`로 환산 상한이 지켜졌는지 본다)", ""]
     L += ["### 거래 방식", f"- securable 기준 검색 총 건수: {log[0]['total'] if log else '-'}",
           f"- online 기준 같은 검색 총 건수: {online_total}",
           "- 두 값이 같으면 `securable`은 온라인 판매자 조건을 이미 포함하는 것이고, 크게 다르면 아니다.", ""]
