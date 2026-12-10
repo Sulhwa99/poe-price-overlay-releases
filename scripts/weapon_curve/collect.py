@@ -31,7 +31,11 @@ import test_poe2_trade_access as ta  # noqa: E402
 from verify_budget import load_finder  # noqa: E402
 
 HOST = "https://www.pathofexile.com"
-CATEGORIES = ("weapon.bow", "weapon.crossbow", "weapon.onemace")
+# 묶음: 하루 호출을 둘로 나눈다 (한 묶음 약 4종 × 14회). 덫은 분류 id 를 실측하기 전이라 --list-categories 로 확인한 뒤에 넣는다.
+GROUPS = {
+    "a": ("weapon.bow", "weapon.crossbow", "weapon.spear", "weapon.onemace"),
+    "b": ("weapon.onesword", "weapon.twosword", "weapon.dagger"),
+}
 DPS_KEYS = ("pdps", "edps")
 RATIOS = (0.4, 0.55, 0.7, 0.85, 1.0)
 SEARCH_GAP = 8.0          # 검색 한도(분당 15회 규칙)의 절반 이하
@@ -67,11 +71,21 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--league", default="Standard")
     ap.add_argument("--out", default="dist/weapon_curve.json")
+    ap.add_argument("--group", default="a", help="a / b / all, 또는 쉼표로 분류 id 직접 지정 (예: weapon.bow,weapon.spear)")
+    ap.add_argument("--list-categories", action="store_true", help="거래소 무기 분류 id 목록만 출력하고 끝낸다 (호출 1회)")
     ap.add_argument("--max-calls", type=int, default=100)
     ap.add_argument("--delay", type=float, default=2.5)
     ap.add_argument("--search-gap", type=float, default=SEARCH_GAP)
     args = ap.parse_args(argv)
 
+    if args.group in GROUPS:
+        cats = GROUPS[args.group]
+    elif args.group == "all":
+        cats = tuple(c for g in GROUPS.values() for c in g)
+    else:
+        cats = tuple(c.strip() for c in args.group.split(",") if c.strip().startswith("weapon."))
+    if not cats and not args.list_categories:
+        raise SystemExit("수집할 무기 분류가 없습니다 (--group)")
     wf = load_finder()
     league_q = urllib.parse.quote(args.league)
     t = ta.Tester(args.league, max(1, args.max_calls), max(0.0, args.delay), ta.user_agent(), [])
@@ -94,6 +108,11 @@ def main(argv=None) -> int:
         rows = ta.fetch_window(t, host, "조회", list(ids)[:10], query_id)
         return [r for r in rows if isinstance(r, dict)]
 
+    def presets_for(cat: str) -> dict:
+        """접미 후보 없이 가격만 보는 수집용 프리셋 (앱의 프리셋에 없는 종류도 수집할 수 있게)."""
+        p = wf.load_presets()
+        return {"defaults": p.get("defaults") or {}, "weapons": {cat: {"label": cat, "stats": []}}}
+
     async def one_combo(cat: str, key: str) -> dict | None:
         # 1) 상위 DPS: DPS 높은 순 10개의 중앙값
         res = await search(wf.build_query(cat, dps_key=key, trade_mode="securable"))
@@ -109,13 +128,28 @@ def main(argv=None) -> int:
         d_top = median(vals)
         steps = [round(d_top * x, 1) for x in RATIOS]
         # 2) 단계별 가장 싼 매물 가격 (dps_min=None 이 맨 아래 "하한 없음" 기준선)
-        out = await wf.budget_for(search, fetch, cat, dps_min=None, dps_steps=steps, dps_key=key)
+        out = await wf.budget_for(search, fetch, cat, dps_min=None, dps_steps=steps, dps_key=key, presets=presets_for(cat))
         return {"d_top": round(d_top, 1), "points": [point(out["base"])] + [point(c) for c in out["curve"]]}
+
+    if args.list_categories:
+        status, _c, raw = t.call(host, "분류 목록", "GET", "/api/trade2/data/filters")
+        data = ta.parse_json(raw) if status == 200 else None
+        opts = []
+        for grp in (data or {}).get("result", []) if isinstance(data, dict) else []:
+            for f in grp.get("filters") or []:
+                if f.get("id") == "category":
+                    opts = [(o.get("id"), o.get("text")) for o in (f.get("option") or {}).get("options", [])]
+        text = "## 무기 분류 id\n" + "\n".join(f"- {i} = {x}" for i, x in opts if str(i).startswith("weapon"))
+        print(text)
+        if os.environ.get("GITHUB_STEP_SUMMARY"):
+            with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+                f.write(text + "\n")
+        return 0
 
     done: dict = {}
     stop = ""
     try:
-        for cat in CATEGORIES:
+        for cat in cats:
             for key in DPS_KEYS:
                 r = asyncio.run(one_combo(cat, key))
                 if r:
@@ -134,7 +168,7 @@ def main(argv=None) -> int:
         except (OSError, json.JSONDecodeError):
             old = None
     n_done = sum(len(v) for v in done.values())
-    lines = [f"## 무기 곡선 수집 — {args.league}", f"호출 {host.calls}회 · 끝낸 조합 {n_done}/{len(CATEGORIES) * len(DPS_KEYS)}",
+    lines = [f"## 무기 곡선 수집 — {args.league}", f"호출 {host.calls}회 · 끝낸 조합 {n_done}/{len(cats) * len(DPS_KEYS)}",
              f"중단 사유: {stop}" if stop else "끝까지 진행됨"]
     if n_done:
         os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
