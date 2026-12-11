@@ -24,7 +24,7 @@ import random
 import sys
 import time
 import urllib.parse
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)                    # verify_budget.py
@@ -45,8 +45,8 @@ RATIOS = (0.4, 0.6, 0.8)                             # 보통
 RATIOS_HIGH = (0.3, 0.45, 0.6, 0.75)                 # 유저가 많은 무기: 낮은~중간 구간을 조금 더 촘촘히
 RATIOS_LOW = (0.5, 0.75)                             # 유저가 적은 무기: 뼈대만 (+ 무작위 1단계)
 TOP_PAGE = 100                                       # 검색 1번에 받는 최대 매물 수 (거래소 한도)
-TOP_PAGES_HIGH = 3                                   # 비중 높음: 상위 300개
-TOP_PAGES_LOW = 1                                    # 그 밖: 상위 100개
+TOP_PAGES_HIGH = 1                                   # 기본은 모두 상위 100개 (--top-pages-high 로 올릴 수 있다. 한 쪽 = 호출 11번)
+TOP_PAGES_LOW = 1
 BUCKET = 25
 SUMMARY_URL = "https://raw.githubusercontent.com/Sulhwa99/poe-price-overlay-releases/market-data/dist/market_summary_poe2.json"
 WEIGHTS_PATH = os.path.join(HERE, "weapon_weights.json")
@@ -102,10 +102,15 @@ def top_buckets(listings: list[tuple[float, float]]) -> list[dict]:
     return out
 
 
-def pages_for(weight: float) -> int:
+def pages_for(weight: float, high: int = TOP_PAGES_HIGH) -> int:
     if weight <= 0:
         return 0
-    return TOP_PAGES_HIGH if weight >= 0.6 else TOP_PAGES_LOW
+    return high if weight >= 0.6 else TOP_PAGES_LOW
+
+
+def combo_cost(pages: int, weight: float) -> int:
+    """한 조합에 필요한 호출 수 어림 (상위 쪽당 검색 1 + 조회 10, 하한 최저가 점마다 검색 1 + 조회 1, 기준선 포함)."""
+    return pages * 11 + 2 * (len(ratios_for(weight)) + 1) + 1
 
 
 def load_rates(wf) -> dict:
@@ -159,7 +164,9 @@ def main(argv=None) -> int:
     ap.add_argument("--out", default="dist/weapon_curve.json")
     ap.add_argument("--group", default="a", help="a / b / all, 또는 쉼표로 분류 id 직접 지정 (예: weapon.bow,weapon.spear)")
     ap.add_argument("--list-categories", action="store_true", help="거래소 무기 분류 id 목록만 출력하고 끝낸다 (호출 1회)")
-    ap.add_argument("--max-calls", type=int, default=400)
+    ap.add_argument("--max-calls", type=int, default=28, help="한 번 실행에서 쓸 호출 예산 (Actions IP 가 30번 안팎에서 429 로 막혀서 그 안에서 끝낸다)")
+    ap.add_argument("--top-pages-high", type=int, default=TOP_PAGES_HIGH, help="비중 높은 무기의 상위 매물 쪽 수 (쪽당 100개)")
+    ap.add_argument("--fresh-hours", type=float, default=10.0, help="이 시간 안에 수집한 조합은 건너뛴다")
     ap.add_argument("--delay", type=float, default=6.0)
     ap.add_argument("--search-gap", type=float, default=SEARCH_GAP)
     args = ap.parse_args(argv)
@@ -234,7 +241,7 @@ def main(argv=None) -> int:
 
     async def one_combo(cat: str, key: str) -> dict | None:
         weight = weights.get(cat, DEFAULT_WEIGHT)
-        pages = pages_for(weight)
+        pages = pages_for(weight, args.top_pages_high)
         if pages <= 0:
             return None                      # 비중 0: 호출하지 않고 건너뜀
         # 1) 상위 매물: DPS 높은 순 100~300개의 DPS별 가격 분포 (그 맨 위 10개의 중앙값이 "상위 DPS")
@@ -263,20 +270,6 @@ def main(argv=None) -> int:
                 f.write(text + "\n")
         return 0
 
-    done: dict = {}
-    stop = ""
-    try:
-        for cat in cats:
-            for key in DPS_KEYS:
-                r = asyncio.run(one_combo(cat, key))
-                if r:
-                    r["collected_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
-                    done.setdefault(cat, {})[key] = r
-    except ta.HostStop as exc:
-        stop = str(exc)
-    except wf.FinderError as exc:
-        stop = f"검색 로직 오류: {exc}"
-
     old = None
     if os.path.exists(args.out):
         try:
@@ -284,8 +277,40 @@ def main(argv=None) -> int:
                 old = json.load(f)
         except (OSError, json.JSONDecodeError):
             old = None
+
+    def stamp(cat: str, key: str) -> str:
+        w = (old or {}).get("weapons") if isinstance(old, dict) and old.get("league") == args.league else None
+        w = w if isinstance(w, dict) else {}
+        return str(((w.get(cat) or {}).get(key) or {}).get("collected_at") or "")
+
+    # 가장 오래된(없는 것 먼저) 조합부터. 최근에 수집한 조합은 건너뛴다.
+    cutoff = (datetime.now(timezone.utc) - timedelta(hours=max(args.fresh_hours, 0))).strftime("%Y-%m-%dT%H:%MZ")
+    order = sorted(((stamp(c, k), c, k) for c in cats for k in DPS_KEYS), key=lambda x: x[0])
+    todo = [(c, k) for st, c, k in order if not st or st < cutoff]
+    skipped = len(order) - len(todo)
+
+    done: dict = {}
+    stop = ""
+    try:
+        for cat, key in todo:
+            weight = weights.get(cat, DEFAULT_WEIGHT)
+            need = combo_cost(pages_for(weight, args.top_pages_high), weight)
+            if pages_for(weight, args.top_pages_high) <= 0:
+                continue
+            if host.calls + need > t.max_calls:
+                stop = f"이번 실행의 호출 예산({t.max_calls}회) 안에서 더 끝낼 수 없어 멈춤 (다음 실행에서 이어서 수집)"
+                break
+            r = asyncio.run(one_combo(cat, key))
+            if r:
+                r["collected_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+                done.setdefault(cat, {})[key] = r
+    except ta.HostStop as exc:
+        stop = str(exc)
+    except wf.FinderError as exc:
+        stop = f"검색 로직 오류: {exc}"
+
     n_done = sum(len(v) for v in done.values())
-    lines = [f"## 무기 곡선 수집 — {args.league}", f"호출 {host.calls}회 · 끝낸 조합 {n_done}/{len(cats) * len(DPS_KEYS)}",
+    lines = [f"## 무기 곡선 수집 — {args.league}", f"호출 {host.calls}회 · 끝낸 조합 {n_done}/{len(todo)} (최근 수집이라 건너뜀 {skipped})",
              f"중단 사유: {stop}" if stop else "끝까지 진행됨"]
     if n_done:
         os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)

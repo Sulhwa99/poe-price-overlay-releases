@@ -1,7 +1,7 @@
 name: Collect Weapon Curve
 
 # 무기 DPS-가격 곡선 수집 (2026-12-11, 간단판). 활·석궁·한손 철퇴 × 물리/원소 DPS.
-# 호출: 묶음마다 검색 약 20~40회 + 조회 약 10배, 호출 간격 6초 이상(2.5초는 조회 429 가 났다), 한 번에 약 20~40분.
+# 호출: 한 번 실행에 최대 28회(조합 하나 약 19회), 호출 간격 6초·검색 간격 8초, 약 3분. Actions IP 가 한 번에 30번 안팎에서 429 로 막혀 예산 안에서만 하고, 가장 오래된 조합부터 매시간 이어서 채운다.
 # 수동 실행(Run workflow)은 언제든 된다. 예약 실행은 저장소 변수 WEAPON_COLLECT_ENABLED 가 'true' 일 때만 돈다
 # (켜기 전에는 예약 시각이 와도 아무것도 하지 않는다). 리그 이름은 저장소 변수 WEAPON_COLLECT_LEAGUE (없으면 Standard).
 # 429·401/403 이 나오면 그 자리에서 멈추고 끝낸 조합만 반영한다. 다음 실행에서 다시 시도한다.
@@ -18,10 +18,9 @@ on:
       group:
         description: "a(활·쇠뇌·창·한손 철퇴) / b(한손 검·양손 검·단검) / all / list(무기 분류 id 목록만 보기)"
         required: false
-        default: "a"
+        default: "all"
   schedule:
-    - cron: "17 3,15 * * *"      # 묶음 a: 하루 2번 (UTC)
-    - cron: "47 9,21 * * *"      # 묶음 b: 하루 2번 (UTC)
+    - cron: "23 * * * *"         # 매시간: 전체 조합 중 가장 오래된 것부터 한 조합씩 (UTC)
 
 permissions:
   contents: write
@@ -44,7 +43,7 @@ jobs:
           POE_UA_VERSION: collector
           POE_UA_CONTACT: ${{ vars.POE_UA_CONTACT || 'https://github.com/Sulhwa99/poe-price-overlay-releases/issues' }}
           LEAGUE: ${{ inputs.league || vars.WEAPON_COLLECT_LEAGUE || 'Standard' }}
-          GROUP: ${{ inputs.group || (github.event.schedule == '47 9,21 * * *' && 'b') || 'a' }}
+          GROUP: ${{ inputs.group || 'all' }}
         run: |
           if [ "$GROUP" = "list" ]; then
             python scripts/weapon_curve/collect.py --list-categories
