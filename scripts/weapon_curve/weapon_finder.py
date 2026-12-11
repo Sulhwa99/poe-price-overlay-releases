@@ -125,7 +125,7 @@ def _digits(stat_id: Any) -> str:
 # ---------------------------------------------------------------------------
 
 def build_query(category: str, *, price_max: float | None = None, currency: str = DEFAULT_CURRENCY,
-                dps_min: float | None = None, dps_key: str = "dps", sort: dict | None = None,
+                dps_min: float | None = None, dps_max: float | None = None, dps_key: str = "dps", sort: dict | None = None,
                 stats: Iterable[tuple[str, float | None]] = (), base_type: str | None = None,
                 trade_mode: str = "securable", exclude_corrupted: bool = True) -> dict:
     """Trade2 검색 본문. 무기 종류(category)는 `weapon.bow` 같은 거래소 분류 id.
@@ -135,8 +135,13 @@ def build_query(category: str, *, price_max: float | None = None, currency: str 
     - 타락·축성은 기본 제외, 훼손은 제외하지 않는다 (Standard 고DPS 활의 96%가 훼손: 구조 확인 실측).
     """
     filters: dict = {"type_filters": {"filters": {"category": {"option": category}}}}
-    if dps_min is not None:
-        filters["equipment_filters"] = {"filters": {dps_key: {"min": round(float(dps_min), 1)}}}
+    if dps_min is not None or dps_max is not None:
+        rng: dict = {}
+        if dps_min is not None:
+            rng["min"] = round(float(dps_min), 1)
+        if dps_max is not None:                       # 수집기: 상위 100개 다음 쪽(101~200위…)을 받을 때 윗쪽을 잘라 낸다
+            rng["max"] = round(float(dps_max), 1)
+        filters["equipment_filters"] = {"filters": {dps_key: rng}}
     misc: dict = {}
     if exclude_corrupted:
         misc["corrupted"] = {"option": "false"}
