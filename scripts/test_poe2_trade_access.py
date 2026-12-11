@@ -143,7 +143,9 @@ class Tester:
         if err:
             reason = f"{step}: 연결 오류 ({err})"
         elif status == 429:
-            reason = f"{step}: 429 (Retry-After {row['rate']['Retry-After'] or '없음'})"
+            r = row["rate"]
+            reason = (f"{step}: 429 (Retry-After {r['Retry-After'] or '없음'}; 규칙 {r['X-Rate-Limit-Ip'] or '-'}"
+                      f"; 사용량 {r['X-Rate-Limit-Ip-State'] or '-'}; 이 실행의 호출 {host.calls}회)")
         elif status in (401, 403):
             reason = f"{step}: HTTP {status} ({'HTML 차단 화면' if 'html' in ctype.lower() else '접근 거부'})"
             reason += " " + block_diag(resp_headers, raw)
