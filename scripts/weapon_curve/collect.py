@@ -34,10 +34,10 @@ import test_poe2_trade_access as ta  # noqa: E402
 from verify_budget import load_finder  # noqa: E402
 
 HOST = "https://www.pathofexile.com"
-# 묶음: 하루 호출을 둘로 나눈다 (한 묶음 약 4종 × 14회). 덫은 분류 id 를 실측하기 전이라 --list-categories 로 확인한 뒤에 넣는다.
+# 묶음: 하루 호출을 둘로 나눈다 (한 묶음 약 4종 × 14회). 부적은 실측한 분류 id(weapon.talisman)로 넣었고, 덫은 분류 id 를 실측하기 전이라 --list-categories 로 확인한 뒤에 넣는다.
 GROUPS = {
     "a": ("weapon.bow", "weapon.crossbow", "weapon.spear", "weapon.onemace"),
-    "b": ("weapon.onesword", "weapon.twosword", "weapon.dagger"),
+    "b": ("weapon.onesword", "weapon.twosword", "weapon.dagger", "weapon.talisman"),
 }
 DPS_KEYS = ("pdps", "edps")
 # 상위 매물(위 1)이 높은 구간을 채우므로 하한 최저가는 낮은~중간 구간 뼈대만 둔다 (호출 절약)
