@@ -639,6 +639,13 @@ def build_summary_poe2(conn: sqlite3.Connection, league: str) -> dict[str, Any]:
         "SELECT chaos FROM snapshots WHERE league = ? AND hour_ts = ? AND item_id = 'divine-orb'",
         (league, latest_ts),
     ).fetchone()
+    if not (div_row and div_row[0]):
+        # 최근 시간에 디바인 거래가 없으면 최근 7일 안의 마지막 값을 쓴다 (앱이 poe.ninja 환율로 보충하지 않게)
+        div_row = conn.execute(
+            "SELECT chaos FROM snapshots WHERE league = ? AND item_id = 'divine-orb' "
+            "AND hour_ts > ? AND hour_ts <= ? ORDER BY hour_ts DESC LIMIT 1",
+            (league, latest_ts - 7 * 86400, latest_ts),
+        ).fetchone()
     div_exalted = round(float(div_row[0]), 2) if div_row and div_row[0] else None
 
     # 최근 24시간(1시간 단위 평균, 최대 24점) & 7일(6시간 단위 평균, 최대 28점) 스파크라인
@@ -675,13 +682,21 @@ def build_summary_poe2(conn: sqlite3.Connection, league: str) -> dict[str, Any]:
         if len(arr) > 28:
             spark_7d_map[k] = arr[-28:]
 
-    # 아이템별 최신가 + 1h/24h 거래량 + 직전 6h 평균 대비 변동률
+    # 최근 7일 안에 스냅샷이 있는 품목을 모두 넣고, 품목마다 가장 최근 스냅샷(가격·거래량)을 쓴다.
+    # 한 시간 스냅샷에만 있던 예전 방식은 그 시간에 거래가 없던 품목이 요약에서 빠져 앱이 poe.ninja로 메웠다.
     item_rows = conn.execute(
         """
-        WITH latest AS (
-            SELECT item_id, en_name, ko_name, chaos, divine, volume
+        WITH windowed AS (
+            SELECT item_id, MAX(hour_ts) AS last_trade_ts
             FROM snapshots
-            WHERE league = ? AND hour_ts = ?
+            WHERE league = ? AND hour_ts > ? AND hour_ts <= ?
+            GROUP BY item_id
+        ),
+        latest AS (
+            SELECT s.item_id, s.en_name, s.ko_name, s.chaos, s.divine, s.volume, s.hour_ts AS last_trade_ts
+            FROM snapshots s
+            JOIN windowed w ON w.item_id = s.item_id AND w.last_trade_ts = s.hour_ts
+            WHERE s.league = ?
         ),
         vol24 AS (
             SELECT item_id, SUM(volume) AS vol_24h
@@ -696,25 +711,29 @@ def build_summary_poe2(conn: sqlite3.Connection, league: str) -> dict[str, Any]:
             GROUP BY item_id
         )
         SELECT l.item_id, l.en_name, l.ko_name, l.chaos, l.divine, l.volume,
-               COALESCE(v.vol_24h, l.volume), p.avg_6h
+               COALESCE(v.vol_24h, 0), p.avg_6h, l.last_trade_ts
         FROM latest l
         LEFT JOIN vol24 v ON v.item_id = l.item_id
         LEFT JOIN prev6h p ON p.item_id = l.item_id
         ORDER BY l.item_id ASC
         """,
         (
-            league, latest_ts,
+            league, latest_ts - 7 * 86400, latest_ts,
+            league,
             league, latest_ts - 24 * 3600, latest_ts,
             league, latest_ts - 6 * 3600, latest_ts,
         ),
     ).fetchall()
 
     items: dict[str, dict[str, Any]] = {}
-    for item_id, en_name, ko_name, ex_val, _div_val, vol_1h, vol_24h, avg_6h in item_rows:
+    for item_id, en_name, ko_name, ex_val, _div_val, vol_1h, vol_24h, avg_6h, last_trade_ts in item_rows:
         ex_r = round(float(ex_val), 2)
         div_r = round(ex_r / div_exalted, 4) if div_exalted and div_exalted > 0 else None
+        last_trade_ts = int(last_trade_ts)
+        stale_hours = max(0, int((latest_ts - last_trade_ts) // 3600))
         chg_6h = None
-        if avg_6h and float(avg_6h) > 0:
+        # 마지막 거래가 6시간보다 오래 전이면 그 전 가격으로 변동률을 만들지 않는다.
+        if stale_hours <= 6 and avg_6h and float(avg_6h) > 0:
             raw_chg = ((float(ex_val) - float(avg_6h)) / float(avg_6h)) * 100.0
             # 단일 시간대 RMT/오입력 오염(저유동성 급등 또는 300% 초과 폭등)은 변동률에서 제외
             if not (raw_chg > 300.0 or (raw_chg > 150.0 and int(vol_1h or 0) < 10)):
@@ -725,12 +744,14 @@ def build_summary_poe2(conn: sqlite3.Connection, league: str) -> dict[str, Any]:
             "chaos": ex_r,
             "exalted": ex_r,
             "divine": div_r,
-            "volume_1h": int(vol_1h or 0),
+            "volume_1h": int(vol_1h or 0) if last_trade_ts == latest_ts else 0,
             "volume_24h": int(vol_24h or 0),
             "change_6h_pct": chg_6h,
             "avg_6h_chaos": round(float(avg_6h), 2) if avg_6h is not None else None,
             "sparkline_24h": spark_24h_map.get(item_id, []),
             "sparkline_7d": spark_7d_map.get(item_id, []),
+            "last_trade_ts": last_trade_ts,
+            "stale_hours": stale_hours,
         }
 
     # 급등 Top 10: 조건은 PoE1과 같고 단가만 엑잘티드(ex) 기준이다.
