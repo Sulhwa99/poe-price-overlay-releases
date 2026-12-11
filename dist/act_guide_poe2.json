@@ -1,0 +1,2437 @@
+{
+  "version": "1.1.0",
+  "game": "poe2",
+  "updated_at": "2026-12-11",
+  "source_credit": "poe2db.tw (CC BY-NC-SA 3.0)",
+  "acts": [
+    {
+      "id": "a1_01_riverbank",
+      "act": 1,
+      "step": 1,
+      "area_id": [
+        "G1_1"
+      ],
+      "area_ko": "강둑",
+      "area_en": "The Riverbank",
+      "required": true,
+      "tip": "튜토리얼 일직선 구역\n불어 터진 방아꾼 처치 후 야영지 진입",
+      "next_area": "클리어펠 야영지",
+      "layout_dir": "ne",
+      "layout_pattern": "linear",
+      "bonuses": [],
+      "layout_labels": {
+        "boss": "방아꾼",
+        "exit": "클리어펠 야영지",
+        "hint": "일직선 진행"
+      }
+    },
+    {
+      "id": "a1_02_clearfell_encampment",
+      "act": 1,
+      "step": 2,
+      "area_id": [
+        "G1_town"
+      ],
+      "area_ko": "클리어펠 야영지",
+      "area_en": "Clearfell Encampment",
+      "required": true,
+      "tip": "마을 NPC 대화 후 북쪽 출구로 클리어펠 진입",
+      "next_area": "클리어펠",
+      "layout_dir": "n",
+      "layout_pattern": "",
+      "bonuses": []
+    },
+    {
+      "id": "a1_03_clearfell",
+      "act": 1,
+      "step": 3,
+      "area_id": [
+        "G1_2"
+      ],
+      "area_ko": "클리어펠",
+      "area_en": "Clearfell",
+      "required": true,
+      "tip": "월드맵 출구 방향 외곽 따라 진행\n주황 불꽃(캠프·출구)·포식자 흔적 확인\n썩은 무리의 베이라 처치 시 냉기 저항 +10%",
+      "next_area": "그렐우드",
+      "layout_dir": "ne",
+      "layout_pattern": "wall_follow",
+      "bonuses": [
+        {
+          "id": "a1_beira_cold_res",
+          "label": "썩은 무리의 베이라 처치",
+          "reward": "냉기 저항 +10%",
+          "optional": false
+        },
+        {
+          "id": "a1_opt_campsite_gem",
+          "label": "신비한 캠프장 상자",
+          "reward": "미가공 스킬 젬 (Lv.1)",
+          "optional": true
+        }
+      ],
+      "layout_labels": {
+        "boss": "베이라",
+        "exit": "그렐우드",
+        "hint": "주황 불꽃"
+      }
+    },
+    {
+      "id": "a1_04_mud_burrow",
+      "act": 1,
+      "step": 4,
+      "area_id": [
+        "G1_3"
+      ],
+      "area_ko": "진흙 토굴",
+      "area_en": "Mud Burrow",
+      "required": false,
+      "tip": "선택 구역 (포식자 처치 → 렌리 보고)\n왼쪽 벽을 따라 반대편 끝까지 이동",
+      "next_area": "클리어펠",
+      "layout_dir": "",
+      "layout_pattern": "wall_follow",
+      "layout_variants": [
+        {
+          "label": "가로형",
+          "pattern": "wall_follow",
+          "dir": "e"
+        },
+        {
+          "label": "세로형",
+          "pattern": "wall_follow",
+          "dir": "n"
+        }
+      ],
+      "bonuses": [
+        {
+          "id": "a1_opt_devourer_gems",
+          "label": "포식자 처치 (렌리 보고)",
+          "reward": "스킬 젬 Lv.2 · 보조 젬 Lv.1",
+          "optional": true
+        }
+      ],
+      "layout_labels": {
+        "boss": "포식자",
+        "exit": "클리어펠",
+        "hint": "좌측 외곽벽"
+      }
+    },
+    {
+      "id": "a1_05_grelwood",
+      "act": 1,
+      "step": 5,
+      "area_id": [
+        "G1_4"
+      ],
+      "area_ko": "그렐우드",
+      "area_en": "The Grelwood",
+      "required": true,
+      "tip": "중앙 마름모 4지점 탐색\n빛나는 뿌리 → 거점 / 강 상류 → 붉은 계곡\n노란 버섯 → 으스스한 덩굴 입구",
+      "next_area": "붉은 계곡 / 으스스한 덩굴",
+      "layout_dir": "nw",
+      "layout_pattern": "four_corners",
+      "bonuses": [
+        {
+          "id": "a1_opt_areagne_hut",
+          "label": "아리아그네의 오두막",
+          "reward": "보조 젬 Lv.1 · 중형 플라스크",
+          "optional": true
+        },
+        {
+          "id": "a1_opt_brambleghast",
+          "label": "가시나무망령 처치",
+          "reward": "미가공 스킬 젬 (Lv.2)",
+          "optional": true
+        }
+      ],
+      "layout_labels": {
+        "wp": "영혼의 나무",
+        "event1": "오두막",
+        "event2": "붉은 계곡",
+        "exit": "으스스한 덩굴",
+        "hint": "강 상류·노란 버섯"
+      }
+    },
+    {
+      "id": "a1_06_red_vale",
+      "act": 1,
+      "step": 6,
+      "area_id": [
+        "G1_5"
+      ],
+      "area_ko": "붉은 계곡",
+      "area_en": "The Red Vale",
+      "required": true,
+      "tip": "외곽을 돌며 바닥의 붉은 핏줄 추적\n오벨리스크 3곳 활성화 후 녹왕 처치",
+      "next_area": "그렐우드",
+      "layout_dir": "",
+      "layout_pattern": "loop",
+      "bonuses": [],
+      "layout_labels": {
+        "event1": "오벨리스크 3",
+        "boss": "녹왕",
+        "hint": "붉은 핏줄"
+      }
+    },
+    {
+      "id": "a1_07_grim_tangle",
+      "act": 1,
+      "step": 7,
+      "area_id": [
+        "G1_6"
+      ],
+      "area_ko": "으스스한 덩굴",
+      "area_en": "The Grim Tangle",
+      "required": true,
+      "tip": "체크포인트 뒤 외곽 벽을 월드맵 출구 방향으로 진행\n공동묘지 이동 전 우나 대화(선택: 썩은 드루이드)",
+      "next_area": "영원한 자의 공동묘지",
+      "layout_dir": "ne",
+      "layout_pattern": "wall_follow",
+      "bonuses": [
+        {
+          "id": "a1_opt_rotten_druid",
+          "label": "썩은 드루이드 처치",
+          "reward": "미가공 보조 젬 (Lv.1)",
+          "optional": true
+        }
+      ],
+      "layout_labels": {
+        "event1": "썩은 드루이드",
+        "exit": "공동묘지",
+        "hint": "체크포인트 뒤 벽"
+      }
+    },
+    {
+      "id": "a1_08_cemetery",
+      "act": 1,
+      "step": 8,
+      "area_id": [
+        "G1_7"
+      ],
+      "area_ko": "영원한 자의 공동묘지",
+      "area_en": "Cemetery of the Eternals",
+      "required": true,
+      "tip": "외곽 시계 방향으로 능묘·무덤 열쇠 조각 2개 확보\n입구 반대편 추모의 문에서 라클란 처치",
+      "next_area": "집정관의 능묘 / 배우자의 무덤",
+      "layout_dir": "loop",
+      "layout_pattern": "loop",
+      "bonuses": [],
+      "layout_labels": {
+        "event1": "능묘·무덤",
+        "boss": "라클란",
+        "exit": "사냥터",
+        "hint": "시계 외곽"
+      }
+    },
+    {
+      "id": "a1_09_mausoleum",
+      "act": 1,
+      "step": 9,
+      "area_id": [
+        "G1_8"
+      ],
+      "area_ko": "집정관의 능묘",
+      "area_en": "Mausoleum of the Praetor",
+      "required": true,
+      "tip": "중앙 원형 십자(+) 방 기준 대각선·반대편에 보스방\n드레이븐 처치 후 열쇠 조각 획득",
+      "next_area": "영원한 자의 공동묘지",
+      "layout_dir": "",
+      "layout_pattern": "center_wp",
+      "bonuses": [
+        {
+          "id": "a1_opt_forgotten_riches",
+          "label": "잊혀진 제물 스위치",
+          "reward": "미가공 보조 젬 (Lv.1)",
+          "optional": true
+        }
+      ],
+      "layout_labels": {
+        "wp": "중앙 십자방",
+        "boss": "드레이븐",
+        "hint": "대각선 반대편"
+      }
+    },
+    {
+      "id": "a1_10_tomb_consort",
+      "act": 1,
+      "step": 10,
+      "area_id": [
+        "G1_9"
+      ],
+      "area_ko": "배우자의 무덤",
+      "area_en": "Tomb of the Consort",
+      "required": true,
+      "tip": "시작 지점 작은 벽면 쪽 매끄러운 외곽 따라 이동\n아시니아 처치 후 열쇠 조각 획득",
+      "next_area": "영원한 자의 공동묘지",
+      "layout_dir": "",
+      "layout_pattern": "wall_follow",
+      "bonuses": [
+        {
+          "id": "a1_opt_embattled_trove",
+          "label": "으스스한 보물 인카운터",
+          "reward": "미가공 보조 젬 (Lv.1)",
+          "optional": true
+        }
+      ],
+      "layout_labels": {
+        "boss": "아시니아",
+        "event1": "으스스한 보물",
+        "hint": "매끄러운 외곽"
+      }
+    },
+    {
+      "id": "a1_11_hunting_grounds",
+      "act": 1,
+      "step": 11,
+      "area_id": [
+        "G1_11"
+      ],
+      "area_ko": "사냥터",
+      "area_en": "Hunting Grounds",
+      "required": true,
+      "tip": "체크포인트 반대편 외곽 탐색\n소 사체 → 크로우벨 / 표지판 → 오검 농지\n메뚜기 떼 → 프레이쏜 입구",
+      "next_area": "프레이쏜 / 오검 농지",
+      "layout_dir": "ne",
+      "layout_pattern": "wall_follow",
+      "bonuses": [
+        {
+          "id": "a1_crowbell_sp",
+          "label": "까마귀종(크로우벨) 처치",
+          "reward": "무기 세트 패시브 스킬 포인트 +2",
+          "optional": false
+        },
+        {
+          "id": "a1_opt_bramble_hulk",
+          "label": "가시나무 거한 처치",
+          "reward": "미가공 보조 젬 (Lv.1)",
+          "optional": true
+        }
+      ],
+      "layout_labels": {
+        "boss": "까마귀종",
+        "event1": "프레이쏜",
+        "exit": "오검 농지",
+        "hint": "소 사체·표지판"
+      }
+    },
+    {
+      "id": "a1_12_freythorn",
+      "act": 1,
+      "step": 12,
+      "area_id": [
+        "G1_12"
+      ],
+      "area_ko": "프레이쏜",
+      "area_en": "Freythorn",
+      "required": false,
+      "tip": "사각 지형 위주로 의식 제단 4곳 활성화\n검은 연기·메뚜기 떼 따라 연무 속의 왕 처치",
+      "next_area": "오검 농지",
+      "layout_dir": "loop",
+      "layout_pattern": "loop",
+      "bonuses": [
+        {
+          "id": "a1_king_in_mists_spirit",
+          "label": "연무 속의 왕 처치",
+          "reward": "정신력 +30",
+          "optional": false
+        }
+      ],
+      "layout_labels": {
+        "event1": "의식 제단 4",
+        "boss": "연무 속의 왕",
+        "hint": "검은 연기"
+      }
+    },
+    {
+      "id": "a1_13_ogham_farmlands",
+      "act": 1,
+      "step": 13,
+      "area_id": [
+        "G1_13_1"
+      ],
+      "area_ko": "오검 농지",
+      "area_en": "Ogham Farmlands",
+      "required": true,
+      "tip": "흙길을 따라 진행 (수레 더미는 밭으로 우회)\n벽 뒤 오두막에서 우나의 류트 회수 → 오검 마을",
+      "next_area": "오검 마을",
+      "layout_dir": "ne",
+      "layout_pattern": "fork",
+      "bonuses": [
+        {
+          "id": "a1_unas_lute_sp",
+          "label": "우나의 오두막 (우나의 류트 반납)",
+          "reward": "무기 세트 패시브 스킬 포인트 +2",
+          "optional": false
+        },
+        {
+          "id": "a1_opt_crop_circle",
+          "label": "수수께끼의 원무늬 처치",
+          "reward": "미가공 스킬 젬 (Lv.4)",
+          "optional": true
+        }
+      ],
+      "layout_labels": {
+        "event1": "우나의 류트",
+        "exit": "오검 마을",
+        "hint": "흙길·수레"
+      }
+    },
+    {
+      "id": "a1_14_ogham_village",
+      "act": 1,
+      "step": 14,
+      "area_id": [
+        "G1_13_2"
+      ],
+      "area_ko": "오검 마을",
+      "area_en": "Ogham Village",
+      "required": true,
+      "tip": "윗벽을 따라 성벽 방향으로 사형 집행자 처치\n렌리의 대장장이 도구는 위·아래 외곽에서 회수",
+      "next_area": "저택 성벽",
+      "layout_dir": "n",
+      "layout_pattern": "wall_follow",
+      "bonuses": [
+        {
+          "id": "a1_opt_salvage_bench",
+          "label": "대장장이 상자 (빈 룬→렌리)",
+          "reward": "분해 작업대 해금",
+          "optional": true
+        }
+      ],
+      "layout_labels": {
+        "event1": "대장장이 상자",
+        "boss": "사형집행자",
+        "exit": "저택 성벽",
+        "hint": "윗벽 따라"
+      }
+    },
+    {
+      "id": "a1_15_manor_ramparts",
+      "act": 1,
+      "step": 15,
+      "area_id": [
+        "G1_14"
+      ],
+      "area_ko": "저택 성벽",
+      "area_en": "The Manor Ramparts",
+      "required": true,
+      "tip": "성벽 안쪽 벽을 따라 오검 저택으로 직진\n바깥쪽 벽에 선택 보상 교수대 위치",
+      "next_area": "오검 저택",
+      "layout_dir": "nw",
+      "layout_pattern": "linear",
+      "bonuses": [
+        {
+          "id": "a1_opt_gallows_rope",
+          "label": "교수대 밧줄 상호작용",
+          "reward": "미가공 보조 젬 (Lv.1)",
+          "optional": true
+        }
+      ],
+      "layout_labels": {
+        "event1": "교수대(바깥)",
+        "exit": "오검 저택",
+        "hint": "성벽 안쪽"
+      }
+    },
+    {
+      "id": "a1_16_ogham_manor",
+      "act": 1,
+      "step": 16,
+      "area_id": [
+        "G1_15"
+      ],
+      "area_ko": "오검 저택",
+      "area_en": "Ogham Manor",
+      "required": true,
+      "tip": "1·2층 다리 통과 후 하강 (예배당 기둥: 캔들마스)\n3층은 북동쪽 끝에서 지오너 백작 처치",
+      "next_area": "바스티리 외곽 (2막)",
+      "layout_dir": "se",
+      "layout_pattern": "boss_end",
+      "bonuses": [
+        {
+          "id": "a1_candlemass_life",
+          "label": "살아있는 의례 양초덩어리 처치",
+          "reward": "생명력 최대치 +20",
+          "optional": false
+        }
+      ],
+      "layout_labels": {
+        "event1": "양초덩어리",
+        "boss": "지오너 백작",
+        "hint": "다리·3층 북동"
+      }
+    },
+    {
+      "id": "a2_01_vastiri_outskirts",
+      "act": 2,
+      "step": 1,
+      "area_id": [
+        "G2_1"
+      ],
+      "area_ko": "바스티리 외곽",
+      "area_en": "Vastiri Outskirts",
+      "required": true,
+      "tip": "웨이포인트 외곽 벽을 따라 진행\n90도 꺾이는 터널 안 라트브레이커 처치 → 카라반 개방",
+      "next_area": "아르듀라 카라반",
+      "layout_dir": "",
+      "layout_pattern": "wall_follow",
+      "bonuses": [
+        {
+          "id": "a2_opt_raided_camp",
+          "label": "습격당한 야영지",
+          "reward": "미가공 보조 젬 (Lv.2)",
+          "optional": true
+        }
+      ],
+      "layout_labels": {
+        "boss": "라트브레이커",
+        "exit": "카라반",
+        "hint": "WP 외곽벽·90도 터널"
+      }
+    },
+    {
+      "id": "a2_02_ardura_caravan",
+      "act": 2,
+      "step": 2,
+      "area_id": [
+        "G2_town"
+      ],
+      "area_ko": "아르듀라 카라반",
+      "area_en": "The Ardura Caravan",
+      "required": true,
+      "tip": "2막 이동 거점\n사막 지도 장치로 다음 목적지 선택",
+      "next_area": "모둔 채석장",
+      "layout_dir": "",
+      "layout_pattern": "",
+      "bonuses": []
+    },
+    {
+      "id": "a2_03_mawdun_quarry",
+      "act": 2,
+      "step": 3,
+      "area_id": [
+        "G2_10_1"
+      ],
+      "area_ko": "모둔 채석장",
+      "area_en": "Mawdun Quarry",
+      "required": true,
+      "tip": "터널과 사각 개활지를 대각선으로 횡단\n체크포인트 방향 모둔 광산으로 진입",
+      "next_area": "모둔 광산",
+      "layout_dir": "",
+      "layout_pattern": "linear",
+      "bonuses": [
+        {
+          "id": "a2_opt_faridun_cache",
+          "label": "파리둔 전쟁 보관함",
+          "reward": "장인의 오브",
+          "optional": true
+        }
+      ],
+      "layout_labels": {
+        "event1": "파리둔 보관함",
+        "exit": "모둔 광산",
+        "hint": "대각선 횡단"
+      }
+    },
+    {
+      "id": "a2_04_mawdun_mine",
+      "act": 2,
+      "step": 4,
+      "area_id": [
+        "G2_10_2"
+      ],
+      "area_ko": "모둔 광산",
+      "area_en": "Mawdun Mine",
+      "required": true,
+      "tip": "입구 대각선 반대편을 향해 진행\n갈림길 좌측 원형 빛 구간 확인 후 루자 처치",
+      "next_area": "배반자의 통로",
+      "layout_dir": "",
+      "layout_pattern": "boss_end",
+      "bonuses": [],
+      "layout_labels": {
+        "boss": "루자",
+        "exit": "배반자의 통로",
+        "hint": "좌측 원형 빛"
+      }
+    },
+    {
+      "id": "a2_05_traitors_passage",
+      "act": 2,
+      "step": 5,
+      "area_id": [
+        "G2_2"
+      ],
+      "area_ko": "배반자의 통로",
+      "area_en": "Traitor's Passage",
+      "required": true,
+      "tip": "오르막 계단·교차로 확인 (벽 부적: 발발라)\n발발라 처치 후 반대 갈래 할라니 관문 이동",
+      "next_area": "할라니 관문",
+      "layout_dir": "",
+      "layout_pattern": "fork",
+      "bonuses": [
+        {
+          "id": "a2_opt_bell_chest",
+          "label": "황금 더미 종 상자",
+          "reward": "미가공 스킬 젬 (Lv.6)",
+          "optional": true
+        }
+      ],
+      "layout_labels": {
+        "boss": "발바라",
+        "exit": "할라니 관문",
+        "hint": "벽 부적"
+      }
+    },
+    {
+      "id": "a2_06_halani_gates",
+      "act": 2,
+      "step": 6,
+      "area_id": [
+        "G2_3",
+        "G2_3a",
+        "G2_3s"
+      ],
+      "area_ko": "할라니 관문",
+      "area_en": "The Halani Gates",
+      "required": true,
+      "tip": "계곡 안쪽 벽을 따라 관문 3곳 돌파\n자만라 조우 (아살라 멈춤 시 체크포인트 재소환)",
+      "next_area": "케스 / 마스토돈 불모지 / 거신의 계곡",
+      "layout_dir": "",
+      "layout_pattern": "linear",
+      "bonuses": [],
+      "layout_labels": {
+        "event1": "관문 3곳",
+        "boss": "자만라",
+        "exit": "케스·거신",
+        "hint": "계곡 안쪽 벽"
+      }
+    },
+    {
+      "id": "a2_07_trial_sekhemas",
+      "act": 2,
+      "step": 7,
+      "area_id": [
+        "G2_13"
+      ],
+      "area_ko": "세케마의 시련",
+      "area_en": "Trial of the Sekhemas",
+      "required": false,
+      "tip": "1차 전직 시련 구역 (발발라의 바리야 입장)",
+      "next_area": "아르듀라 카라반",
+      "layout_dir": "",
+      "layout_pattern": "",
+      "bonuses": []
+    },
+    {
+      "id": "a2_08_keth",
+      "act": 2,
+      "step": 8,
+      "area_id": [
+        "G2_4_1"
+      ],
+      "area_ko": "케스",
+      "area_en": "Keth",
+      "required": true,
+      "tip": "웨이포인트 벽 따라 대각선 반대 출구 이동\n모래 지붕 V자 지형에 카발라, 돌바닥 뱀이 유물 드랍",
+      "next_area": "잃어버린 도시",
+      "layout_dir": "",
+      "layout_pattern": "wall_follow",
+      "bonuses": [
+        {
+          "id": "a2_kabala_sp",
+          "label": "위압자 여왕 카발라 처치",
+          "reward": "무기 세트 패시브 스킬 포인트 +2",
+          "optional": false
+        }
+      ],
+      "layout_labels": {
+        "boss": "카발라",
+        "exit": "잃어버린 도시",
+        "hint": "WP 외곽벽"
+      }
+    },
+    {
+      "id": "a2_09_lost_city",
+      "act": 2,
+      "step": 9,
+      "area_id": [
+        "G2_4_2"
+      ],
+      "area_ko": "잃어버린 도시",
+      "area_en": "The Lost City",
+      "required": true,
+      "tip": "양쪽 외곽 벽 타고 중앙 다리 건너 반대편 진입\n십자 방 황금 무덤·딱정벌레 선택 확인",
+      "next_area": "묻힌 성소",
+      "layout_dir": "",
+      "layout_pattern": "wall_follow",
+      "bonuses": [
+        {
+          "id": "a2_opt_golden_tomb",
+          "label": "황금 무덤 상자",
+          "reward": "미가공 정신력 젬 (Lv.6~7)",
+          "optional": true
+        },
+        {
+          "id": "a2_opt_gilded_beetle",
+          "label": "케스의 보물 딱정벌레",
+          "reward": "무작위 주얼",
+          "optional": true
+        }
+      ],
+      "layout_labels": {
+        "event1": "황금 무덤",
+        "exit": "묻힌 성소",
+        "hint": "외곽벽→중앙 다리"
+      }
+    },
+    {
+      "id": "a2_10_buried_shrines",
+      "act": 2,
+      "step": 10,
+      "area_id": [
+        "G2_4_3"
+      ],
+      "area_ko": "묻힌 성소",
+      "area_en": "Buried Shrines",
+      "required": true,
+      "tip": "입구 방 방향 기준 외곽 따라 케스의 심장부 이동\n아자리안 처치 후 물의 정수 획득",
+      "next_area": "마스토돈 불모지",
+      "layout_dir": "ne",
+      "layout_pattern": "wall_follow",
+      "bonuses": [
+        {
+          "id": "a2_opt_protected_sarcophagus",
+          "label": "수상한 석관",
+          "reward": "미가공 보조 젬 (Lv.2)",
+          "optional": true
+        },
+        {
+          "id": "a2_opt_elemental_offering",
+          "label": "원소 공물 제단",
+          "reward": "화염/냉기/번개 저항 반지",
+          "optional": true
+        }
+      ],
+      "layout_labels": {
+        "event1": "석관·원소 공물",
+        "boss": "아자리안",
+        "exit": "마스토돈",
+        "hint": "입구 방향 외곽"
+      }
+    },
+    {
+      "id": "a2_11_mastodon_badlands",
+      "act": 2,
+      "step": 11,
+      "area_id": [
+        "G2_5_1"
+      ],
+      "area_ko": "마스토돈 불모지",
+      "area_en": "Mastodon Badlands",
+      "required": true,
+      "tip": "웨이포인트 외곽 벽 따라 월드맵 뼈 구덩이 방향 진행\n하이에나 처치로 태양 부족 유물 수집",
+      "next_area": "무광의 통로 / 뼈 구덩이",
+      "layout_dir": "",
+      "layout_pattern": "wall_follow",
+      "bonuses": [
+        {
+          "id": "a2_opt_bone_effigy",
+          "label": "화석화된 기념비",
+          "reward": "미가공 보조 젬 (Lv.2)",
+          "optional": true
+        }
+      ],
+      "layout_labels": {
+        "event1": "무광의 통로",
+        "exit": "뼈 구덩이",
+        "hint": "WP 외곽벽"
+      }
+    },
+    {
+      "id": "a2_11b_lightless_passage",
+      "act": 2,
+      "step": 12,
+      "area_id": [
+        "Abyss_Intro"
+      ],
+      "area_ko": "무광의 통로",
+      "area_en": "Lightless Passage",
+      "required": false,
+      "tip": "선택 구역 (우하단 입구 → 북서쪽 끝 고정)\n영혼의 우물 진입 시 심연 제작 해금",
+      "next_area": "마스토돈 불모지 / 영혼의 우물",
+      "layout_dir": "nw",
+      "layout_pattern": "linear",
+      "bonuses": [
+        {
+          "id": "a2_opt_well_of_souls",
+          "label": "영혼의 우물 진입",
+          "reward": "심연 제작 해금",
+          "optional": true
+        }
+      ],
+      "layout_labels": {
+        "event1": "영혼의 우물",
+        "exit": "마스토돈",
+        "hint": "우하→북서 고정"
+      }
+    },
+    {
+      "id": "a2_12_bone_pits",
+      "act": 2,
+      "step": 13,
+      "area_id": [
+        "G2_5_2"
+      ],
+      "area_ko": "뼈 구덩이",
+      "area_en": "The Bone Pits",
+      "required": true,
+      "tip": "중앙 뼈 구덩이를 돌아 반대편 끝에서 보스 처치\n유물 미획득 시 체크포인트 주변 하이에나 사냥",
+      "next_area": "거신의 계곡",
+      "layout_dir": "",
+      "layout_pattern": "boss_end",
+      "bonuses": [],
+      "layout_labels": {
+        "boss": "이크타브·에크바브",
+        "exit": "거신의 계곡",
+        "hint": "중앙 구덩이 우회"
+      }
+    },
+    {
+      "id": "a2_13_valley_titans",
+      "act": 2,
+      "step": 14,
+      "area_id": [
+        "G2_6"
+      ],
+      "area_ko": "거신의 계곡",
+      "area_en": "Valley of the Titans",
+      "required": true,
+      "tip": "외곽 순환 경로로 고대 봉인 3곳 해제\n거인 석상 시선 방향 참고 → 웨이포인트 뒤 메달리온 장착",
+      "next_area": "거신 석굴",
+      "layout_dir": "loop",
+      "layout_pattern": "loop",
+      "bonuses": [
+        {
+          "id": "a2_medallion_charm",
+          "label": "메달리온 제단 선택",
+          "reward": "호신부 슬롯 +1 · 충전량 30% / 지속시간 30% (택1)",
+          "optional": false
+        }
+      ],
+      "layout_labels": {
+        "event1": "봉인 3·제단",
+        "exit": "거신 석굴",
+        "hint": "석상 시선"
+      }
+    },
+    {
+      "id": "a2_14_titan_grotto",
+      "act": 2,
+      "step": 15,
+      "area_id": [
+        "G2_7"
+      ],
+      "area_ko": "거신 석굴",
+      "area_en": "The Titan Grotto",
+      "required": true,
+      "tip": "체크포인트 방향 벽을 따라 중앙 다리 2개 통과\n반대편 끝에서 잘마라트 처치 (화염 루비 획득)",
+      "next_area": "데샤르",
+      "layout_dir": "",
+      "layout_pattern": "wall_follow",
+      "bonuses": [],
+      "layout_labels": {
+        "boss": "잘마라트",
+        "exit": "데샤르",
+        "hint": "중앙 다리 2개"
+      }
+    },
+    {
+      "id": "a2_15_deshar",
+      "act": 2,
+      "step": 16,
+      "area_id": [
+        "G2_8",
+        "G2_8a"
+      ],
+      "area_ko": "데샤르",
+      "area_en": "Deshar",
+      "required": true,
+      "tip": "직선 횡단 후 반대편 큰 탑 주변 쓰러진 데카라 탐색\n불 켜진 화로 건물이 통곡의 길 출구",
+      "next_area": "통곡의 길",
+      "layout_dir": "",
+      "layout_pattern": "linear",
+      "bonuses": [
+        {
+          "id": "a2_final_letter_sp",
+          "label": "마지막 편지 반납",
+          "reward": "무기 세트 패시브 스킬 포인트 +2",
+          "optional": false
+        },
+        {
+          "id": "a2_opt_unremembered_corpse",
+          "label": "잊혀진 시신 상호작용",
+          "reward": "장인의 오브",
+          "optional": true
+        }
+      ],
+      "layout_labels": {
+        "event1": "마지막 편지",
+        "exit": "통곡의 길",
+        "hint": "화로 건물"
+      }
+    },
+    {
+      "id": "a2_16_path_mourning",
+      "act": 2,
+      "step": 17,
+      "area_id": [
+        "G2_9_1"
+      ],
+      "area_ko": "통곡의 길",
+      "area_en": "Path of Mourning",
+      "required": true,
+      "tip": "삼각형 지형 (직진 후 반대 벽에서 90도 회전)\n시작점 동일선상 출구로 이동",
+      "next_area": "데샤르의 첨탑",
+      "layout_dir": "",
+      "layout_pattern": "linear",
+      "bonuses": [
+        {
+          "id": "a2_opt_silent_urn",
+          "label": "침묵하는 단지 처치",
+          "reward": "스킬 젬 Lv.8 / 보조 젬 Lv.2",
+          "optional": true
+        }
+      ],
+      "layout_labels": {
+        "event1": "침묵하는 단지",
+        "exit": "데샤르의 첨탑",
+        "hint": "직진→90도 회전"
+      }
+    },
+    {
+      "id": "a2_17_spires_deshar",
+      "act": 2,
+      "step": 18,
+      "area_id": [
+        "G2_9_2"
+      ],
+      "area_ko": "데샤르의 첨탑",
+      "area_en": "The Spires of Deshar",
+      "required": true,
+      "tip": "입구 가로 동일선상 1행에 토르 굴 위치\n안쪽 격자 G자 연결 탑에서 가루칸의 자매들 제단 확인",
+      "next_area": "드레드노트",
+      "layout_dir": "",
+      "layout_pattern": "fork",
+      "bonuses": [
+        {
+          "id": "a2_sisters_garukhan_light_res",
+          "label": "가루칸의 자매들 제단",
+          "reward": "번개 저항 +10%",
+          "optional": false
+        }
+      ],
+      "layout_labels": {
+        "event1": "가루칸 자매",
+        "boss": "토르 굴",
+        "hint": "가로 1행·G자 탑"
+      }
+    },
+    {
+      "id": "a2_18_dreadnought",
+      "act": 2,
+      "step": 19,
+      "area_id": [
+        "G2_12"
+      ],
+      "area_ko": "드레드노트",
+      "area_en": "Dreadnought",
+      "required": true,
+      "tip": "선형 지그재그 단일 경로 돌파\n끝 지점에서 흉물 자만라 처치 후 3막 이동",
+      "next_area": "모래에 휩쓸린 습지 (3막)",
+      "layout_dir": "",
+      "layout_pattern": "linear",
+      "bonuses": [],
+      "layout_labels": {
+        "boss": "흉물 자만라",
+        "exit": "3막 습지",
+        "hint": "선형 지그재그"
+      }
+    },
+    {
+      "id": "a3_01_sandswept_marsh",
+      "act": 3,
+      "step": 1,
+      "area_id": [
+        "G3_1"
+      ],
+      "area_ko": "모래에 휩쓸린 습지",
+      "area_en": "Sandswept Marsh",
+      "required": true,
+      "tip": "통로 구간 통과 후 정글 개활지 대각 코너 진입\n야영지 입구 반대편 코너에 오로크 모닥불 위치",
+      "next_area": "지구라트 야영지",
+      "layout_dir": "",
+      "layout_pattern": "linear",
+      "bonuses": [
+        {
+          "id": "a3_opt_rootdredge",
+          "label": "뿌리준설자 처치",
+          "reward": "미가공 스킬 젬 (Lv.9)",
+          "optional": true
+        },
+        {
+          "id": "a3_opt_orok_campfire",
+          "label": "오로크 모닥불 상자",
+          "reward": "하위 쥬얼러 오브",
+          "optional": true
+        }
+      ],
+      "layout_labels": {
+        "event1": "오로크 모닥불",
+        "exit": "지구라트 야영지",
+        "hint": "대각 코너"
+      }
+    },
+    {
+      "id": "a3_02_ziggurat_encampment",
+      "act": 3,
+      "step": 2,
+      "area_id": [
+        "G3_town"
+      ],
+      "area_ko": "지구라트 야영지",
+      "area_en": "Ziggurat Encampment",
+      "required": true,
+      "tip": "3막 거점 (알바·오스왈드 대화 후 밀림 유적 출발)",
+      "next_area": "밀림 유적",
+      "layout_dir": "",
+      "layout_pattern": "",
+      "bonuses": []
+    },
+    {
+      "id": "a3_03_jungle_ruins",
+      "act": 3,
+      "step": 3,
+      "area_id": [
+        "G3_3"
+      ],
+      "area_ko": "밀림 유적",
+      "area_en": "Jungle Ruins",
+      "required": true,
+      "tip": "외곽을 훑으며 입구 반대편 출구 탐색\n출구 인근 은빛주먹 처치 (탐험가 야영지 표시 지원)",
+      "next_area": "독액 지하실 / 들끓는 불모지",
+      "layout_dir": "",
+      "layout_pattern": "wall_follow",
+      "bonuses": [
+        {
+          "id": "a3_silverfist_sp",
+          "label": "강력한 은빛주먹 처치",
+          "reward": "무기 세트 패시브 스킬 포인트 +2",
+          "optional": false
+        },
+        {
+          "id": "a3_opt_grave_and_camp",
+          "label": "밀림 무덤·곤경 야영지",
+          "reward": "희귀 허리띠(세르비) · 희귀 장갑",
+          "optional": true
+        }
+      ],
+      "layout_labels": {
+        "boss": "은빛주먹",
+        "event1": "독액 지하실",
+        "exit": "들끓는 불모지",
+        "hint": "입구 반대편"
+      }
+    },
+    {
+      "id": "a3_04_venom_crypts",
+      "act": 3,
+      "step": 4,
+      "area_id": [
+        "G3_4"
+      ],
+      "area_ko": "독액 지하실",
+      "area_en": "The Venom Crypts",
+      "required": false,
+      "tip": "입구 연결이 1곳이면 중앙, 여러 곳이면 입구 벽면 추적\n시신에서 독액 회수 후 마을 세르비에게 반납",
+      "next_area": "들끓는 불모지",
+      "layout_dir": "",
+      "layout_pattern": "wall_follow",
+      "bonuses": [
+        {
+          "id": "a3_venom_draught",
+          "label": "독액 영약 선택 (세르비 반납)",
+          "reward": "기절 25% / 원소상태이상 30% / 마나재생 25% (택1)",
+          "optional": false
+        },
+        {
+          "id": "a3_opt_venom_sarcophagus",
+          "label": "석관 방 보상 석관",
+          "reward": "미가공 보조 젬 (Lv.3)",
+          "optional": true
+        }
+      ],
+      "layout_labels": {
+        "event1": "독액 시신",
+        "exit": "들끓는 불모지",
+        "hint": "입구 연결 따라"
+      }
+    },
+    {
+      "id": "a3_05_infested_barrens",
+      "act": 3,
+      "step": 5,
+      "area_id": [
+        "G3_2_1"
+      ],
+      "area_ko": "들끓는 불모지",
+      "area_en": "Infested Barrens",
+      "required": true,
+      "tip": "웨이포인트 이후 벌집 바닥 외곽 탐색\n좁은 입구 → 아자크 습지대 / 넓은 입구 → 키메랄 습지대",
+      "next_area": "아자크 습지대 / 키메랄 습지대",
+      "layout_dir": "",
+      "layout_pattern": "wall_follow",
+      "bonuses": [
+        {
+          "id": "a3_opt_troubled_camp_boots",
+          "label": "곤경에 처한 야영지 상자",
+          "reward": "희귀 장화",
+          "optional": true
+        }
+      ],
+      "layout_labels": {
+        "event1": "아자크(좁은입구)",
+        "exit": "키메랄(넓은입구)",
+        "hint": "벌집 외곽"
+      }
+    },
+    {
+      "id": "a3_06_azak_bog",
+      "act": 3,
+      "step": 6,
+      "area_id": [
+        "G3_7"
+      ],
+      "area_ko": "아자크 습지대",
+      "area_en": "The Azak Bog",
+      "required": false,
+      "tip": "가장 깊은 외곽 사분면 코너에 이그나그두크 위치\n어려울 시 화염 피부 제단(임시 화저 +25%) 활용",
+      "next_area": "들끓는 불모지",
+      "layout_dir": "",
+      "layout_pattern": "boss_end",
+      "bonuses": [
+        {
+          "id": "a3_ignagduk_spirit",
+          "label": "습지대 마녀 이그나그두크 처치",
+          "reward": "정신력 +30",
+          "optional": false
+        }
+      ],
+      "layout_labels": {
+        "boss": "이그나그두크",
+        "hint": "가장 깊은 코너"
+      }
+    },
+    {
+      "id": "a3_07_chimeral_wetlands",
+      "act": 3,
+      "step": 7,
+      "area_id": [
+        "G3_5"
+      ],
+      "area_ko": "키메랄 습지대",
+      "area_en": "Chimeral Wetlands",
+      "required": true,
+      "tip": "좌측 벽을 따라 북쪽 혼돈의 사원(WP) 확인\n자이클루시언 처치 후 뒤편 지콰니의 기계실 이동",
+      "next_area": "지콰니의 기계실",
+      "layout_dir": "",
+      "layout_pattern": "wall_follow",
+      "bonuses": [
+        {
+          "id": "a3_opt_ravaged_camp_helm",
+          "label": "유린당한 야영지 상자",
+          "reward": "희귀 투구",
+          "optional": true
+        }
+      ],
+      "layout_labels": {
+        "event1": "혼돈의 사원",
+        "boss": "자이클루시언",
+        "exit": "기계실",
+        "hint": "좌측 외곽벽"
+      }
+    },
+    {
+      "id": "a3_08_trial_chaos",
+      "act": 3,
+      "step": 8,
+      "area_id": [
+        "G3_10"
+      ],
+      "area_ko": "혼돈의 시련",
+      "area_en": "The Trial of Chaos",
+      "required": false,
+      "tip": "혼돈의 사원 북쪽 입구 위치 (전직 시련 거점)",
+      "next_area": "지콰니의 기계실",
+      "layout_dir": "n",
+      "layout_pattern": "",
+      "bonuses": []
+    },
+    {
+      "id": "a3_09_jiquani_machinarium",
+      "act": 3,
+      "step": 9,
+      "area_id": [
+        "G3_6_1"
+      ],
+      "area_ko": "지콰니의 기계실",
+      "area_en": "Jiquani's Machinarium",
+      "required": true,
+      "tip": "주 터널 따라 소형 영혼 핵 3개 확보\n첫 차단 직전 마지막 회전 방향 상단 코너에 검은턱",
+      "next_area": "지콰니의 지성소",
+      "layout_dir": "",
+      "layout_pattern": "linear",
+      "bonuses": [
+        {
+          "id": "a3_blackjaw_fire_res",
+          "label": "잔류하는 검은턱 처치",
+          "reward": "화염 저항 +10%",
+          "optional": false
+        },
+        {
+          "id": "a3_opt_supply_room",
+          "label": "보급실 (소형 영혼 핵)",
+          "reward": "희귀 상자 3개",
+          "optional": true
+        }
+      ],
+      "layout_labels": {
+        "boss": "검은턱",
+        "event1": "영혼핵 3",
+        "exit": "지성소",
+        "hint": "상단 코너"
+      }
+    },
+    {
+      "id": "a3_10_jiquani_sanctum",
+      "act": 3,
+      "step": 10,
+      "area_id": [
+        "G3_6_2"
+      ],
+      "area_ko": "지콰니의 지성소",
+      "area_en": "Jiquani's Sanctum",
+      "required": true,
+      "tip": "바닥 사각 문양 따라 발전기 2곳 가동 후 지코아틀 처치\n(주의: 사망·체크포인트 재소환 시 영혼 핵 소실)",
+      "next_area": "마틀란 수로",
+      "layout_dir": "",
+      "layout_pattern": "four_corners",
+      "bonuses": [],
+      "layout_labels": {
+        "event1": "발전기 2곳",
+        "boss": "지코아틀",
+        "exit": "마틀란 수로",
+        "hint": "사각 문양"
+      }
+    },
+    {
+      "id": "a3_11_matlan_waterways",
+      "act": 3,
+      "step": 11,
+      "area_id": [
+        "G3_2_2"
+      ],
+      "area_ko": "마틀란 수로",
+      "area_en": "The Matlan Waterways",
+      "required": true,
+      "tip": "지그재그 단일 경로 따라 운하 지렛대(압력판) 작동\n끝까지 배수 후 물에 잠긴 도시 개방",
+      "next_area": "물에 잠긴 도시",
+      "layout_dir": "",
+      "layout_pattern": "linear",
+      "bonuses": [],
+      "layout_labels": {
+        "event1": "운하 지렛대",
+        "exit": "물에 잠긴 도시",
+        "hint": "지그재그 단일길"
+      }
+    },
+    {
+      "id": "a3_12_drowned_city",
+      "act": 3,
+      "step": 12,
+      "area_id": [
+        "G3_8"
+      ],
+      "area_ko": "물에 잠긴 도시",
+      "area_en": "The Drowned City",
+      "required": true,
+      "tip": "도로 따라 다리 건너 90도 꺾이는 매복 지점 통과\n북·동쪽 외곽에서 오물의 정점·녹아내린 금고 탐색",
+      "next_area": "오물의 정점",
+      "layout_dir": "",
+      "layout_pattern": "wall_follow",
+      "bonuses": [],
+      "layout_labels": {
+        "event1": "녹아내린 금고",
+        "exit": "오물의 정점",
+        "hint": "다리·북동 외곽"
+      }
+    },
+    {
+      "id": "a3_13_molten_vault",
+      "act": 3,
+      "step": 13,
+      "area_id": [
+        "G3_9"
+      ],
+      "area_ko": "녹아내린 금고",
+      "area_en": "The Molten Vault",
+      "required": false,
+      "tip": "선택 구역 (좌→우 뱀형 선형 통로)\n멕툴 처치 후 오스왈드 대화로 제련 작업대 해금",
+      "next_area": "물에 잠긴 도시",
+      "layout_dir": "e",
+      "layout_pattern": "linear",
+      "bonuses": [
+        {
+          "id": "a3_opt_reforging_bench",
+          "label": "멕툴 처치 (오스왈드)",
+          "reward": "제련 작업대(3:1) 해금",
+          "optional": true
+        },
+        {
+          "id": "a3_opt_frost_core",
+          "label": "서리 핵 마그마 흐름",
+          "reward": "보조 젬 Lv.3 · 희귀 반지",
+          "optional": true
+        }
+      ],
+      "layout_labels": {
+        "boss": "멕툴",
+        "exit": "물에 잠긴 도시",
+        "hint": "좌→우 뱀형 통로"
+      }
+    },
+    {
+      "id": "a3_14_apex_filth",
+      "act": 3,
+      "step": 14,
+      "area_id": [
+        "G3_11"
+      ],
+      "area_ko": "오물의 정점",
+      "area_en": "Apex of Filth",
+      "required": true,
+      "tip": "체크포인트 이후 갈라지는 외곽 벽 따라 진행\n상단 양쪽 코너에서 오물의 여왕 처치",
+      "next_area": "코펙의 사원",
+      "layout_dir": "",
+      "layout_pattern": "wall_follow",
+      "bonuses": [
+        {
+          "id": "a3_opt_mushroom_cauldron",
+          "label": "버섯 3종 반납",
+          "reward": "생명력·마나 플라스크",
+          "optional": true
+        }
+      ],
+      "layout_labels": {
+        "event1": "버섯 3종",
+        "boss": "오물의 여왕",
+        "exit": "코펙의 사원",
+        "hint": "상단 양 코너"
+      }
+    },
+    {
+      "id": "a3_15_temple_kopec",
+      "act": 3,
+      "step": 15,
+      "area_id": [
+        "G3_12"
+      ],
+      "area_ko": "코펙의 사원",
+      "area_en": "Temple of Kopec",
+      "required": true,
+      "tip": "삼각형 외곽 꼭지점 계단으로 상승 (2층은 틈새 반대편)\n정상에서 케출리 처치 후 시간의 관문 개방",
+      "next_area": "웃자알",
+      "layout_dir": "",
+      "layout_pattern": "wall_follow",
+      "bonuses": [],
+      "layout_labels": {
+        "boss": "케출리",
+        "exit": "웃자알",
+        "hint": "삼각 외곽 계단"
+      }
+    },
+    {
+      "id": "a3_16_utzaal",
+      "act": 3,
+      "step": 16,
+      "area_id": [
+        "G3_14"
+      ],
+      "area_ko": "웃자알",
+      "area_en": "Utzaal",
+      "required": true,
+      "tip": "큰 도로를 따라 바이퍼 나푸앗지 처치 후 아고라트 이동\n바알 골리앗 처치 시 희생의 심장 획득",
+      "next_area": "아고라트",
+      "layout_dir": "",
+      "layout_pattern": "linear",
+      "bonuses": [],
+      "layout_labels": {
+        "boss": "바이퍼 나푸앗지",
+        "exit": "아고라트",
+        "hint": "큰 도로 따라"
+      }
+    },
+    {
+      "id": "a3_17_aggorat",
+      "act": 3,
+      "step": 17,
+      "area_id": [
+        "G3_16"
+      ],
+      "area_ko": "아고라트",
+      "area_en": "Aggorat",
+      "required": true,
+      "tip": "영창 소리 광장 체크포인트 이후 양옆 제단 확인\n피의 희생 완료 후 붉은 수로를 따라 검은 내실 진입",
+      "next_area": "검은 내실",
+      "layout_dir": "",
+      "layout_pattern": "boss_end",
+      "bonuses": [
+        {
+          "id": "a3_blood_sacrifice_sp",
+          "label": "피의 희생 제단 완료",
+          "reward": "무기 세트 패시브 스킬 포인트 +2",
+          "optional": false
+        }
+      ],
+      "layout_labels": {
+        "event1": "피의 희생 제단",
+        "exit": "검은 내실",
+        "hint": "붉은 수로"
+      }
+    },
+    {
+      "id": "a3_18_black_chambers",
+      "act": 3,
+      "step": 18,
+      "area_id": [
+        "G3_17"
+      ],
+      "area_ko": "검은 내실",
+      "area_en": "The Black Chambers",
+      "required": true,
+      "tip": "직사각형 3구획을 다리로 건너 반대편 끝 진입\n도리아니 처치 후 4막 킹스마치로 이동",
+      "next_area": "킹스마치 (4막)",
+      "layout_dir": "",
+      "layout_pattern": "linear",
+      "bonuses": [],
+      "layout_labels": {
+        "boss": "도리아니",
+        "exit": "4막 킹스마치",
+        "hint": "다리 3구획"
+      }
+    },
+    {
+      "id": "a4_01_kingsmarch",
+      "act": 4,
+      "step": 1,
+      "area_id": [
+        "G4_town"
+      ],
+      "area_ko": "킹스마치",
+      "area_en": "Kingsmarch",
+      "required": true,
+      "tip": "4막 항구 거점\n알바 용선 증서 수령 후 마코루와 대화해 섬 출항",
+      "next_area": "혈족의 섬 / 닻의 만 / 와카파누 섬",
+      "layout_dir": "",
+      "layout_pattern": "",
+      "bonuses": []
+    },
+    {
+      "id": "a4_02_isle_of_kin",
+      "act": 4,
+      "step": 2,
+      "area_id": [
+        "G4_1_1"
+      ],
+      "area_ko": "혈족의 섬",
+      "area_en": "Isle of Kin",
+      "required": true,
+      "tip": "체크포인트 벽 따라 반대편 화산 땅굴 진입\n1구획 찢어진 지도 조각·눈먼 짐승(상위 룬) 확인",
+      "next_area": "화산 땅굴",
+      "layout_dir": "",
+      "layout_pattern": "wall_follow",
+      "bonuses": [
+        {
+          "id": "a4_opt_blind_beast_rune",
+          "label": "눈먼 짐승 처치 (0.4+)",
+          "reward": "빈 상위 룬 → 상급 룬",
+          "optional": true
+        },
+        {
+          "id": "a4_opt_abandoned_dig",
+          "label": "버려진 탐광 현장 상자",
+          "reward": "하위 쥬얼러 오브",
+          "optional": true
+        },
+        {
+          "id": "a4_opt_beast_pen",
+          "label": "야수 우리 희귀 처치",
+          "reward": "스킬 젬 Lv.12 · 보조 젬 Lv.4",
+          "optional": true
+        }
+      ],
+      "layout_labels": {
+        "boss": "눈먼 짐승",
+        "exit": "화산 땅굴",
+        "hint": "체크포인트 벽"
+      }
+    },
+    {
+      "id": "a4_03_volcanic_warrens",
+      "act": 4,
+      "step": 3,
+      "area_id": [
+        "G4_1_2"
+      ],
+      "area_ko": "화산 땅굴",
+      "area_en": "Volcanic Warrens",
+      "required": true,
+      "tip": "입구 방향 기준 WP·비WP 벽을 따라 크루톡 처치\n화산 둥지 처치 시 품질 10% 저항 반지 획득",
+      "next_area": "닻의 만",
+      "layout_dir": "",
+      "layout_pattern": "wall_follow",
+      "layout_variants": [
+        {
+          "label": "세로형",
+          "pattern": "wall_follow",
+          "dir": "n"
+        },
+        {
+          "label": "가로형",
+          "pattern": "wall_follow",
+          "dir": "e"
+        }
+      ],
+      "bonuses": [
+        {
+          "id": "a4_opt_volcanic_nest",
+          "label": "화산 둥지 희귀 처치",
+          "reward": "품질 10% 저항 반지",
+          "optional": true
+        }
+      ],
+      "layout_labels": {
+        "event1": "화산 둥지",
+        "boss": "크루톡",
+        "exit": "닻의 만",
+        "hint": "입구 기준 벽"
+      }
+    },
+    {
+      "id": "a4_04_kedge_bay",
+      "act": 4,
+      "step": 4,
+      "area_id": [
+        "G4_2_1"
+      ],
+      "area_ko": "닻의 만",
+      "area_en": "Kedge Bay",
+      "required": true,
+      "tip": "해안과 내륙 사이 선형 경로로 여정의 끝 이동\n죽은 자의 상자에서 뜯긴 지도 조각 회수",
+      "next_area": "여정의 끝",
+      "layout_dir": "",
+      "layout_pattern": "linear",
+      "bonuses": [],
+      "layout_labels": {
+        "event1": "지도 조각",
+        "exit": "여정의 끝",
+        "hint": "해안·내륙 선형"
+      }
+    },
+    {
+      "id": "a4_05_journeys_end",
+      "act": 4,
+      "step": 5,
+      "area_id": [
+        "G4_2_2"
+      ],
+      "area_ko": "여정의 끝",
+      "area_en": "Journey's End",
+      "required": true,
+      "tip": "웨이포인트 쪽 해안 절벽 따라 하틀린 선장 처치\n프레야 하틀린 구출 후 투젠에게 패시브 +2 수령",
+      "next_area": "와카파누 섬",
+      "layout_dir": "",
+      "layout_pattern": "linear",
+      "bonuses": [
+        {
+          "id": "a4_freya_tujen_sp",
+          "label": "프레야 하틀린·옴니포비아 처치 (투젠 반납)",
+          "reward": "무기 세트 패시브 스킬 포인트 +2",
+          "optional": false
+        }
+      ],
+      "layout_labels": {
+        "boss": "프레야·하틀린",
+        "exit": "와카파누 섬",
+        "hint": "해안 절벽"
+      }
+    },
+    {
+      "id": "a4_06_whakapanu_island",
+      "act": 4,
+      "step": 6,
+      "area_id": [
+        "G4_3_1"
+      ],
+      "area_ko": "와카파누 섬",
+      "area_en": "Whakapanu Island",
+      "required": true,
+      "tip": "비체크포인트 외곽 벽 따라 노래하는 암굴 진입\n상어 지느러미(카이마나)·석화된 해적 지도 조각 확인",
+      "next_area": "노래하는 암굴",
+      "layout_dir": "",
+      "layout_pattern": "wall_follow",
+      "bonuses": [
+        {
+          "id": "a4_shark_fin_kaimana",
+          "label": "상어 지느러미 반납 (카이마나)",
+          "reward": "카옴의 가르침(방어·회피·ES +30%) / 라키아타의 가르침(방어도 원소적용·튕겨내기·ES 재충전 가속) 택1",
+          "optional": false
+        },
+        {
+          "id": "a4_opt_crabshell_cavern",
+          "label": "게딱지 암굴 처치",
+          "reward": "미가공 보조 젬 (Lv.4)",
+          "optional": true
+        }
+      ],
+      "layout_labels": {
+        "event1": "상어 지느러미",
+        "exit": "노래하는 암굴",
+        "hint": "비WP 외곽벽"
+      }
+    },
+    {
+      "id": "a4_07_singing_caverns",
+      "act": 4,
+      "step": 7,
+      "area_id": [
+        "G4_3_2"
+      ],
+      "area_ko": "노래하는 암굴",
+      "area_en": "Singing Caverns",
+      "required": true,
+      "tip": "호수 외곽 원형 순회로 디아모라 처치\n(가로 입구는 중앙 호수 확인 · 부르는 조개 선택)",
+      "next_area": "히네코라의 눈",
+      "layout_dir": "",
+      "layout_pattern": "loop",
+      "layout_variants": [
+        {
+          "label": "외곽 원형",
+          "pattern": "loop",
+          "dir": "loop"
+        },
+        {
+          "label": "중앙 호수형",
+          "pattern": "center_wp",
+          "dir": "n"
+        }
+      ],
+      "bonuses": [
+        {
+          "id": "a4_opt_beckoning_clam",
+          "label": "부르는 조개 (진주→로그)",
+          "reward": "희귀 진줏빛 목걸이",
+          "optional": true
+        },
+        {
+          "id": "a4_opt_egg_cave",
+          "label": "알 동굴 알 파괴",
+          "reward": "미가공 보조 젬 (Lv.4)",
+          "optional": true
+        }
+      ],
+      "layout_labels": {
+        "event1": "부르는 조개",
+        "boss": "디아모라",
+        "exit": "히네코라의 눈",
+        "hint": "호수 외곽·중앙"
+      }
+    },
+    {
+      "id": "a4_08_eye_of_hinekora",
+      "act": 4,
+      "step": 8,
+      "area_id": [
+        "G4_4_1"
+      ],
+      "area_ko": "히네코라의 눈",
+      "area_en": "Eye of Hinekora",
+      "required": true,
+      "tip": "고정 십자 동선 (안쪽 길 따라 3시험 진행)\n폭포 뒤 상자 및 외곽 고요한 전당 경의 표하기",
+      "next_area": "죽음의 전당",
+      "layout_dir": "",
+      "layout_pattern": "linear",
+      "bonuses": [
+        {
+          "id": "a4_navalis_rest_mana",
+          "label": "나발리의 휴식처",
+          "reward": "최대 마나 5% 증가",
+          "optional": false
+        },
+        {
+          "id": "a4_opt_waterfall_chest",
+          "label": "폭포 뒤 희귀 상자",
+          "reward": "미가공 정신력 젬 (Lv.12)",
+          "optional": true
+        }
+      ],
+      "layout_labels": {
+        "event1": "3시험·폭포 상자",
+        "exit": "죽음의 전당",
+        "hint": "고정 십자 동선"
+      }
+    },
+    {
+      "id": "a4_09_halls_of_dead",
+      "act": 4,
+      "step": 9,
+      "area_id": [
+        "G4_4_2"
+      ],
+      "area_ko": "죽음의 전당",
+      "area_en": "Halls of the Dead",
+      "required": true,
+      "tip": "고정 4모서리 외곽 순회로 시험 3종 문신 보상 선택\n끝 지점 하얀 야마 처치 후 은화 획득",
+      "next_area": "선조들의 심판",
+      "layout_dir": "loop",
+      "layout_pattern": "loop",
+      "bonuses": [
+        {
+          "id": "a4_yama_the_white_sp",
+          "label": "하얀 야마 처치",
+          "reward": "무기 세트 패시브 스킬 포인트 +2",
+          "optional": false
+        },
+        {
+          "id": "a4_ancestral_tattoo",
+          "label": "선조 문신 선택",
+          "reward": "민첩+5·번저+5% / 지능+5·냉저+5% / 힘+5·화저+5% (택1)",
+          "optional": false
+        }
+      ],
+      "layout_labels": {
+        "event1": "시험 3종",
+        "boss": "하얀 야마",
+        "exit": "선조들의 심판",
+        "hint": "4모서리 순회"
+      }
+    },
+    {
+      "id": "a4_10_trial_ancestors",
+      "act": 4,
+      "step": 10,
+      "area_id": [
+        "G4_4_3"
+      ],
+      "area_ko": "선조들의 심판",
+      "area_en": "Trial of the Ancestors",
+      "required": false,
+      "tip": "죽음의 전당 안쪽 입구 연결\n나발리에게 은화 반납 시 패시브 +2 수령",
+      "next_area": "버려진 감옥",
+      "layout_dir": "",
+      "layout_pattern": "",
+      "bonuses": []
+    },
+    {
+      "id": "a4_11_abandoned_prison",
+      "act": 4,
+      "step": 11,
+      "area_id": [
+        "G4_5_1"
+      ],
+      "area_ko": "버려진 감옥",
+      "area_en": "Abandoned Prison",
+      "required": true,
+      "tip": "함선 쪽 외곽 통로 따라 예배당 열쇠 획득\n정의의 여신 제단에서 플라스크 회복 보너스 선택",
+      "next_area": "독방 감금실",
+      "layout_dir": "",
+      "layout_pattern": "wall_follow",
+      "bonuses": [
+        {
+          "id": "a4_goddess_justice_flask",
+          "label": "정의의 여신 선택",
+          "reward": "플라스크 생명력 회복 30% / 마나 회복 30% (택1)",
+          "optional": false
+        }
+      ],
+      "layout_labels": {
+        "event1": "정의의 여신",
+        "exit": "독방 감금실",
+        "hint": "함선 외곽"
+      }
+    },
+    {
+      "id": "a4_12_solitary_confinement",
+      "act": 4,
+      "step": 12,
+      "area_id": [
+        "G4_5_2"
+      ],
+      "area_ko": "독방 감금실",
+      "area_en": "Solitary Confinement",
+      "required": true,
+      "tip": "파도 치는 해안 벽을 따라 끝 지점 이동\n포로 체력 50% 이하 시 쇠뇌 3회 작동해 처치",
+      "next_area": "때까치 섬",
+      "layout_dir": "",
+      "layout_pattern": "linear",
+      "bonuses": [],
+      "layout_labels": {
+        "boss": "포로(쇠뇌 3회)",
+        "exit": "때까치 섬",
+        "hint": "파도 해안벽"
+      }
+    },
+    {
+      "id": "a4_13_shrike_island",
+      "act": 4,
+      "step": 13,
+      "area_id": [
+        "G4_7"
+      ],
+      "area_ko": "때까치 섬",
+      "area_en": "Shrike Island",
+      "required": true,
+      "tip": "시계·반시계 안쪽 나선 방향으로 진행\n시신 둥지(지도 조각) 회수 후 하늘의 재앙 처치",
+      "next_area": "아라스타스",
+      "layout_dir": "loop",
+      "layout_pattern": "loop",
+      "bonuses": [],
+      "layout_labels": {
+        "event1": "시신 둥지",
+        "boss": "하늘의 재앙",
+        "exit": "아라스타스",
+        "hint": "안쪽 나선"
+      }
+    },
+    {
+      "id": "a4_14_arastas",
+      "act": 4,
+      "step": 14,
+      "area_id": [
+        "G4_8a",
+        "G4_8b"
+      ],
+      "area_ko": "아라스타스",
+      "area_en": "Arastas",
+      "required": true,
+      "tip": "마을 밖 이중 아치 뒤 절벽 외곽 따라 진행\n아침·저녁 종(일직선 배치) 및 토르비안 처치",
+      "next_area": "발굴터",
+      "layout_dir": "",
+      "layout_pattern": "wall_follow",
+      "bonuses": [
+        {
+          "id": "a4_opt_morning_evening_bells",
+          "label": "아침 종 · 저녁 종",
+          "reward": "제왕의 오브 3 · 엑잘티드 오브 3",
+          "optional": true
+        }
+      ],
+      "layout_labels": {
+        "event1": "아침·저녁 종",
+        "boss": "토르비안",
+        "exit": "발굴터",
+        "hint": "절벽 외곽"
+      }
+    },
+    {
+      "id": "a4_15_excavation",
+      "act": 4,
+      "step": 15,
+      "area_id": [
+        "G4_10"
+      ],
+      "area_ko": "발굴터",
+      "area_en": "The Excavation",
+      "required": true,
+      "tip": "좌상단·입구 반대 코너로 중앙 마름모 구획 진입\n진입 방향 반대 출구(95%) 너머 베네딕투스 처치",
+      "next_area": "응가카누",
+      "layout_dir": "",
+      "layout_pattern": "boss_end",
+      "bonuses": [],
+      "layout_labels": {
+        "boss": "베네딕투스",
+        "exit": "응가카누",
+        "hint": "중앙 마름모→반대"
+      }
+    },
+    {
+      "id": "a4_16_ngakanu",
+      "act": 4,
+      "step": 16,
+      "area_id": [
+        "G4_11_1a",
+        "G4_11_1b"
+      ],
+      "area_ko": "응가카누",
+      "area_en": "Ngakanu",
+      "required": true,
+      "tip": "큰 건물 통과 후 울타리 문 바깥 경계 따라 이동\n2번째 체크포인트 벽을 따라 부족의 심장부 진입",
+      "next_area": "부족의 심장부",
+      "layout_dir": "",
+      "layout_pattern": "wall_follow",
+      "bonuses": [
+        {
+          "id": "a4_opt_mad_butcher",
+          "label": "미친 도살자 처치",
+          "reward": "미가공 정신력 젬 (Lv.13)",
+          "optional": true
+        }
+      ],
+      "layout_labels": {
+        "event1": "미친 도살자",
+        "exit": "부족의 심장부",
+        "hint": "2번째 CP 벽"
+      }
+    },
+    {
+      "id": "a4_17_heart_of_tribe",
+      "act": 4,
+      "step": 17,
+      "area_id": [
+        "G4_11_2"
+      ],
+      "area_ko": "부족의 심장부",
+      "area_en": "Heart of the Tribe",
+      "required": true,
+      "tip": "건물 밖 외곽 우회 진행 (체크포인트 갈림길은 막다른 길)\n끝 지점에서 타바카이 처치",
+      "next_area": "약탈의 거점 / 막간",
+      "layout_dir": "",
+      "layout_pattern": "linear",
+      "bonuses": [],
+      "layout_labels": {
+        "boss": "타바카이",
+        "exit": "막간",
+        "hint": "건물 밖 외곽"
+      }
+    },
+    {
+      "id": "a4_18_plunders_point",
+      "act": 4,
+      "step": 18,
+      "area_id": [
+        "G4_13"
+      ],
+      "area_ko": "약탈의 거점",
+      "area_en": "Plunder's Point",
+      "required": false,
+      "tip": "4막 선택 구역 (막간으로 바로 진행 가능)",
+      "next_area": "피난처 (막간)",
+      "layout_dir": "",
+      "layout_pattern": "",
+      "bonuses": []
+    },
+    {
+      "id": "i1_01_refuge",
+      "act": 5,
+      "step": 1,
+      "area_id": [
+        "P1_Town"
+      ],
+      "area_ko": "피난처",
+      "area_en": "The Refuge",
+      "required": true,
+      "tip": "막간 1 거점 (홀튼의 저주 → 그을린 농지 출발)",
+      "next_area": "그을린 농지",
+      "layout_dir": "",
+      "layout_pattern": "",
+      "bonuses": []
+    },
+    {
+      "id": "i1_02_scorched_farmlands",
+      "act": 5,
+      "step": 2,
+      "area_id": [
+        "P1_1"
+      ],
+      "area_ko": "그을린 농지",
+      "area_en": "Scorched Farmlands",
+      "required": true,
+      "tip": "좌하단 체크포인트 확인 후 이졸데·헬드라 처치\n우하단 세를의 두름돌로 이동",
+      "next_area": "세를의 두름돌",
+      "layout_dir": "se",
+      "layout_pattern": "",
+      "bonuses": [
+        {
+          "id": "i1_opt_checkpoint_corpse",
+          "label": "체크포인트 시체 확인",
+          "reward": "미가공 스킬 젬 (Lv.13)",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "i1_03_stones_of_serle",
+      "act": 5,
+      "step": 3,
+      "area_id": [
+        "P1_2"
+      ],
+      "area_ko": "세를의 두름돌",
+      "area_en": "Stones of Serle",
+      "required": true,
+      "tip": "맵 외곽 순회로 룬 각인 거석 6곳 모두 활성화\n중앙에서 시오라 처치 후 우나 대화",
+      "next_area": "검은 숲",
+      "layout_dir": "loop",
+      "layout_pattern": "loop",
+      "bonuses": [],
+      "layout_labels": {
+        "event1": "거석 6곳",
+        "boss": "시오라",
+        "exit": "검은 숲",
+        "hint": "외곽→중앙"
+      }
+    },
+    {
+      "id": "i1_04_blackwood",
+      "act": 5,
+      "step": 4,
+      "area_id": [
+        "P1_3"
+      ],
+      "area_ko": "검은 숲",
+      "area_en": "The Blackwood",
+      "required": true,
+      "tip": "입구 반대편 끝 홀튼 출구로 직진\n선택 보상 검은 징조 2개 확인",
+      "next_area": "홀튼",
+      "layout_dir": "",
+      "layout_pattern": "linear",
+      "bonuses": [],
+      "layout_labels": {
+        "event1": "검은 징조 2",
+        "exit": "홀튼",
+        "hint": "입구 반대편"
+      }
+    },
+    {
+      "id": "i1_05_holten",
+      "act": 5,
+      "step": 5,
+      "area_id": [
+        "P1_4"
+      ],
+      "area_ko": "홀튼",
+      "area_en": "Holten",
+      "required": true,
+      "tip": "북동쪽(우상단) 울븐홀드 진입\n나룻배 사공(상급 룬) 및 홀튼 영지 연결",
+      "next_area": "울븐홀드 / 홀튼 영지",
+      "layout_dir": "ne",
+      "layout_pattern": "",
+      "bonuses": [
+        {
+          "id": "i1_opt_ferryman_shop",
+          "label": "나룻배 사공 거래",
+          "reward": "상급 룬 상점",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "i1_06_wolvenhold",
+      "act": 5,
+      "step": 6,
+      "area_id": [
+        "P1_5"
+      ],
+      "area_ko": "울븐홀드",
+      "area_en": "Wolvenhold",
+      "required": false,
+      "tip": "죽음의 간수 오스윈 처치로 패시브 +2 획득\n입구 체크포인트로 복귀해 홀튼 영지 이동",
+      "next_area": "홀튼 영지",
+      "layout_dir": "",
+      "layout_pattern": "",
+      "bonuses": [
+        {
+          "id": "i1_oswin_sp",
+          "label": "죽음의 간수 오스윈 처치",
+          "reward": "무기 세트 패시브 스킬 포인트 +2",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "i1_07_holten_estate",
+      "act": 5,
+      "step": 7,
+      "area_id": [
+        "P1_6"
+      ],
+      "area_ko": "홀튼 영지",
+      "area_en": "Holten Estate",
+      "required": true,
+      "tip": "1층 → 2층 → 1층 큰 원 경로로 중앙 보스방 진입\n엘스위트·울프릭 처치 후 두건 쓴 자에게 패시브 +2 수령",
+      "next_area": "카리 장터",
+      "layout_dir": "loop",
+      "layout_pattern": "loop",
+      "bonuses": [
+        {
+          "id": "i1_elswith_ulfric_sp",
+          "label": "엘스위트·울프릭 처치 (두건 쓴 자)",
+          "reward": "무기 세트 패시브 스킬 포인트 +2",
+          "optional": false
+        }
+      ],
+      "layout_labels": {
+        "boss": "엘스위트·울프릭",
+        "exit": "카리 장터",
+        "hint": "1→2→1층 원형"
+      }
+    },
+    {
+      "id": "i2_08_khari_bazaar",
+      "act": 5,
+      "step": 8,
+      "area_id": [
+        "P2_Town"
+      ],
+      "area_ko": "카리 장터",
+      "area_en": "The Khari Bazaar",
+      "required": true,
+      "tip": "막간 2 거점 (도둑맞은 바랴 → 카리 교차로 출발)",
+      "next_area": "카리 교차로",
+      "layout_dir": "",
+      "layout_pattern": "",
+      "bonuses": []
+    },
+    {
+      "id": "i2_09_khari_crossing",
+      "act": 5,
+      "step": 9,
+      "area_id": [
+        "P2_1"
+      ],
+      "area_ko": "카리 교차로",
+      "area_en": "The Khari Crossing",
+      "required": true,
+      "tip": "우측 아크티·아눈드르 처치(리수 +2) & 해골아귀 계단(생명력 +5%)\n좌하단 카탈의 웅덩이·좌상단 갈라이 문 진행",
+      "next_area": "카탈의 웅덩이",
+      "layout_dir": "",
+      "layout_pattern": "four_corners",
+      "bonuses": [
+        {
+          "id": "i2_akthi_anundr_sp",
+          "label": "아크티와 아눈드르 처치",
+          "reward": "무기 세트 패시브 스킬 포인트 +2",
+          "optional": false
+        },
+        {
+          "id": "i2_molten_shrine_life",
+          "label": "녹아내린 성소",
+          "reward": "최대 생명력 5% 증가",
+          "optional": false
+        }
+      ],
+      "layout_labels": {
+        "boss": "아크티·아눈드르",
+        "event1": "녹아내린 성소",
+        "exit": "카탈·갈라이",
+        "hint": "우측 보스·좌 출구"
+      }
+    },
+    {
+      "id": "i2_10_pools_khatal",
+      "act": 5,
+      "step": 10,
+      "area_id": [
+        "P2_2"
+      ],
+      "area_ko": "카탈의 웅덩이",
+      "area_en": "Pools of Khatal",
+      "required": true,
+      "tip": "구역 탐색 후 셀 카리 성역 입구로 이동",
+      "next_area": "셀 카리 성역",
+      "layout_dir": "",
+      "layout_pattern": "",
+      "bonuses": []
+    },
+    {
+      "id": "i2_11_sel_khari_sanctuary",
+      "act": 5,
+      "step": 11,
+      "area_id": [
+        "P2_3"
+      ],
+      "area_ko": "셀 카리 성역",
+      "area_en": "Sel Khari Sanctuary",
+      "required": true,
+      "tip": "입구 대각선 끝에서 엘자라 처치 및 자도 대화\n(윤·랑긴 바리야 반납 시 희귀 장신구 획득)",
+      "next_area": "갈라이 문",
+      "layout_dir": "",
+      "layout_pattern": "boss_end",
+      "bonuses": [],
+      "layout_labels": {
+        "boss": "엘자라",
+        "exit": "갈라이 문",
+        "hint": "입구 대각선 끝"
+      }
+    },
+    {
+      "id": "i2_12_galai_gates",
+      "act": 5,
+      "step": 12,
+      "area_id": [
+        "P2_5"
+      ],
+      "area_ko": "갈라이 문",
+      "area_en": "The Galai Gates",
+      "required": true,
+      "tip": "경로 따라 맵 끝에서 보르나스 처치 후 키마 이동",
+      "next_area": "키마",
+      "layout_dir": "",
+      "layout_pattern": "linear",
+      "bonuses": [],
+      "layout_labels": {
+        "boss": "보르나스",
+        "exit": "키마",
+        "hint": "경로 끝"
+      }
+    },
+    {
+      "id": "i2_13_qimah",
+      "act": 5,
+      "step": 13,
+      "area_id": [
+        "P2_6"
+      ],
+      "area_ko": "키마",
+      "area_en": "Qimah",
+      "required": true,
+      "tip": "오른쪽 벽 따라 일곱 기둥(영구 보너스 7종 택1) 선택\n북동쪽 자도와 대화 후 키마 저수지 이동",
+      "next_area": "키마 저수지",
+      "layout_dir": "ne",
+      "layout_pattern": "wall_follow",
+      "bonuses": [
+        {
+          "id": "i2_seven_pillars",
+          "label": "일곱 기둥 선택",
+          "reward": "올저+5% / 이속+3% / 방어+15% / 범위+20% / 쿨감+12% / 올스탯+5 / 경험치+5% (택1)",
+          "optional": false
+        }
+      ],
+      "layout_labels": {
+        "event1": "일곱 기둥(우벽)",
+        "exit": "키마 저수지",
+        "hint": "우측 외곽벽"
+      }
+    },
+    {
+      "id": "i2_14_qimah_reservoir",
+      "act": 5,
+      "step": 14,
+      "area_id": [
+        "P2_7"
+      ],
+      "area_ko": "키마 저수지",
+      "area_en": "Qimah Reservoir",
+      "required": true,
+      "tip": "북동쪽(우상단) 아즈마디 처치 & 대바리야 상호작용\n마을 포탈 복귀 후 다음 막간 이동",
+      "next_area": "풀숲",
+      "layout_dir": "ne",
+      "layout_pattern": "",
+      "bonuses": [
+        {
+          "id": "i2_opt_bloodbilge",
+          "label": "희귀 블러드빌지 처치",
+          "reward": "미가공 스킬 젬 (Lv.14)",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "i3_15_glade",
+      "act": 5,
+      "step": 15,
+      "area_id": [
+        "P3_Town"
+      ],
+      "area_ko": "풀숲",
+      "area_en": "The Glade",
+      "required": true,
+      "tip": "막간 3 거점 (도리아니의 비상 계획 → 잿빛 수림 출발)\n쿠아식 금고실 완료 후 힐다에게 패시브 +2 수령",
+      "next_area": "잿빛 수림",
+      "layout_dir": "",
+      "layout_pattern": "",
+      "bonuses": []
+    },
+    {
+      "id": "i3_16_ashen_forest",
+      "act": 5,
+      "step": 16,
+      "area_id": [
+        "P3_1"
+      ],
+      "area_ko": "잿빛 수림",
+      "area_en": "Ashen Forest",
+      "required": true,
+      "tip": "고대 기념물(스킬 젬 13) 확인하며 크리아 마을 이동",
+      "next_area": "크리아 마을",
+      "layout_dir": "",
+      "layout_pattern": "",
+      "bonuses": [
+        {
+          "id": "i3_opt_ancient_monument",
+          "label": "고대 기념물 상호작용",
+          "reward": "미가공 스킬 젬 (Lv.13)",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "i3_17_kriar_village",
+      "act": 5,
+      "step": 17,
+      "area_id": [
+        "P3_2"
+      ],
+      "area_ko": "크리아 마을",
+      "area_en": "Kriar Village",
+      "required": true,
+      "tip": "일직선 끝에서 방황하는 창 라이타라 처치\n젬껍질 해골 사용 시 정신력 +40 획득",
+      "next_area": "빙하 호수",
+      "layout_dir": "",
+      "layout_pattern": "linear",
+      "bonuses": [
+        {
+          "id": "i3_lythara_spirit",
+          "label": "방황하는 창 라이타라 처치",
+          "reward": "정신력 +40",
+          "optional": false
+        }
+      ],
+      "layout_labels": {
+        "boss": "라이타라",
+        "exit": "빙하 호수",
+        "hint": "일직선 끝"
+      }
+    },
+    {
+      "id": "i3_18_glacial_tarn",
+      "act": 5,
+      "step": 18,
+      "area_id": [
+        "P3_3"
+      ],
+      "area_ko": "빙하 호수",
+      "area_en": "Glacial Tarn",
+      "required": true,
+      "tip": "오른쪽 벽 따라 울부짖는 동굴 방문\n북서쪽 끝 라카르 처치 후 크리아 봉우리 이동",
+      "next_area": "울부짖는 동굴 / 크리아 봉우리",
+      "layout_dir": "nw",
+      "layout_pattern": "wall_follow",
+      "bonuses": [],
+      "layout_labels": {
+        "event1": "울부짖는 동굴(우벽)",
+        "boss": "라카르",
+        "exit": "크리아 봉우리",
+        "hint": "우측벽→북서"
+      }
+    },
+    {
+      "id": "i3_19_howling_caves",
+      "act": 5,
+      "step": 19,
+      "area_id": [
+        "P3_4"
+      ],
+      "area_ko": "울부짖는 동굴",
+      "area_en": "Howling Caves",
+      "required": false,
+      "tip": "선택 구역 (가장 아래쪽 끝 흉물스러운 설인 처치)\n얼음 엄니를 풀숲 힐다에게 반납(패시브 +2)",
+      "next_area": "크리아 봉우리",
+      "layout_dir": "s",
+      "layout_pattern": "boss_end",
+      "bonuses": [
+        {
+          "id": "i3_abominable_yeti_sp",
+          "label": "흉물스러운 설인 처치",
+          "reward": "무기 세트 패시브 스킬 포인트 +2",
+          "optional": false
+        }
+      ],
+      "layout_labels": {
+        "boss": "흉물스러운 설인",
+        "exit": "크리아 봉우리",
+        "hint": "가장 아래쪽 끝"
+      }
+    },
+    {
+      "id": "i3_20_kriar_peaks",
+      "act": 5,
+      "step": 20,
+      "area_id": [
+        "P3_5"
+      ],
+      "area_ko": "크리아 봉우리",
+      "area_en": "Kriar Peaks",
+      "required": true,
+      "tip": "길 따라 아로새겨진 심곡으로 이동\n장로 매독스 대화 시 무작위 고유 아이템 1종 획득",
+      "next_area": "아로새겨진 심곡",
+      "layout_dir": "",
+      "layout_pattern": "linear",
+      "bonuses": [
+        {
+          "id": "i3_opt_elder_madox",
+          "label": "장로 매독스 대화",
+          "reward": "무작위 고유 아이템 1종",
+          "optional": true
+        }
+      ],
+      "layout_labels": {
+        "event1": "장로 매독스",
+        "exit": "아로새겨진 심곡",
+        "hint": "경로 따라"
+      }
+    },
+    {
+      "id": "i3_21_etched_ravine",
+      "act": 5,
+      "step": 21,
+      "area_id": [
+        "P3_6"
+      ],
+      "area_ko": "아로새겨진 심곡",
+      "area_en": "Etched Ravine",
+      "required": true,
+      "tip": "경로 따라 맵 끝에서 폭풍 선혈 처치 후 금고실 이동",
+      "next_area": "쿠아식 금고실",
+      "layout_dir": "",
+      "layout_pattern": "linear",
+      "bonuses": [],
+      "layout_labels": {
+        "boss": "폭풍 선혈",
+        "exit": "쿠아식 금고실",
+        "hint": "경로 끝"
+      }
+    },
+    {
+      "id": "i3_22_cuachic_vault",
+      "act": 5,
+      "step": 22,
+      "area_id": [
+        "P3_7"
+      ],
+      "area_ko": "쿠아식 금고실",
+      "area_en": "The Cuachic Vault",
+      "required": true,
+      "tip": "젤리나·졸린 처치 후 도리아니 대화\n풀숲 힐다에게 반납 시 패시브 +2 수령",
+      "next_area": "엔드게임 (아틀라스)",
+      "layout_dir": "",
+      "layout_pattern": "",
+      "bonuses": [
+        {
+          "id": "i3_zelina_zolin_sp",
+          "label": "젤리나·졸린 처치 (풀숲 힐다 반납)",
+          "reward": "무기 세트 패시브 스킬 포인트 +2",
+          "optional": false
+        }
+      ]
+    }
+  ]
+}
