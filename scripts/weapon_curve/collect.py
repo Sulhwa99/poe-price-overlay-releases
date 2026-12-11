@@ -160,7 +160,7 @@ def main(argv=None) -> int:
     ap.add_argument("--group", default="a", help="a / b / all, 또는 쉼표로 분류 id 직접 지정 (예: weapon.bow,weapon.spear)")
     ap.add_argument("--list-categories", action="store_true", help="거래소 무기 분류 id 목록만 출력하고 끝낸다 (호출 1회)")
     ap.add_argument("--max-calls", type=int, default=400)
-    ap.add_argument("--delay", type=float, default=2.5)
+    ap.add_argument("--delay", type=float, default=6.0)
     ap.add_argument("--search-gap", type=float, default=SEARCH_GAP)
     args = ap.parse_args(argv)
 
