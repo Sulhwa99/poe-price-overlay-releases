@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""무기 DPS-가격 곡선 수집기 (간단판, 2026-12-11). 표준 라이브러리만 쓴다.
+"""무기 DPS-가격 곡선 수집기 (2026-12-11). 표준 라이브러리만 쓴다.
 
-무기 종류(활·석궁·한손 철퇴) × DPS 종류(물리 pdps·원소 edps)마다:
-  1) DPS 높은 순 상위 10개로 이 리그의 "상위 DPS"(중앙값)를 잡고,
-  2) 그 비율(40·55·70·85·100%)을 DPS 하한으로 걸어 "가장 싼 매물" 10개의 가격(최소·중앙·최대)을 모은다.
+무기 종류 × DPS 종류(물리 pdps·원소 edps)마다:
+  1) "상위 매물": DPS 높은 순 100개(비중이 높은 무기는 300개)를 읽어 DPS 구간(25)별 가격 분포(표본 수·25%·중앙·75%)로만 남긴다.
+     거래소 검색은 한 번에 100개까지라, 101~300위는 윗쪽을 DPS 상한으로 잘라 다시 검색해서 받는다 (쪽당 검색 1 + 조회 10).
+  2) "하한 최저가": 상위 DPS 의 일부 비율(비중에 따라 2~3점)을 DPS 하한으로 걸어 가장 싼 매물 10개의 가격(최소·중앙·최대)을 모은다.
+가격은 엑잘로 환산한다 (환율은 공개 저장소의 화폐 시세 요약에서 받고, 못 받으면 엑잘로 올린 매물만 쓴다).
 결과는 dist/weapon_curve.json 한 파일이다. 사용자 정보는 받지도 쓰지도 않는다 (가격·DPS·무기 종류만 남긴다).
 
 지키는 것: 쿠키·인증 없음, 식별 가능한 User-Agent, 검색 간격 8초(거래소 한도의 절반 이하),
@@ -38,9 +40,15 @@ GROUPS = {
     "b": ("weapon.onesword", "weapon.twosword", "weapon.dagger"),
 }
 DPS_KEYS = ("pdps", "edps")
-RATIOS = (0.4, 0.55, 0.7, 0.85, 1.0)                 # 보통
-RATIOS_HIGH = (0.3, 0.45, 0.6, 0.7, 0.8, 0.9, 1.0)      # 유저가 많은 무기: 촘촘히
-RATIOS_LOW = (0.5, 0.75, 1.0)                            # 유저가 적은 무기: 뼈대만 (+ 무작위 1단계)
+# 상위 매물(위 1)이 높은 구간을 채우므로 하한 최저가는 낮은~중간 구간 뼈대만 둔다 (호출 절약)
+RATIOS = (0.4, 0.6, 0.8)                             # 보통
+RATIOS_HIGH = (0.3, 0.45, 0.6, 0.75)                 # 유저가 많은 무기: 낮은~중간 구간을 조금 더 촘촘히
+RATIOS_LOW = (0.5, 0.75)                             # 유저가 적은 무기: 뼈대만 (+ 무작위 1단계)
+TOP_PAGE = 100                                       # 검색 1번에 받는 최대 매물 수 (거래소 한도)
+TOP_PAGES_HIGH = 3                                   # 비중 높음: 상위 300개
+TOP_PAGES_LOW = 1                                    # 그 밖: 상위 100개
+BUCKET = 25
+SUMMARY_URL = "https://raw.githubusercontent.com/Sulhwa99/poe-price-overlay-releases/market-data/dist/market_summary_poe2.json"
 WEIGHTS_PATH = os.path.join(HERE, "weapon_weights.json")
 DEFAULT_WEIGHT = 0.5
 SEARCH_GAP = 8.0          # 검색 한도(분당 15회 규칙)의 절반 이하
@@ -75,6 +83,57 @@ def ratios_for(weight: float, rng: random.Random | None = None) -> tuple[float, 
     return tuple(sorted(set(RATIOS_LOW + (extra,))))
 
 
+def quantile(sorted_xs: list[float], q: float) -> float:
+    i = (len(sorted_xs) - 1) * q
+    lo, hi = int(i), min(int(i) + 1, len(sorted_xs) - 1)
+    return sorted_xs[lo] + (sorted_xs[hi] - sorted_xs[lo]) * (i - lo)
+
+
+def top_buckets(listings: list[tuple[float, float]]) -> list[dict]:
+    """(DPS, 엑잘가격) 목록 → DPS 25 단위 구간별 분포. 개별 매물은 남기지 않는다."""
+    groups: dict[int, list[float]] = {}
+    for dps, ex in listings:
+        groups.setdefault(int(dps // BUCKET) * BUCKET, []).append(ex)
+    out = []
+    for lo in sorted(groups):
+        v = sorted(groups[lo])
+        out.append({"dps_lo": lo, "n": len(v), "min": round(v[0], 2), "p25": round(quantile(v, 0.25), 2),
+                    "median": round(quantile(v, 0.5), 2), "p75": round(quantile(v, 0.75), 2)})
+    return out
+
+
+def pages_for(weight: float) -> int:
+    if weight <= 0:
+        return 0
+    return TOP_PAGES_HIGH if weight >= 0.6 else TOP_PAGES_LOW
+
+
+def load_rates(wf) -> dict:
+    """공개 저장소의 화폐 시세 요약에서 {통화: 엑잘 가치}. 못 받으면 빈 값 (엑잘 매물만 쓴다)."""
+    import urllib.request
+    try:
+        req = urllib.request.Request(SUMMARY_URL, headers={"User-Agent": ta.user_agent()})
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+    except Exception as exc:  # noqa: BLE001 - 환율이 없어도 수집은 한다
+        print(f"환율 요약을 받지 못했습니다(엑잘 매물만 사용): {type(exc).__name__}")
+        return {}
+    rates: dict = {}
+    div = data.get("divine_to_exalted")
+    if isinstance(div, (int, float)) and div > 0:
+        rates["divine"] = float(div)
+    items = data.get("items") if isinstance(data.get("items"), dict) else {}
+    by_name = {str(r.get("en_name") or "").lower(): r for r in items.values() if isinstance(r, dict)}
+    names = dict(getattr(wf, "CURRENCY_EN_NAMES", {}) or {})
+    names.setdefault("chaos", "Chaos Orb")
+    for cur, en in names.items():
+        rec = by_name.get(str(en).lower())
+        val = (rec or {}).get("exalted")
+        if isinstance(val, (int, float)) and val > 0 and cur not in rates:
+            rates[cur] = float(val)
+    return rates
+
+
 def point(entry: dict) -> dict:
     s = entry.get("summary") or {}
     return {"dps_min": entry.get("dps_min"), "total": entry.get("total"), "n": s.get("n", 0),
@@ -100,7 +159,7 @@ def main(argv=None) -> int:
     ap.add_argument("--out", default="dist/weapon_curve.json")
     ap.add_argument("--group", default="a", help="a / b / all, 또는 쉼표로 분류 id 직접 지정 (예: weapon.bow,weapon.spear)")
     ap.add_argument("--list-categories", action="store_true", help="거래소 무기 분류 id 목록만 출력하고 끝낸다 (호출 1회)")
-    ap.add_argument("--max-calls", type=int, default=100)
+    ap.add_argument("--max-calls", type=int, default=400)
     ap.add_argument("--delay", type=float, default=2.5)
     ap.add_argument("--search-gap", type=float, default=SEARCH_GAP)
     args = ap.parse_args(argv)
@@ -142,26 +201,52 @@ def main(argv=None) -> int:
 
     weights = load_weights()
 
+    rates = load_rates(wf)
+
+    async def top_pages(cat: str, key: str, pages: int) -> tuple[list[tuple[float, float]], int, list[float]]:
+        """DPS 높은 순으로 pages 쪽(쪽당 100개)을 읽는다. → ((DPS, 엑잘가격) 목록, 환산 못한 매물 수, 맨 위 쪽의 상위 10개 DPS)."""
+        got: list[tuple[float, float]] = []
+        unknown, first10, dps_max = 0, [], None
+        for page in range(pages):
+            res = await search(wf.build_query(cat, dps_key=key, dps_max=dps_max, trade_mode="securable"))
+            ids = [i for i in (res.get("result") or []) if isinstance(i, str)][:TOP_PAGE]
+            qid = str(res.get("id") or "")
+            if not ids:
+                break
+            lowest = None
+            for k in range(0, len(ids), 10):
+                for r in await fetch(ids[k:k + 10], qid):
+                    it = wf.read_result(r, [], rates, key)
+                    if not it or not it.get("dps"):
+                        continue
+                    d = float(it["dps"])
+                    lowest = d if lowest is None else min(lowest, d)
+                    if page == 0 and len(first10) < 10:
+                        first10.append(d)
+                    if it.get("price_ex") is None:
+                        unknown += 1
+                    else:
+                        got.append((d, float(it["price_ex"])))
+            if len(ids) < TOP_PAGE or lowest is None:
+                break
+            dps_max = lowest - 0.1                   # 다음 쪽: 방금 본 가장 낮은 DPS 바로 아래부터
+        return got, unknown, first10
+
     async def one_combo(cat: str, key: str) -> dict | None:
-        if weights.get(cat, DEFAULT_WEIGHT) <= 0:
+        weight = weights.get(cat, DEFAULT_WEIGHT)
+        pages = pages_for(weight)
+        if pages <= 0:
             return None                      # 비중 0: 호출하지 않고 건너뜀
-        # 1) 상위 DPS: DPS 높은 순 10개의 중앙값
-        res = await search(wf.build_query(cat, dps_key=key, trade_mode="securable"))
-        ids = list(res.get("result") or [])[:10]
-        rows = await fetch(ids, str(res.get("id") or "")) if ids else []
-        vals = []
-        for r in rows:
-            it = wf.read_result(r, [], None, key)
-            if it and it.get("dps"):
-                vals.append(float(it["dps"]))
-        if not vals:
+        # 1) 상위 매물: DPS 높은 순 100~300개의 DPS별 가격 분포 (그 맨 위 10개의 중앙값이 "상위 DPS")
+        got, unknown, first10 = await top_pages(cat, key, pages)
+        if not first10:
             return None
-        d_top = median(vals)
-        ratios = ratios_for(weights.get(cat, DEFAULT_WEIGHT))
-        steps = [round(d_top * x, 1) for x in ratios]
-        # 2) 단계별 가장 싼 매물 가격 (dps_min=None 이 맨 아래 "하한 없음" 기준선)
-        out = await wf.budget_for(search, fetch, cat, dps_min=None, dps_steps=steps, dps_key=key, presets=presets_for(cat))
-        return {"d_top": round(d_top, 1), "points": [point(out["base"])] + [point(c) for c in out["curve"]]}
+        d_top = median(first10)
+        # 2) 낮은~중간 구간: 상위 DPS 의 비율을 DPS 하한으로 걸어 가장 싼 매물 가격 (dps_min=None 이 맨 아래 "하한 없음" 기준선)
+        steps = [round(d_top * x, 1) for x in ratios_for(weight)]
+        out = await wf.budget_for(search, fetch, cat, dps_min=None, dps_steps=steps, dps_key=key, presets=presets_for(cat), rates=rates)
+        return {"d_top": round(d_top, 1), "points": [point(out["base"])] + [point(c) for c in out["curve"]],
+                "top": {"pages": pages, "n": len(got), "unknown_currency": unknown, "buckets": top_buckets(got)}}
 
     if args.list_categories:
         status, _c, raw = t.call(host, "분류 목록", "GET", "/api/trade2/data/filters")
