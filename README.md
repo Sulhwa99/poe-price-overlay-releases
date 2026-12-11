@@ -122,3 +122,7 @@ Windows **설정 → 앱**에서 "PoE 시세 오버레이"를 제거합니다.
 - 글꼴: [Pretendard](https://github.com/orioncactus/pretendard) (OFL), [네이버 나눔스퀘어](https://hangeul.naver.com/font) (OFL), [넥슨 메이플스토리 서체](https://maplestory.nexon.com/media/font)
   — 이 프로그램에는 네이버 나눔글꼴과 메이플스토리가 제공한 메이플스토리 서체가 적용되어 있습니다.
 - 라이선스 전문은 설치 폴더의 `LICENSE*.txt` 에 있습니다.
+
+## 후원
+
+무료로 계속 쓸 수 있고, 후원은 자발적입니다. 후원 여부로 기능이 달라지지 않습니다. 마음이 닿으시면 [후원 페이지](https://litt.ly/sylhwa99)에서 커피 한 잔 값을 보내 주세요.
