@@ -1,7 +1,7 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "game": "poe2",
-  "updated_at": "2026-12-11",
+  "updated_at": "2026-12-12",
   "source_credit": "poe2db.tw (CC BY-NC-SA 3.0)",
   "acts": [
     {
@@ -1929,509 +1929,557 @@
       "bonuses": []
     },
     {
-      "id": "i1_01_refuge",
+      "id": "a5_01_oriath_harbour",
       "act": 5,
       "step": 1,
       "area_id": [
-        "P1_Town"
+        "G5_1"
       ],
-      "area_ko": "피난처",
-      "area_en": "The Refuge",
+      "area_ko": "오리아스 항구",
+      "area_en": "Oriath Harbour",
       "required": true,
-      "tip": "막간 1 거점 (홀튼의 저주 → 그을린 농지 출발)",
-      "next_area": "그을린 농지",
+      "tip": "",
+      "next_area": "은신처",
       "layout_dir": "",
       "layout_pattern": "",
       "bonuses": []
     },
     {
-      "id": "i1_02_scorched_farmlands",
+      "id": "a5_02_the_hideaway",
       "act": 5,
       "step": 2,
       "area_id": [
-        "P1_1"
+        "G5_town"
       ],
-      "area_ko": "그을린 농지",
-      "area_en": "Scorched Farmlands",
+      "area_ko": "은신처",
+      "area_en": "The Hideaway",
       "required": true,
-      "tip": "좌하단 체크포인트 확인 후 이졸데·헬드라 처치\n우하단 세를의 두름돌로 이동",
-      "next_area": "세를의 두름돌",
-      "layout_dir": "se",
+      "tip": "",
+      "next_area": "테오폴리스의 빈민가",
+      "layout_dir": "",
       "layout_pattern": "",
-      "bonuses": [
-        {
-          "id": "i1_opt_checkpoint_corpse",
-          "label": "체크포인트 시체 확인",
-          "reward": "미가공 스킬 젬 (Lv.13)",
-          "optional": true
-        }
-      ]
+      "bonuses": []
     },
     {
-      "id": "i1_03_stones_of_serle",
+      "id": "a5_03_slums_of_theopolis",
       "act": 5,
       "step": 3,
       "area_id": [
-        "P1_2"
+        "G5_2"
       ],
-      "area_ko": "세를의 두름돌",
-      "area_en": "Stones of Serle",
+      "area_ko": "테오폴리스의 빈민가",
+      "area_en": "Slums of Theopolis",
       "required": true,
-      "tip": "맵 외곽 순회로 룬 각인 거석 6곳 모두 활성화\n중앙에서 시오라 처치 후 우나 대화",
-      "next_area": "검은 숲",
-      "layout_dir": "loop",
-      "layout_pattern": "loop",
-      "bonuses": [],
-      "layout_labels": {
-        "event1": "거석 6곳",
-        "boss": "시오라",
-        "exit": "검은 숲",
-        "hint": "외곽→중앙"
-      }
+      "tip": "",
+      "next_area": "수로",
+      "layout_dir": "",
+      "layout_pattern": "",
+      "bonuses": []
     },
     {
-      "id": "i1_04_blackwood",
+      "id": "a5_04_the_cisterns",
       "act": 5,
       "step": 4,
       "area_id": [
-        "P1_3"
+        "G5_3_1"
       ],
-      "area_ko": "검은 숲",
-      "area_en": "The Blackwood",
+      "area_ko": "수로",
+      "area_en": "The Cisterns",
       "required": true,
-      "tip": "입구 반대편 끝 홀튼 출구로 직진\n선택 보상 검은 징조 2개 확인",
-      "next_area": "홀튼",
+      "tip": "",
+      "next_area": "후원자들의 대광장",
       "layout_dir": "",
-      "layout_pattern": "linear",
-      "bonuses": [],
-      "layout_labels": {
-        "event1": "검은 징조 2",
-        "exit": "홀튼",
-        "hint": "입구 반대편"
-      }
+      "layout_pattern": "",
+      "bonuses": [
+        {
+          "id": "a5_restoring_supply_life",
+          "label": "물자 복구 (물레방아 바퀴벌레 둥지 파괴 → 엘위니언 반납)",
+          "reward": "최대 생명력 5% 증가 (수수께끼의 시약)",
+          "optional": false
+        }
+      ]
     },
     {
-      "id": "i1_05_holten",
+      "id": "a5_05_plaza_of_patrons",
       "act": 5,
       "step": 5,
       "area_id": [
-        "P1_4"
+        "G5_5"
       ],
-      "area_ko": "홀튼",
-      "area_en": "Holten",
+      "area_ko": "후원자들의 대광장",
+      "area_en": "Plaza of Patrons",
       "required": true,
-      "tip": "북동쪽(우상단) 울븐홀드 진입\n나룻배 사공(상급 룬) 및 홀튼 영지 연결",
-      "next_area": "울븐홀드 / 홀튼 영지",
-      "layout_dir": "ne",
+      "tip": "",
+      "next_area": "대 투기장(선택) / 영원한 판테온",
+      "layout_dir": "",
       "layout_pattern": "",
-      "bonuses": [
-        {
-          "id": "i1_opt_ferryman_shop",
-          "label": "나룻배 사공 거래",
-          "reward": "상급 룬 상점",
-          "optional": true
-        }
-      ]
+      "bonuses": []
     },
     {
-      "id": "i1_06_wolvenhold",
+      "id": "a5_06_the_grand_arena",
       "act": 5,
       "step": 6,
       "area_id": [
-        "P1_5"
+        "G5_6"
       ],
-      "area_ko": "울븐홀드",
-      "area_en": "Wolvenhold",
+      "area_ko": "대 투기장",
+      "area_en": "The Grand Arena",
       "required": false,
-      "tip": "죽음의 간수 오스윈 처치로 패시브 +2 획득\n입구 체크포인트로 복귀해 홀튼 영지 이동",
-      "next_area": "홀튼 영지",
+      "tip": "",
+      "next_area": "영원한 판테온",
       "layout_dir": "",
       "layout_pattern": "",
       "bonuses": [
         {
-          "id": "i1_oswin_sp",
-          "label": "죽음의 간수 오스윈 처치",
-          "reward": "무기 세트 패시브 스킬 포인트 +2",
+          "id": "a5_dear_veronica_sp",
+          "label": "친애하는 베로니카 (트라투스의 키클롭스 스락스 처치 → 베로니카 반납)",
+          "reward": "무기 세트 패시브 스킬 포인트 +2 (특화의 서)",
           "optional": false
         }
       ]
     },
     {
-      "id": "i1_07_holten_estate",
+      "id": "a5_07_eternal_pantheon",
       "act": 5,
       "step": 7,
       "area_id": [
-        "P1_6"
+        "G5_7"
       ],
-      "area_ko": "홀튼 영지",
-      "area_en": "Holten Estate",
+      "area_ko": "영원한 판테온",
+      "area_en": "Eternal Pantheon",
       "required": true,
-      "tip": "1층 → 2층 → 1층 큰 원 경로로 중앙 보스방 진입\n엘스위트·울프릭 처치 후 두건 쓴 자에게 패시브 +2 수령",
-      "next_area": "카리 장터",
-      "layout_dir": "loop",
-      "layout_pattern": "loop",
-      "bonuses": [
-        {
-          "id": "i1_elswith_ulfric_sp",
-          "label": "엘스위트·울프릭 처치 (두건 쓴 자)",
-          "reward": "무기 세트 패시브 스킬 포인트 +2",
-          "optional": false
-        }
-      ],
-      "layout_labels": {
-        "boss": "엘스위트·울프릭",
-        "exit": "카리 장터",
-        "hint": "1→2→1층 원형"
-      }
+      "tip": "",
+      "next_area": "거룩한 무덤",
+      "layout_dir": "",
+      "layout_pattern": "",
+      "bonuses": []
     },
     {
-      "id": "i2_08_khari_bazaar",
+      "id": "a5_08_the_hallowed_tombs",
       "act": 5,
       "step": 8,
       "area_id": [
-        "P2_Town"
+        "G5_8_1"
       ],
-      "area_ko": "카리 장터",
-      "area_en": "The Khari Bazaar",
+      "area_ko": "거룩한 무덤",
+      "area_en": "The Hallowed Tombs",
       "required": true,
-      "tip": "막간 2 거점 (도둑맞은 바랴 → 카리 교차로 출발)",
-      "next_area": "카리 교차로",
+      "tip": "",
+      "next_area": "역병 걸린 지하실(선택) / 세실리아의 정원",
       "layout_dir": "",
       "layout_pattern": "",
       "bonuses": []
     },
     {
-      "id": "i2_09_khari_crossing",
+      "id": "a5_09_blighted_crypt",
       "act": 5,
       "step": 9,
       "area_id": [
-        "P2_1"
+        "G5_8_2"
       ],
-      "area_ko": "카리 교차로",
-      "area_en": "The Khari Crossing",
-      "required": true,
-      "tip": "우측 아크티·아눈드르 처치(리수 +2) & 해골아귀 계단(생명력 +5%)\n좌하단 카탈의 웅덩이·좌상단 갈라이 문 진행",
-      "next_area": "카탈의 웅덩이",
+      "area_ko": "역병 걸린 지하실",
+      "area_en": "Blighted Crypt",
+      "required": false,
+      "tip": "",
+      "next_area": "세실리아의 정원",
       "layout_dir": "",
-      "layout_pattern": "four_corners",
+      "layout_pattern": "",
       "bonuses": [
         {
-          "id": "i2_akthi_anundr_sp",
-          "label": "아크티와 아눈드르 처치",
-          "reward": "무기 세트 패시브 스킬 포인트 +2",
+          "id": "a5_blighted_gemcrust_spirit",
+          "label": "역병 걸린 자들 (역병의 심장 파괴 · 젬껍질 해골 섭취)",
+          "reward": "정신력 +40",
           "optional": false
         },
         {
-          "id": "i2_molten_shrine_life",
-          "label": "녹아내린 성소",
-          "reward": "최대 생명력 5% 증가",
-          "optional": false
+          "id": "a5_opt_blighted_gem",
+          "label": "역병 걸린 자들 완료 (은신처 엘위니언 보상)",
+          "reward": "미가공 스킬 젬 (14레벨)",
+          "optional": true
         }
-      ],
-      "layout_labels": {
-        "boss": "아크티·아눈드르",
-        "event1": "녹아내린 성소",
-        "exit": "카탈·갈라이",
-        "hint": "우측 보스·좌 출구"
-      }
+      ]
     },
     {
-      "id": "i2_10_pools_khatal",
+      "id": "a5_10_gardens_of_cecilia",
       "act": 5,
       "step": 10,
       "area_id": [
-        "P2_2"
+        "G5_9"
       ],
-      "area_ko": "카탈의 웅덩이",
-      "area_en": "Pools of Khatal",
+      "area_ko": "세실리아의 정원",
+      "area_en": "Gardens of Cecilia",
       "required": true,
-      "tip": "구역 탐색 후 셀 카리 성역 입구로 이동",
-      "next_area": "셀 카리 성역",
+      "tip": "",
+      "next_area": "몰락한 영지",
       "layout_dir": "",
       "layout_pattern": "",
       "bonuses": []
     },
     {
-      "id": "i2_11_sel_khari_sanctuary",
+      "id": "a5_11_fallen_estates",
       "act": 5,
       "step": 11,
       "area_id": [
-        "P2_3"
+        "G5_10"
       ],
-      "area_ko": "셀 카리 성역",
-      "area_en": "Sel Khari Sanctuary",
+      "area_ko": "몰락한 영지",
+      "area_en": "Fallen Estates",
       "required": true,
-      "tip": "입구 대각선 끝에서 엘자라 처치 및 자도 대화\n(윤·랑긴 바리야 반납 시 희귀 장신구 획득)",
-      "next_area": "갈라이 문",
-      "layout_dir": "",
-      "layout_pattern": "boss_end",
-      "bonuses": [],
-      "layout_labels": {
-        "boss": "엘자라",
-        "exit": "갈라이 문",
-        "hint": "입구 대각선 끝"
-      }
-    },
-    {
-      "id": "i2_12_galai_gates",
-      "act": 5,
-      "step": 12,
-      "area_id": [
-        "P2_5"
-      ],
-      "area_ko": "갈라이 문",
-      "area_en": "The Galai Gates",
-      "required": true,
-      "tip": "경로 따라 맵 끝에서 보르나스 처치 후 키마 이동",
-      "next_area": "키마",
-      "layout_dir": "",
-      "layout_pattern": "linear",
-      "bonuses": [],
-      "layout_labels": {
-        "boss": "보르나스",
-        "exit": "키마",
-        "hint": "경로 끝"
-      }
-    },
-    {
-      "id": "i2_13_qimah",
-      "act": 5,
-      "step": 13,
-      "area_id": [
-        "P2_6"
-      ],
-      "area_ko": "키마",
-      "area_en": "Qimah",
-      "required": true,
-      "tip": "오른쪽 벽 따라 일곱 기둥(영구 보너스 7종 택1) 선택\n북동쪽 자도와 대화 후 키마 저수지 이동",
-      "next_area": "키마 저수지",
-      "layout_dir": "ne",
-      "layout_pattern": "wall_follow",
-      "bonuses": [
-        {
-          "id": "i2_seven_pillars",
-          "label": "일곱 기둥 선택",
-          "reward": "올저+5% / 이속+3% / 방어+15% / 범위+20% / 쿨감+12% / 올스탯+5 / 경험치+5% (택1)",
-          "optional": false
-        }
-      ],
-      "layout_labels": {
-        "event1": "일곱 기둥(우벽)",
-        "exit": "키마 저수지",
-        "hint": "우측 외곽벽"
-      }
-    },
-    {
-      "id": "i2_14_qimah_reservoir",
-      "act": 5,
-      "step": 14,
-      "area_id": [
-        "P2_7"
-      ],
-      "area_ko": "키마 저수지",
-      "area_en": "Qimah Reservoir",
-      "required": true,
-      "tip": "북동쪽(우상단) 아즈마디 처치 & 대바리야 상호작용\n마을 포탈 복귀 후 다음 막간 이동",
-      "next_area": "풀숲",
-      "layout_dir": "ne",
-      "layout_pattern": "",
-      "bonuses": [
-        {
-          "id": "i2_opt_bloodbilge",
-          "label": "희귀 블러드빌지 처치",
-          "reward": "미가공 스킬 젬 (Lv.14)",
-          "optional": true
-        }
-      ]
-    },
-    {
-      "id": "i3_15_glade",
-      "act": 5,
-      "step": 15,
-      "area_id": [
-        "P3_Town"
-      ],
-      "area_ko": "풀숲",
-      "area_en": "The Glade",
-      "required": true,
-      "tip": "막간 3 거점 (도리아니의 비상 계획 → 잿빛 수림 출발)\n쿠아식 금고실 완료 후 힐다에게 패시브 +2 수령",
-      "next_area": "잿빛 수림",
+      "tip": "",
+      "next_area": "쾌락의 굴(선택) / 고위 템플러의 영지",
       "layout_dir": "",
       "layout_pattern": "",
       "bonuses": []
     },
     {
-      "id": "i3_16_ashen_forest",
+      "id": "a5_12_estate_of_high_templar",
+      "act": 5,
+      "step": 12,
+      "area_id": [
+        "G5_11"
+      ],
+      "area_ko": "고위 템플러의 영지",
+      "area_en": "Estate of the High Templar",
+      "required": true,
+      "tip": "",
+      "next_area": "둥근 지하실",
+      "layout_dir": "",
+      "layout_pattern": "",
+      "bonuses": []
+    },
+    {
+      "id": "a5_13_the_undercroft",
+      "act": 5,
+      "step": 13,
+      "area_id": [
+        "G5_12"
+      ],
+      "area_ko": "둥근 지하실",
+      "area_en": "The Undercroft",
+      "required": true,
+      "tip": "",
+      "next_area": "쾌락의 굴(선택) / 아홉의 요람",
+      "layout_dir": "",
+      "layout_pattern": "",
+      "bonuses": []
+    },
+    {
+      "id": "a5_14_den_of_pleasure",
+      "act": 5,
+      "step": 14,
+      "area_id": [
+        "G5_4"
+      ],
+      "area_ko": "쾌락의 굴",
+      "area_en": "Den of Pleasure",
+      "required": false,
+      "tip": "",
+      "next_area": "아홉의 요람",
+      "layout_dir": "",
+      "layout_pattern": "",
+      "bonuses": [
+        {
+          "id": "a5_pleasure_and_pain_sp",
+          "label": "기쁨과 고통 (흥행사 아르만도 처치)",
+          "reward": "무기 세트 패시브 스킬 포인트 +2 (특화의 서)",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "a5_15_cradle_of_the_nine",
+      "act": 5,
+      "step": 15,
+      "area_id": [
+        "G5_13"
+      ],
+      "area_ko": "아홉의 요람",
+      "area_en": "Cradle of the Nine",
+      "required": true,
+      "tip": "",
+      "next_area": "행진의 전당",
+      "layout_dir": "",
+      "layout_pattern": "",
+      "bonuses": [
+        {
+          "id": "a5_opt_rector_doctrine",
+          "label": "교장 렉토르 아우스테루스 (황혼 교리)",
+          "reward": "경험치 획득",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "a5_16_procession_hall",
       "act": 5,
       "step": 16,
       "area_id": [
-        "P3_1"
+        "G5_14"
       ],
-      "area_ko": "잿빛 수림",
-      "area_en": "Ashen Forest",
+      "area_ko": "행진의 전당",
+      "area_en": "The Procession Hall",
       "required": true,
-      "tip": "고대 기념물(스킬 젬 13) 확인하며 크리아 마을 이동",
-      "next_area": "크리아 마을",
+      "tip": "",
+      "next_area": "고귀한 테라스",
       "layout_dir": "",
       "layout_pattern": "",
-      "bonuses": [
-        {
-          "id": "i3_opt_ancient_monument",
-          "label": "고대 기념물 상호작용",
-          "reward": "미가공 스킬 젬 (Lv.13)",
-          "optional": true
-        }
-      ]
+      "bonuses": []
     },
     {
-      "id": "i3_17_kriar_village",
+      "id": "a5_17_noble_terraces",
       "act": 5,
       "step": 17,
       "area_id": [
-        "P3_2"
+        "G5_15"
       ],
-      "area_ko": "크리아 마을",
-      "area_en": "Kriar Village",
+      "area_ko": "고귀한 테라스",
+      "area_en": "Noble Terraces",
       "required": true,
-      "tip": "일직선 끝에서 방황하는 창 라이타라 처치\n젬껍질 해골 사용 시 정신력 +40 획득",
-      "next_area": "빙하 호수",
+      "tip": "",
+      "next_area": "구원자의 광장",
       "layout_dir": "",
-      "layout_pattern": "linear",
-      "bonuses": [
-        {
-          "id": "i3_lythara_spirit",
-          "label": "방황하는 창 라이타라 처치",
-          "reward": "정신력 +40",
-          "optional": false
-        }
-      ],
-      "layout_labels": {
-        "boss": "라이타라",
-        "exit": "빙하 호수",
-        "hint": "일직선 끝"
-      }
+      "layout_pattern": "",
+      "bonuses": []
     },
     {
-      "id": "i3_18_glacial_tarn",
+      "id": "a5_18_square_of_the_saviour",
       "act": 5,
       "step": 18,
       "area_id": [
-        "P3_3"
+        "G5_16"
       ],
-      "area_ko": "빙하 호수",
-      "area_en": "Glacial Tarn",
+      "area_ko": "구원자의 광장",
+      "area_en": "Square of the Saviour",
       "required": true,
-      "tip": "오른쪽 벽 따라 울부짖는 동굴 방문\n북서쪽 끝 라카르 처치 후 크리아 봉우리 이동",
-      "next_area": "울부짖는 동굴 / 크리아 봉우리",
-      "layout_dir": "nw",
-      "layout_pattern": "wall_follow",
-      "bonuses": [],
-      "layout_labels": {
-        "event1": "울부짖는 동굴(우벽)",
-        "boss": "라카르",
-        "exit": "크리아 봉우리",
-        "hint": "우측벽→북서"
-      }
+      "tip": "",
+      "next_area": "남은 모든 것 (6막)",
+      "layout_dir": "",
+      "layout_pattern": "",
+      "bonuses": []
     },
     {
-      "id": "i3_19_howling_caves",
+      "id": "a5_19_enslavement_quarry",
       "act": 5,
       "step": 19,
       "area_id": [
-        "P3_4"
+        "Conquerors_QuarryCamp"
       ],
-      "area_ko": "울부짖는 동굴",
-      "area_en": "Howling Caves",
+      "area_ko": "노예 채석장",
+      "area_en": "Enslavement Quarry",
       "required": false,
-      "tip": "선택 구역 (가장 아래쪽 끝 흉물스러운 설인 처치)\n얼음 엄니를 풀숲 힐다에게 반납(패시브 +2)",
-      "next_area": "크리아 봉우리",
-      "layout_dir": "s",
-      "layout_pattern": "boss_end",
-      "bonuses": [
-        {
-          "id": "i3_abominable_yeti_sp",
-          "label": "흉물스러운 설인 처치",
-          "reward": "무기 세트 패시브 스킬 포인트 +2",
-          "optional": false
-        }
-      ],
-      "layout_labels": {
-        "boss": "흉물스러운 설인",
-        "exit": "크리아 봉우리",
-        "hint": "가장 아래쪽 끝"
-      }
+      "tip": "",
+      "next_area": "은신처 (소집)",
+      "layout_dir": "",
+      "layout_pattern": "",
+      "bonuses": []
     },
     {
-      "id": "i3_20_kriar_peaks",
+      "id": "a5_20_twilight_watchtower",
       "act": 5,
       "step": 20,
       "area_id": [
-        "P3_5"
+        "Conquerors_Lighthouse",
+        "Conquerors_Lighthouse2",
+        "Conquerors_Docks"
       ],
-      "area_ko": "크리아 봉우리",
-      "area_en": "Kriar Peaks",
-      "required": true,
-      "tip": "길 따라 아로새겨진 심곡으로 이동\n장로 매독스 대화 시 무작위 고유 아이템 1종 획득",
-      "next_area": "아로새겨진 심곡",
+      "area_ko": "황혼의 감시탑",
+      "area_en": "Twilight Watchtower",
+      "required": false,
+      "tip": "",
+      "next_area": "은신처 (소집)",
       "layout_dir": "",
-      "layout_pattern": "linear",
-      "bonuses": [
-        {
-          "id": "i3_opt_elder_madox",
-          "label": "장로 매독스 대화",
-          "reward": "무작위 고유 아이템 1종",
-          "optional": true
-        }
-      ],
-      "layout_labels": {
-        "event1": "장로 매독스",
-        "exit": "아로새겨진 심곡",
-        "hint": "경로 따라"
-      }
+      "layout_pattern": "",
+      "bonuses": []
     },
     {
-      "id": "i3_21_etched_ravine",
+      "id": "a5_21_garrisoned_estate",
       "act": 5,
       "step": 21,
       "area_id": [
-        "P3_6"
+        "Conquerors_EstateSiege"
       ],
-      "area_ko": "아로새겨진 심곡",
-      "area_en": "Etched Ravine",
-      "required": true,
-      "tip": "경로 따라 맵 끝에서 폭풍 선혈 처치 후 금고실 이동",
-      "next_area": "쿠아식 금고실",
+      "area_ko": "병력이 주둔한 영지",
+      "area_en": "Garrisoned Estate",
+      "required": false,
+      "tip": "",
+      "next_area": "은신처 (영원한 종복들)",
       "layout_dir": "",
-      "layout_pattern": "linear",
-      "bonuses": [],
-      "layout_labels": {
-        "boss": "폭풍 선혈",
-        "exit": "쿠아식 금고실",
-        "hint": "경로 끝"
-      }
+      "layout_pattern": "",
+      "bonuses": []
     },
     {
-      "id": "i3_22_cuachic_vault",
+      "id": "a5_22_heretical_temple",
       "act": 5,
       "step": 22,
       "area_id": [
-        "P3_7"
+        "Conquerors_Temples"
       ],
-      "area_ko": "쿠아식 금고실",
-      "area_en": "The Cuachic Vault",
+      "area_ko": "이단의 사원",
+      "area_en": "Heretical Temple",
+      "required": false,
+      "tip": "",
+      "next_area": "은신처 (영원한 종복들)",
+      "layout_dir": "",
+      "layout_pattern": "",
+      "bonuses": []
+    },
+    {
+      "id": "a6_01_all_that_remains",
+      "act": 6,
+      "step": 1,
+      "area_id": [
+        "G6_town"
+      ],
+      "area_ko": "남은 모든 것",
+      "area_en": "All That Remains",
       "required": true,
-      "tip": "젤리나·졸린 처치 후 도리아니 대화\n풀숲 힐다에게 반납 시 패시브 +2 수령",
-      "next_area": "엔드게임 (아틀라스)",
+      "tip": "",
+      "next_area": "타락한 광야",
+      "layout_dir": "",
+      "layout_pattern": "",
+      "bonuses": []
+    },
+    {
+      "id": "a6_02_corrupted_expanse",
+      "act": 6,
+      "step": 2,
+      "area_id": [
+        "G6_1"
+      ],
+      "area_ko": "타락한 광야",
+      "area_en": "Corrupted Expanse",
+      "required": true,
+      "tip": "",
+      "next_area": "아살라의 꿈 / 도리아니의 꿈 / 타바카이의 꿈",
+      "layout_dir": "",
+      "layout_pattern": "",
+      "bonuses": []
+    },
+    {
+      "id": "a6_03_asalas_dream",
+      "act": 6,
+      "step": 3,
+      "area_id": [
+        "G6_2"
+      ],
+      "area_ko": "아살라의 꿈",
+      "area_en": "Asala's Dream",
+      "required": true,
+      "tip": "",
+      "next_area": "타락한 광야",
+      "layout_dir": "",
+      "layout_pattern": "",
+      "bonuses": []
+    },
+    {
+      "id": "a6_04_doryanis_dream",
+      "act": 6,
+      "step": 4,
+      "area_id": [
+        "G6_3"
+      ],
+      "area_ko": "도리아니의 꿈",
+      "area_en": "Doryani's Dream",
+      "required": true,
+      "tip": "",
+      "next_area": "타락한 광야",
+      "layout_dir": "",
+      "layout_pattern": "",
+      "bonuses": []
+    },
+    {
+      "id": "a6_05_tavakais_dream",
+      "act": 6,
+      "step": 5,
+      "area_id": [
+        "G6_4"
+      ],
+      "area_ko": "타바카이의 꿈",
+      "area_en": "Tavakai's Dream",
+      "required": true,
+      "tip": "",
+      "next_area": "오리아나의 꿈",
+      "layout_dir": "",
+      "layout_pattern": "",
+      "bonuses": []
+    },
+    {
+      "id": "a6_06_orianas_dream",
+      "act": 6,
+      "step": 6,
+      "area_id": [
+        "G6_5"
+      ],
+      "area_ko": "오리아나의 꿈",
+      "area_en": "Oriana's Dream",
+      "required": true,
+      "tip": "",
+      "next_area": "짐승의 영역",
       "layout_dir": "",
       "layout_pattern": "",
       "bonuses": [
         {
-          "id": "i3_zelina_zolin_sp",
-          "label": "젤리나·졸린 처치 (풀숲 힐다 반납)",
-          "reward": "무기 세트 패시브 스킬 포인트 +2",
+          "id": "a6_oriana_sp",
+          "label": "분열된 자 오리아나 처치",
+          "reward": "무기 세트 패시브 스킬 포인트 +2 (특화의 서)",
           "optional": false
         }
       ]
+    },
+    {
+      "id": "a6_07_domain_of_the_beast",
+      "act": 6,
+      "step": 7,
+      "area_id": [
+        "G6_6_1"
+      ],
+      "area_ko": "짐승의 영역",
+      "area_en": "Domain of the Beast",
+      "required": true,
+      "tip": "",
+      "next_area": "악몽의 연결부",
+      "layout_dir": "",
+      "layout_pattern": "",
+      "bonuses": []
+    },
+    {
+      "id": "a6_08_nexus_of_nightmare",
+      "act": 6,
+      "step": 8,
+      "area_id": [
+        "G6_6_2"
+      ],
+      "area_ko": "악몽의 연결부",
+      "area_en": "Nexus of Nightmare",
+      "required": true,
+      "tip": "",
+      "next_area": "지구라트 피난처",
+      "layout_dir": "",
+      "layout_pattern": "",
+      "bonuses": [
+        {
+          "id": "a6_beast_sp",
+          "label": "짐승 처치 (망각의 끝자락)",
+          "reward": "무기 세트 패시브 스킬 포인트 +2 (특화의 서)",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "a6_09_the_ziggurat_refuge",
+      "act": 6,
+      "step": 9,
+      "area_id": [
+        "G_Endgame_Town"
+      ],
+      "area_ko": "지구라트 피난처",
+      "area_en": "The Ziggurat Refuge",
+      "required": true,
+      "tip": "",
+      "next_area": "엔드게임 (아틀라스)",
+      "layout_dir": "",
+      "layout_pattern": "",
+      "bonuses": []
     }
   ]
 }
