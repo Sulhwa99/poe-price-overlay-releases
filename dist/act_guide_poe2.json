@@ -1998,14 +1998,7 @@
       "next_area": "테오폴리스의 빈민가",
       "layout_dir": "",
       "layout_pattern": "",
-      "bonuses": [
-        {
-          "id": "a5_raitara_spirit",
-          "label": "방황하는 창 라이타라 처치",
-          "reward": "정신력 +40 (젬껍질 해골)",
-          "optional": false
-        }
-      ]
+      "bonuses": []
     },
     {
       "id": "a5_03_slums_of_theopolis",
@@ -2080,7 +2073,7 @@
       "area_en": "The Grand Arena",
       "required": false,
       "tip": "",
-      "next_area": "영원한 판테온",
+      "next_area": "은신처 (베로니카 반납) / 영원한 판테온",
       "layout_dir": "",
       "layout_pattern": "",
       "bonuses": [
@@ -2269,7 +2262,7 @@
       "bonuses": [
         {
           "id": "a5_opt_rector_doctrine",
-          "label": "교장 렉토르 아우스테루스 (황혼 교리)",
+          "label": "어린이 도서관 (황혼 교리 사용)",
           "reward": "경험치 획득",
           "optional": true
         }
