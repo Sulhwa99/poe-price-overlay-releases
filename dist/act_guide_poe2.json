@@ -1981,6 +1981,12 @@
           "label": "경계 담당관 오디그 처치",
           "reward": "부서진 보스 얼굴 1개",
           "optional": true
+        },
+        {
+          "id": "a5_opt_odyg_boss_face",
+          "label": "마릴린호 열쇠로 상자 열기",
+          "reward": "희귀 주얼",
+          "optional": true
         }
       ]
     },
