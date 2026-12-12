@@ -1975,7 +1975,14 @@
       "next_area": "은신처",
       "layout_dir": "",
       "layout_pattern": "",
-      "bonuses": []
+      "bonuses": [
+        {
+          "id": "a5_opt_odyg_boss_face",
+          "label": "경계 담당관 오디그 처치",
+          "reward": "부서진 보스 얼굴 1개",
+          "optional": true
+        }
+      ]
     },
     {
       "id": "a5_02_the_hideaway",
@@ -1991,7 +1998,14 @@
       "next_area": "테오폴리스의 빈민가",
       "layout_dir": "",
       "layout_pattern": "",
-      "bonuses": []
+      "bonuses": [
+        {
+          "id": "a5_raitara_spirit",
+          "label": "방황하는 창 라이타라 처치",
+          "reward": "정신력 +40 (젬껍질 해골)",
+          "optional": false
+        }
+      ]
     },
     {
       "id": "a5_03_slums_of_theopolis",
@@ -2003,11 +2017,18 @@
       "area_ko": "테오폴리스의 빈민가",
       "area_en": "Slums of Theopolis",
       "required": true,
-      "tip": "",
+      "tip": "흉물스러운 설인 처치 시 패시브 +2\n보스 빈민층의 대모 우르시",
       "next_area": "수로",
       "layout_dir": "",
       "layout_pattern": "",
-      "bonuses": []
+      "bonuses": [
+        {
+          "id": "a5_yeti_sp",
+          "label": "흉물스러운 설인 처치",
+          "reward": "무기 세트 패시브 스킬 포인트 +2 (특화의 서)",
+          "optional": false
+        }
+      ]
     },
     {
       "id": "a5_04_the_cisterns",
@@ -2216,6 +2237,18 @@
           "label": "기쁨과 고통 (흥행사 아르만도 처치)",
           "reward": "무기 세트 패시브 스킬 포인트 +2 (특화의 서)",
           "optional": false
+        },
+        {
+          "id": "a5_opt_pleasure_markers",
+          "label": "기쁨과 고통 완료",
+          "reward": "도둑의 증표 x5",
+          "optional": true
+        },
+        {
+          "id": "a5_opt_zolin_face",
+          "label": "졸린과 젤리나 처치",
+          "reward": "부서진 보스 얼굴 1개",
+          "optional": true
         }
       ]
     },
