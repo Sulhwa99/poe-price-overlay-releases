@@ -1,0 +1,108 @@
+{
+ "schema": 1,
+ "league": "Conquerors of Wraeclast",
+ "weapons": {
+  "weapon.bow": {
+   "pdps": {
+    "d_top": 166.4,
+    "points": [
+     {
+      "dps_min": null,
+      "total": 705,
+      "n": 10,
+      "min": 3.5,
+      "median": 182.91,
+      "max": 182.91,
+      "unknown_currency": 0
+     },
+     {
+      "dps_min": 49.9,
+      "total": 517,
+      "n": 10,
+      "min": 3.5,
+      "median": 182.91,
+      "max": 182.91,
+      "unknown_currency": 0
+     },
+     {
+      "dps_min": 74.9,
+      "total": 296,
+      "n": 10,
+      "min": 3.5,
+      "median": 274.365,
+      "max": 914.55,
+      "unknown_currency": 0
+     },
+     {
+      "dps_min": 99.8,
+      "total": 139,
+      "n": 10,
+      "min": 1.0,
+      "median": 1.0,
+      "max": 548.73,
+      "unknown_currency": 0
+     },
+     {
+      "dps_min": 124.8,
+      "total": 63,
+      "n": 10,
+      "min": 1.0,
+      "median": 5.0,
+      "max": 365.82,
+      "unknown_currency": 0
+     }
+    ],
+    "top": {
+     "pages": 1,
+     "n": 100,
+     "unknown_currency": 0,
+     "buckets": [
+      {
+       "dps_lo": 100,
+       "n": 40,
+       "min": 1.0,
+       "p25": 3.0,
+       "median": 5.0,
+       "p75": 10.0
+      },
+      {
+       "dps_lo": 125,
+       "n": 51,
+       "min": 1.0,
+       "p25": 10.0,
+       "median": 16.0,
+       "p75": 640.18
+      },
+      {
+       "dps_lo": 150,
+       "n": 6,
+       "min": 7.0,
+       "p25": 15.0,
+       "median": 17.5,
+       "p75": 690.91
+      },
+      {
+       "dps_lo": 175,
+       "n": 1,
+       "min": 914.55,
+       "p25": 914.55,
+       "median": 914.55,
+       "p75": 914.55
+      },
+      {
+       "dps_lo": 225,
+       "n": 2,
+       "min": 914.55,
+       "p25": 1600.46,
+       "median": 2286.38,
+       "p75": 2972.29
+      }
+     ]
+    },
+    "collected_at": "2026-12-12T01:53Z"
+   }
+  }
+ },
+ "host": "https://www.pathofexile.com",
+ "updated_at": "2026-12-12T01:53Z"
+}
