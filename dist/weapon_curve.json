@@ -827,9 +827,122 @@
      ]
     },
     "collected_at": "2026-12-12T05:13Z"
+   },
+   "edps": {
+    "d_top": 251.9,
+    "points": [
+     {
+      "dps_min": null,
+      "total": 7560,
+      "n": 10,
+      "min": 0.39,
+      "median": 0.39,
+      "max": 0.39,
+      "unknown_currency": 0
+     },
+     {
+      "dps_min": 103.3,
+      "total": 290,
+      "n": 10,
+      "min": 3.16,
+      "median": 3.16,
+      "max": 3.16,
+      "unknown_currency": 0
+     },
+     {
+      "dps_min": 126.0,
+      "total": 134,
+      "n": 10,
+      "min": 3.16,
+      "median": 3.16,
+      "max": 3.16,
+      "unknown_currency": 0
+     },
+     {
+      "dps_min": 189.0,
+      "total": 30,
+      "n": 10,
+      "min": 2.0,
+      "median": 3.16,
+      "max": 47.400000000000006,
+      "unknown_currency": 0
+     }
+    ],
+    "top": {
+     "pages": 1,
+     "n": 100,
+     "unknown_currency": 0,
+     "buckets": [
+      {
+       "dps_lo": 125,
+       "n": 27,
+       "min": 1.0,
+       "p25": 3.08,
+       "median": 3.16,
+       "p75": 6.32
+      },
+      {
+       "dps_lo": 150,
+       "n": 34,
+       "min": 1.0,
+       "p25": 2.0,
+       "median": 3.16,
+       "p75": 5.0
+      },
+      {
+       "dps_lo": 175,
+       "n": 19,
+       "min": 2.0,
+       "p25": 3.08,
+       "median": 5.0,
+       "p75": 9.48
+      },
+      {
+       "dps_lo": 200,
+       "n": 10,
+       "min": 2.0,
+       "p25": 3.16,
+       "median": 5.66,
+       "p75": 17.5
+      },
+      {
+       "dps_lo": 225,
+       "n": 4,
+       "min": 6.32,
+       "p25": 12.83,
+       "median": 18.5,
+       "p75": 31.87
+      },
+      {
+       "dps_lo": 250,
+       "n": 3,
+       "min": 4.0,
+       "p25": 12.0,
+       "median": 20.0,
+       "p75": 20.0
+      },
+      {
+       "dps_lo": 275,
+       "n": 1,
+       "min": 30.0,
+       "p25": 30.0,
+       "median": 30.0,
+       "p75": 30.0
+      },
+      {
+       "dps_lo": 300,
+       "n": 2,
+       "min": 61.49,
+       "p25": 61.49,
+       "median": 61.49,
+       "p75": 61.49
+      }
+     ]
+    },
+    "collected_at": "2026-12-12T15:28Z"
    }
   }
  },
  "host": "https://www.pathofexile.com",
- "updated_at": "2026-12-12T05:13Z"
+ "updated_at": "2026-12-12T15:28Z"
 }
