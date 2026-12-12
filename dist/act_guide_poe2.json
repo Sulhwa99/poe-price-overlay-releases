@@ -2171,8 +2171,8 @@
       "area_ko": "몰락한 영지",
       "area_en": "Fallen Estates",
       "required": true,
-      "tip": "고위 템플러의 영지로 이동\n쾌락의 굴은 선택",
-      "next_area": "쾌락의 굴(선택) / 고위 템플러의 영지",
+      "tip": "고위 템플러의 영지로 이동\n쾌락의 굴은 선택(동선 이후에 가능)",
+      "next_area": "쾌락의 굴(스킬포인트+2) / 고위 템플러의 영지",
       "layout_dir": "",
       "layout_pattern": "",
       "bonuses": []
@@ -2203,8 +2203,8 @@
       "area_ko": "둥근 지하실",
       "area_en": "The Undercroft",
       "required": true,
-      "tip": "출구를 찾아 아홉의 요람으로\n쾌락의 굴은 선택",
-      "next_area": "쾌락의 굴(선택) / 아홉의 요람",
+      "tip": "출구를 찾아 아홉의 요람으로\n쾌락의 굴",
+      "next_area": "쾌락의 굴(스킬포인트+2) / 아홉의 요람",
       "layout_dir": "",
       "layout_pattern": "",
       "bonuses": []
