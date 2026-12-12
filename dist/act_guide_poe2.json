@@ -1438,7 +1438,7 @@
       "area_ko": "킹스마치",
       "area_en": "Kingsmarch",
       "required": true,
-      "tip": "4막 항구 거점\n알바 용선 증서 수령 후 마코루와 대화해 섬 출항",
+      "tip": "4막 항구 거점 · 알바 용선 증서 수령 후 마코루와 대화해 섬 출항\n[탐험] 4개 섬 지도 조각 대닉 반납 시 약탈의 거점 해금",
       "next_area": "혈족의 섬 / 닻의 만 / 와카파누 섬",
       "layout_dir": "",
       "layout_pattern": "",
@@ -1454,11 +1454,17 @@
       "area_ko": "혈족의 섬",
       "area_en": "Isle of Kin",
       "required": true,
-      "tip": "체크포인트 벽 따라 반대편 화산 땅굴 진입\n1구획 찢어진 지도 조각·눈먼 짐승(상위 룬) 확인",
+      "tip": "체크포인트 벽 따라 반대편 화산 땅굴 진입\n[탐험] 1구획 찢어진 지도 조각·눈먼 짐승(상위 룬) 확인",
       "next_area": "화산 땅굴",
       "layout_dir": "",
       "layout_pattern": "wall_follow",
       "bonuses": [
+        {
+          "id": "a4_opt_map_piece_kin",
+          "label": "[탐험] 찢어진 지도 조각 회수",
+          "reward": "대닉 반납 (1/4 · 약탈의 거점 해금)",
+          "optional": true
+        },
         {
           "id": "a4_opt_blind_beast_rune",
           "label": "눈먼 짐승 처치 (0.4+)",
@@ -1535,13 +1541,20 @@
       "area_ko": "닻의 만",
       "area_en": "Kedge Bay",
       "required": true,
-      "tip": "해안과 내륙 사이 선형 경로로 여정의 끝 이동\n죽은 자의 상자에서 뜯긴 지도 조각 회수",
+      "tip": "해안과 내륙 사이 선형 경로로 여정의 끝 이동\n[탐험] 죽은 자의 상자에서 뜯긴 지도 조각 회수",
       "next_area": "여정의 끝",
       "layout_dir": "",
       "layout_pattern": "linear",
-      "bonuses": [],
+      "bonuses": [
+        {
+          "id": "a4_opt_map_piece_kedge",
+          "label": "[탐험] 뜯긴 지도 조각 회수 (죽은 자의 상자)",
+          "reward": "대닉 반납 (2/4 · 약탈의 거점 해금)",
+          "optional": true
+        }
+      ],
       "layout_labels": {
-        "event1": "지도 조각",
+        "event1": "[탐험] 지도 조각",
         "exit": "여정의 끝",
         "hint": "해안·내륙 선형"
       }
@@ -1584,7 +1597,7 @@
       "area_ko": "와카파누 섬",
       "area_en": "Whakapanu Island",
       "required": true,
-      "tip": "비체크포인트 외곽 벽 따라 노래하는 암굴 진입\n상어 지느러미(카이마나)·석화된 해적 지도 조각 확인",
+      "tip": "비체크포인트 외곽 벽 따라 노래하는 암굴 진입\n상어 지느러미(카이마나) · [탐험] 석화된 해적(너덜너덜한 지도 조각)",
       "next_area": "노래하는 암굴",
       "layout_dir": "",
       "layout_pattern": "wall_follow",
@@ -1594,6 +1607,12 @@
           "label": "상어 지느러미 반납 (카이마나)",
           "reward": "카옴의 가르침(방어·회피·ES +30%) / 라키아타의 가르침(방어도 원소적용·튕겨내기·ES 재충전 가속) 택1",
           "optional": false
+        },
+        {
+          "id": "a4_opt_map_piece_whakapanu",
+          "label": "[탐험] 너덜너덜한 지도 조각 회수 (석화된 해적)",
+          "reward": "대닉 반납 (3/4 · 약탈의 거점 해금)",
+          "optional": true
         },
         {
           "id": "a4_opt_crabshell_cavern",
@@ -1799,13 +1818,20 @@
       "area_ko": "때까치 섬",
       "area_en": "Shrike Island",
       "required": true,
-      "tip": "시계·반시계 안쪽 나선 방향으로 진행\n시신 둥지(지도 조각) 회수 후 하늘의 재앙 처치",
+      "tip": "시계·반시계 안쪽 나선 방향으로 진행\n[탐험] 시신 둥지(해진 지도 조각) 회수 후 하늘의 재앙 처치",
       "next_area": "아라스타스",
       "layout_dir": "loop",
       "layout_pattern": "loop",
-      "bonuses": [],
+      "bonuses": [
+        {
+          "id": "a4_opt_map_piece_shrike",
+          "label": "[탐험] 해진 지도 조각 회수 (시신 둥지)",
+          "reward": "대닉 반납 (4/4 · 약탈의 거점 해금)",
+          "optional": true
+        }
+      ],
       "layout_labels": {
-        "event1": "시신 둥지",
+        "event1": "[탐험] 시신 둥지",
         "boss": "하늘의 재앙",
         "exit": "아라스타스",
         "hint": "안쪽 나선"
@@ -1902,13 +1928,13 @@
       "area_en": "Heart of the Tribe",
       "required": true,
       "tip": "건물 밖 외곽 우회 진행 (체크포인트 갈림길은 막다른 길)\n끝 지점에서 타바카이 처치",
-      "next_area": "약탈의 거점 / 막간",
+      "next_area": "약탈의 거점 / 오리아스 항구 (5막)",
       "layout_dir": "",
       "layout_pattern": "linear",
       "bonuses": [],
       "layout_labels": {
         "boss": "타바카이",
-        "exit": "막간",
+        "exit": "5막 항구",
         "hint": "건물 밖 외곽"
       }
     },
@@ -1922,11 +1948,18 @@
       "area_ko": "약탈의 거점",
       "area_en": "Plunder's Point",
       "required": false,
-      "tip": "4막 선택 구역 (막간으로 바로 진행 가능)",
-      "next_area": "피난처 (막간)",
+      "tip": "[탐험] 지도 조각 4종 대닉 반납 후 마코루·로드리로 출항\n대닉 폭발물 탐험 → 외딴 초소(버려진 초소) 패로우 대화 후 모루 개방",
+      "next_area": "킹스마치 → 오리아스 항구 (5막)",
       "layout_dir": "",
       "layout_pattern": "",
-      "bonuses": []
+      "bonuses": [
+        {
+          "id": "a4_opt_runeseeker_expedition",
+          "label": "[탐험] 룬 탐구자 (대닉 폭발물 · 외딴 초소)",
+          "reward": "베리시움 x300 · 베리시움 모루 개방",
+          "optional": true
+        }
+      ]
     },
     {
       "id": "a5_01_oriath_harbour",
