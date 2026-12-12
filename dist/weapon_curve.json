@@ -353,9 +353,114 @@
      ]
     },
     "collected_at": "2026-12-12T04:40Z"
+   },
+   "edps": {
+    "d_top": 236.4,
+    "points": [
+     {
+      "dps_min": null,
+      "total": 4178,
+      "n": 10,
+      "min": 1000.17,
+      "median": 1000.17,
+      "max": 4000.68,
+      "unknown_currency": 0
+     },
+     {
+      "dps_min": 118.2,
+      "total": 167,
+      "n": 10,
+      "min": 223.31,
+      "median": 223.31,
+      "max": 669.9300000000001,
+      "unknown_currency": 0
+     },
+     {
+      "dps_min": 122.9,
+      "total": 146,
+      "n": 10,
+      "min": 223.31,
+      "median": 334.96500000000003,
+      "max": 893.24,
+      "unknown_currency": 0
+     },
+     {
+      "dps_min": 177.3,
+      "total": 24,
+      "n": 10,
+      "min": 1.0,
+      "median": 10.0,
+      "max": 13.0,
+      "unknown_currency": 0
+     }
+    ],
+    "top": {
+     "pages": 1,
+     "n": 100,
+     "unknown_currency": 0,
+     "buckets": [
+      {
+       "dps_lo": 125,
+       "n": 35,
+       "min": 1.0,
+       "p25": 4.5,
+       "median": 10.0,
+       "p75": 15.0
+      },
+      {
+       "dps_lo": 150,
+       "n": 38,
+       "min": 1.0,
+       "p25": 3.5,
+       "median": 8.5,
+       "p75": 21.5
+      },
+      {
+       "dps_lo": 175,
+       "n": 10,
+       "min": 5.0,
+       "p25": 8.5,
+       "median": 10.5,
+       "p75": 13.5
+      },
+      {
+       "dps_lo": 200,
+       "n": 7,
+       "min": 1.0,
+       "p25": 9.0,
+       "median": 20.0,
+       "p75": 512.09
+      },
+      {
+       "dps_lo": 225,
+       "n": 7,
+       "min": 5.0,
+       "p25": 11.5,
+       "median": 15.0,
+       "p75": 21.5
+      },
+      {
+       "dps_lo": 250,
+       "n": 2,
+       "min": 10.0,
+       "p25": 12.5,
+       "median": 15.0,
+       "p75": 17.5
+      },
+      {
+       "dps_lo": 275,
+       "n": 1,
+       "min": 111.0,
+       "p25": 111.0,
+       "median": 111.0,
+       "p75": 111.0
+      }
+     ]
+    },
+    "collected_at": "2026-12-12T04:45Z"
    }
   }
  },
  "host": "https://www.pathofexile.com",
- "updated_at": "2026-12-12T04:40Z"
+ "updated_at": "2026-12-12T04:45Z"
 }
