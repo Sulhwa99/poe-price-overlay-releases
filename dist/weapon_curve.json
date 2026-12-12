@@ -705,8 +705,131 @@
     },
     "collected_at": "2026-12-12T05:08Z"
    }
+  },
+  "weapon.onemace": {
+   "pdps": {
+    "d_top": 289.2,
+    "points": [
+     {
+      "dps_min": null,
+      "total": 1248,
+      "n": 10,
+      "min": 0.3,
+      "median": 0.34,
+      "max": 2.38,
+      "unknown_currency": 0
+     },
+     {
+      "dps_min": 144.6,
+      "total": 168,
+      "n": 10,
+      "min": 2.38,
+      "median": 2.38,
+      "max": 2.38,
+      "unknown_currency": 0
+     },
+     {
+      "dps_min": 150.4,
+      "total": 146,
+      "n": 10,
+      "min": 2.38,
+      "median": 2.38,
+      "max": 2.38,
+      "unknown_currency": 0
+     },
+     {
+      "dps_min": 216.9,
+      "total": 23,
+      "n": 10,
+      "min": 2.0,
+      "median": 4.5,
+      "max": 10.0,
+      "unknown_currency": 0
+     }
+    ],
+    "top": {
+     "pages": 1,
+     "n": 100,
+     "unknown_currency": 0,
+     "buckets": [
+      {
+       "dps_lo": 150,
+       "n": 29,
+       "min": 1.0,
+       "p25": 2.38,
+       "median": 4.0,
+       "p75": 7.0
+      },
+      {
+       "dps_lo": 175,
+       "n": 38,
+       "min": 1.0,
+       "p25": 2.38,
+       "median": 4.88,
+       "p75": 9.88
+      },
+      {
+       "dps_lo": 200,
+       "n": 17,
+       "min": 1.0,
+       "p25": 2.38,
+       "median": 4.0,
+       "p75": 7.14
+      },
+      {
+       "dps_lo": 225,
+       "n": 6,
+       "min": 2.0,
+       "p25": 3.04,
+       "median": 7.5,
+       "p75": 17.5
+      },
+      {
+       "dps_lo": 250,
+       "n": 4,
+       "min": 8.0,
+       "p25": 13.25,
+       "median": 27.2,
+       "p75": 78.8
+      },
+      {
+       "dps_lo": 275,
+       "n": 1,
+       "min": 30.0,
+       "p25": 30.0,
+       "median": 30.0,
+       "p75": 30.0
+      },
+      {
+       "dps_lo": 300,
+       "n": 3,
+       "min": 25.0,
+       "p25": 27.5,
+       "median": 30.0,
+       "p75": 30.0
+      },
+      {
+       "dps_lo": 325,
+       "n": 1,
+       "min": 10.0,
+       "p25": 10.0,
+       "median": 10.0,
+       "p75": 10.0
+      },
+      {
+       "dps_lo": 475,
+       "n": 1,
+       "min": 118.2,
+       "p25": 118.2,
+       "median": 118.2,
+       "p75": 118.2
+      }
+     ]
+    },
+    "collected_at": "2026-12-12T05:13Z"
+   }
   }
  },
  "host": "https://www.pathofexile.com",
- "updated_at": "2026-12-12T05:08Z"
+ "updated_at": "2026-12-12T05:13Z"
 }
