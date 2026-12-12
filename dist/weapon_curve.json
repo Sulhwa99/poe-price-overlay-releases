@@ -1349,9 +1349,98 @@
      ]
     },
     "collected_at": "2026-12-12T16:47Z"
+   },
+   "edps": {
+    "d_top": 489.3,
+    "points": [
+     {
+      "dps_min": null,
+      "total": 10000,
+      "n": 10,
+      "min": 0.55,
+      "median": 0.55,
+      "max": 0.55,
+      "unknown_currency": 0
+     },
+     {
+      "dps_min": 244.7,
+      "total": 168,
+      "n": 10,
+      "min": 17.25,
+      "median": 43.125,
+      "max": 82.80000000000001,
+      "unknown_currency": 0
+     },
+     {
+      "dps_min": 367.0,
+      "total": 103,
+      "n": 10,
+      "min": 82.80000000000001,
+      "median": 86.25,
+      "max": 96.60000000000001,
+      "unknown_currency": 0
+     },
+     {
+      "dps_min": 411.0,
+      "total": 99,
+      "n": 10,
+      "min": 82.80000000000001,
+      "median": 86.25,
+      "max": 96.60000000000001,
+      "unknown_currency": 0
+     }
+    ],
+    "top": {
+     "pages": 1,
+     "n": 99,
+     "unknown_currency": 1,
+     "buckets": [
+      {
+       "dps_lo": 400,
+       "n": 3,
+       "min": 86.25,
+       "p25": 86.25,
+       "median": 86.25,
+       "p75": 170.2
+      },
+      {
+       "dps_lo": 425,
+       "n": 21,
+       "min": 82.8,
+       "p25": 96.6,
+       "median": 127.08,
+       "p75": 127.08
+      },
+      {
+       "dps_lo": 450,
+       "n": 52,
+       "min": 63.54,
+       "p25": 127.08,
+       "median": 127.08,
+       "p75": 190.62
+      },
+      {
+       "dps_lo": 475,
+       "n": 22,
+       "min": 63.54,
+       "p25": 127.08,
+       "median": 163.88,
+       "p75": 190.62
+      },
+      {
+       "dps_lo": 500,
+       "n": 1,
+       "min": 381.24,
+       "p25": 381.24,
+       "median": 381.24,
+       "p75": 381.24
+      }
+     ]
+    },
+    "collected_at": "2026-12-12T17:42Z"
    }
   }
  },
  "host": "https://www.pathofexile.com",
- "updated_at": "2026-12-12T16:47Z"
+ "updated_at": "2026-12-12T17:42Z"
 }
