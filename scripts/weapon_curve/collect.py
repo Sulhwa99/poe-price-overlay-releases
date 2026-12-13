@@ -34,11 +34,13 @@ import test_poe2_trade_access as ta  # noqa: E402
 from verify_budget import load_finder  # noqa: E402
 
 HOST = "https://www.pathofexile.com"
-# 묶음: 하루 호출을 둘로 나눈다 (한 묶음 약 4종 × 14회). 부적은 실측한 분류 id(weapon.talisman)로 넣었고, 덫은 분류 id 를 실측하기 전이라 --list-categories 로 확인한 뒤에 넣는다.
+# 묶음: 하루 호출을 둘로 나눈다 (한 묶음 약 2종 × 14회). 2026-12-13부터 대상은 양손검·활·덫·석궁 네 종류다.
 GROUPS = {
-    "a": ("weapon.bow", "weapon.crossbow", "weapon.spear", "weapon.onemace"),
-    "b": ("weapon.onesword", "weapon.twosword", "weapon.dagger", "weapon.talisman"),
+    "a": ("weapon.twosword", "weapon.bow"),
+    "b": ("weapon.trap", "weapon.crossbow"),
 }
+# 같은 시점에 여러 분류를 수집하면 이 순서로 한다 (사용자 지정 0.9/0.8/0.5/0.3 순서).
+CATEGORY_ORDER = ("weapon.twosword", "weapon.bow", "weapon.trap", "weapon.crossbow")
 DPS_KEYS = ("pdps", "edps")
 # 상위 매물(위 1)이 높은 구간을 채우므로 하한 최저가는 낮은~중간 구간 뼈대만 둔다 (호출 절약)
 RATIOS = (0.4, 0.6, 0.8)                             # 보통
@@ -89,16 +91,27 @@ def quantile(sorted_xs: list[float], q: float) -> float:
     return sorted_xs[lo] + (sorted_xs[hi] - sorted_xs[lo]) * (i - lo)
 
 
-def top_buckets(listings: list[tuple[float, float]]) -> list[dict]:
-    """(DPS, 엑잘가격) 목록 → DPS 25 단위 구간별 분포. 개별 매물은 남기지 않는다."""
-    groups: dict[int, list[float]] = {}
-    for dps, ex in listings:
-        groups.setdefault(int(dps // BUCKET) * BUCKET, []).append(ex)
+def top_buckets(listings: list[tuple[float, float, dict, dict]], sample_fn=None) -> list[dict]:
+    """(DPS, 엑잘가격, 읽은 매물, 원본 행) 목록 → DPS 25 단위 구간별 분포.
+
+    sample_fn(예: weapon_finder.representative_sample)을 주면 구간 중앙값에 가장 가까운 매물 1개를 sample로 넣는다.
+    """
+    groups: dict[int, list[tuple[float, dict, dict]]] = {}
+    for dps, ex, it, row in listings:
+        groups.setdefault(int(dps // BUCKET) * BUCKET, []).append((ex, it, row))
     out = []
     for lo in sorted(groups):
-        v = sorted(groups[lo])
-        out.append({"dps_lo": lo, "n": len(v), "min": round(v[0], 2), "p25": round(quantile(v, 0.25), 2),
-                    "median": round(quantile(v, 0.5), 2), "p75": round(quantile(v, 0.75), 2)})
+        entries = sorted(groups[lo], key=lambda e: e[0])
+        v = [e[0] for e in entries]
+        median = round(quantile(v, 0.5), 2)
+        bucket = {"dps_lo": lo, "n": len(v), "min": round(v[0], 2), "p25": round(quantile(v, 0.25), 2),
+                  "median": median, "p75": round(quantile(v, 0.75), 2)}
+        if sample_fn is not None:
+            priced = [(it, row) for _ex, it, row in entries]
+            sample = sample_fn(priced, {"median": median}, pick="median")
+            if sample:
+                bucket["sample"] = sample
+        out.append(bucket)
     return out
 
 
@@ -141,9 +154,12 @@ def load_rates(wf) -> dict:
 
 def point(entry: dict) -> dict:
     s = entry.get("summary") or {}
-    return {"dps_min": entry.get("dps_min"), "total": entry.get("total"), "n": s.get("n", 0),
-            "min": s.get("min"), "median": s.get("median"), "max": s.get("max"),
-            "unknown_currency": entry.get("unknown_currency", 0)}
+    out = {"dps_min": entry.get("dps_min"), "total": entry.get("total"), "n": s.get("n", 0),
+           "min": s.get("min"), "median": s.get("median"), "max": s.get("max"),
+           "unknown_currency": entry.get("unknown_currency", 0)}
+    if isinstance(entry.get("sample"), dict):
+        out["sample"] = entry["sample"]       # 대표 매물 1개(베이스·DPS·가격·옵션 문장). 옛 데이터에는 없다.
+    return out
 
 
 def merge(old: dict | None, league: str, done: dict, now: str) -> dict:
@@ -177,6 +193,7 @@ def main(argv=None) -> int:
         cats = tuple(c for g in GROUPS.values() for c in g)
     else:
         cats = tuple(c.strip() for c in args.group.split(",") if c.strip().startswith("weapon."))
+    cats = tuple(sorted(cats, key=lambda c: CATEGORY_ORDER.index(c) if c in CATEGORY_ORDER else len(CATEGORY_ORDER)))
     if not cats and not args.list_categories:
         raise SystemExit("수집할 무기 분류가 없습니다 (--group)")
     wf = load_finder()
@@ -233,7 +250,7 @@ def main(argv=None) -> int:
                     if it.get("price_ex") is None:
                         unknown += 1
                     else:
-                        got.append((d, float(it["price_ex"])))
+                        got.append((d, float(it["price_ex"]), it, r))
             if len(ids) < TOP_PAGE or lowest is None:
                 break
             dps_max = lowest - 0.1                   # 다음 쪽: 방금 본 가장 낮은 DPS 바로 아래부터
@@ -251,9 +268,12 @@ def main(argv=None) -> int:
         d_top = median(first10)
         # 2) 낮은~중간 구간: 상위 DPS 의 비율을 DPS 하한으로 걸어 가장 싼 매물 가격 (dps_min=None 이 맨 아래 "하한 없음" 기준선)
         steps = [round(d_top * x, 1) for x in ratios_for(weight)]
-        out = await wf.budget_for(search, fetch, cat, dps_min=None, dps_steps=steps, dps_key=key, presets=presets_for(cat), rates=rates)
+        out = await wf.budget_for(search, fetch, cat, dps_min=None, dps_steps=steps, dps_key=key, presets=presets_for(cat),
+                                  rates=rates, sample_pick="min")
         return {"d_top": round(d_top, 1), "points": [point(out["base"])] + [point(c) for c in out["curve"]],
-                "top": {"pages": pages, "n": len(got), "unknown_currency": unknown, "buckets": top_buckets(got)}}
+                "top": {"pages": pages, "n": len(got), "unknown_currency": unknown,
+                        "buckets": top_buckets(got, wf.representative_sample)}}
+
 
     if args.list_categories:
         status, _c, raw = t.call(host, "분류 목록", "GET", "/api/trade2/data/filters")
