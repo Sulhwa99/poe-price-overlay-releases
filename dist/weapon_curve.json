@@ -740,42 +740,42 @@
   },
   "weapon.onemace": {
    "pdps": {
-    "d_top": 289.2,
+    "d_top": 507.6,
     "points": [
      {
       "dps_min": null,
-      "total": 1248,
+      "total": 10000,
       "n": 10,
-      "min": 0.3,
-      "median": 0.34,
-      "max": 2.38,
+      "min": 0.83,
+      "median": 0.83,
+      "max": 0.83,
       "unknown_currency": 0
      },
      {
-      "dps_min": 144.6,
-      "total": 168,
+      "dps_min": 228.4,
+      "total": 791,
       "n": 10,
-      "min": 2.38,
-      "median": 2.38,
-      "max": 2.38,
+      "min": 0.83,
+      "median": 4.34,
+      "max": 4.34,
       "unknown_currency": 0
      },
      {
-      "dps_min": 150.4,
-      "total": 146,
+      "dps_min": 253.8,
+      "total": 492,
       "n": 10,
-      "min": 2.38,
-      "median": 2.38,
-      "max": 2.38,
+      "min": 4.34,
+      "median": 4.34,
+      "max": 8.68,
       "unknown_currency": 0
      },
      {
-      "dps_min": 216.9,
-      "total": 23,
+      "dps_min": 380.7,
+      "total": 179,
       "n": 10,
-      "min": 2.0,
-      "median": 4.5,
-      "max": 10.0,
+      "min": 13.02,
+      "median": 17.36,
+      "max": 17.36,
       "unknown_currency": 0
      }
     ],
@@ -785,80 +785,40 @@
      "unknown_currency": 0,
      "buckets": [
       {
-       "dps_lo": 150,
-       "n": 29,
-       "min": 1.0,
-       "p25": 2.38,
-       "median": 4.0,
-       "p75": 7.0
+       "dps_lo": 425,
+       "n": 23,
+       "min": 11.0,
+       "p25": 25.52,
+       "median": 78.12,
+       "p75": 566.85
       },
       {
-       "dps_lo": 175,
-       "n": 38,
-       "min": 1.0,
-       "p25": 2.38,
-       "median": 4.88,
-       "p75": 9.88
-      },
-      {
-       "dps_lo": 200,
-       "n": 17,
-       "min": 1.0,
-       "p25": 2.38,
-       "median": 4.0,
-       "p75": 7.14
-      },
-      {
-       "dps_lo": 225,
-       "n": 6,
-       "min": 2.0,
-       "p25": 3.04,
-       "median": 7.5,
-       "p75": 17.5
-      },
-      {
-       "dps_lo": 250,
-       "n": 4,
-       "min": 8.0,
-       "p25": 13.25,
-       "median": 27.2,
-       "p75": 78.8
-      },
-      {
-       "dps_lo": 275,
-       "n": 1,
-       "min": 30.0,
-       "p25": 30.0,
-       "median": 30.0,
-       "p75": 30.0
-      },
-      {
-       "dps_lo": 300,
-       "n": 3,
-       "min": 25.0,
-       "p25": 27.5,
-       "median": 30.0,
-       "p75": 30.0
-      },
-      {
-       "dps_lo": 325,
-       "n": 1,
-       "min": 10.0,
-       "p25": 10.0,
-       "median": 10.0,
-       "p75": 10.0
+       "dps_lo": 450,
+       "n": 33,
+       "min": 15.0,
+       "p25": 26.04,
+       "median": 75.58,
+       "p75": 151.16
       },
       {
        "dps_lo": 475,
-       "n": 1,
-       "min": 118.2,
-       "p25": 118.2,
-       "median": 118.2,
-       "p75": 118.2
+       "n": 36,
+       "min": 18.0,
+       "p25": 72.96,
+       "median": 128.03,
+       "p75": 151.16
+      },
+      {
+       "dps_lo": 500,
+       "n": 8,
+       "min": 151.16,
+       "p25": 151.16,
+       "median": 302.32,
+       "p75": 661.33
       }
      ]
     },
-    "collected_at": "2026-12-12T05:13Z"
+    "collected_at": "2026-12-13T04:42Z"
    },
    "edps": {
     "d_top": 251.9,
@@ -2035,5 +1995,5 @@
   }
  },
  "host": "https://www.pathofexile.com",
- "updated_at": "2026-12-13T03:42Z"
+ "updated_at": "2026-12-13T04:42Z"
 }
