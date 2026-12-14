@@ -182,7 +182,7 @@ def main(argv=None) -> int:
     ap.add_argument("--list-categories", action="store_true", help="거래소 무기 분류 id 목록만 출력하고 끝낸다 (호출 1회)")
     ap.add_argument("--max-calls", type=int, default=28, help="한 번 실행에서 쓸 호출 예산 (Actions IP 가 30번 안팎에서 429 로 막혀서 그 안에서 끝낸다)")
     ap.add_argument("--top-pages-high", type=int, default=TOP_PAGES_HIGH, help="비중 높은 무기의 상위 매물 쪽 수 (쪽당 100개)")
-    ap.add_argument("--fresh-hours", type=float, default=10.0, help="이 시간 안에 수집한 조합은 건너뛴다")
+    ap.add_argument("--fresh-hours", type=float, default=7.0, help="이 시간 안에 수집한 조합은 건너뛴다")
     ap.add_argument("--delay", type=float, default=6.0)
     ap.add_argument("--search-gap", type=float, default=SEARCH_GAP)
     args = ap.parse_args(argv)
