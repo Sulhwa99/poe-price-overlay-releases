@@ -418,14 +418,15 @@ def pick_league(conn: sqlite3.Connection, preferred: str | None = None, game: st
     return seasonal[0] if seasonal else leagues[0]
 
 
-def _sanitize_series(vals: list[float]) -> list[float]:
-    """중앙값 대비 8배 이상 튄 단일 이상치 포인트를 인접 정상값으로 완화한다."""
-    if len(vals) < 3:
-        return vals
-    s = sorted(vals)
+def _sanitize_series(vals: list[float], *, ref_vals: list[float] | None = None) -> list[float]:
+    """기준(기본은 vals 자체, 지정 시 ref_vals) 중앙값 대비 8배 이상 튄 이상치 포인트를 인접 정상값으로 완화한다."""
+    basis = vals if ref_vals is None else ref_vals
+    if len(basis) < 3:
+        return list(vals)
+    s = sorted(basis)
     med = s[len(s) // 2]
     if med <= 0:
-        return vals
+        return list(vals)
     out: list[float] = []
     for v in vals:
         if v > med * 8.0 or v < med / 8.0:
@@ -635,181 +636,143 @@ def build_summary_poe2(conn: sqlite3.Connection, league: str) -> dict[str, Any]:
             "items": {},
         }
 
-    div_row = conn.execute(
-        "SELECT chaos FROM snapshots WHERE league = ? AND hour_ts = ? AND item_id = 'divine-orb'",
-        (league, latest_ts),
-    ).fetchone()
-    if not (div_row and div_row[0]):
-        # 최근 시간에 디바인 거래가 없으면 최근 7일 안의 마지막 값을 쓴다 (앱이 poe.ninja 환율로 보충하지 않게)
-        div_row = conn.execute(
-            "SELECT chaos FROM snapshots WHERE league = ? AND item_id = 'divine-orb' "
-            "AND hour_ts > ? AND hour_ts <= ? ORDER BY hour_ts DESC LIMIT 1",
-            (league, latest_ts - 7 * 86400, latest_ts),
-        ).fetchone()
-    div_exalted = round(float(div_row[0]), 2) if div_row and div_row[0] else None
-
-    # 최근 24시간(1시간 단위 평균, 최대 24점) & 7일(6시간 단위 평균, 최대 28점) 스파크라인
-    rows_24h = conn.execute(
+    # 최근 7일 시간별 스냅샷을 한 번에 읽어 품목별로 튄 값 정리(기준 중앙값 = 최근 24시간)를 먼저 적용한다.
+    # 대표가·디바인 환산·6h 평균·24h/7d 스파크라인·변동률·급변 목록을 모두 같은 정리된 시계열에서 계산해
+    # 그래프와 대표가·6h 평균이 서로 어긋나지 않게 한다.
+    rows_7d_hourly = conn.execute(
         """
-        SELECT item_id, hour_ts, AVG(chaos) AS avg_c
+        SELECT item_id, hour_ts, en_name, ko_name, chaos, volume
         FROM snapshots
         WHERE league = ? AND hour_ts > ? AND hour_ts <= ?
-        GROUP BY item_id, hour_ts
         ORDER BY item_id ASC, hour_ts ASC
-        """,
-        (league, latest_ts - 24 * 3600, latest_ts),
-    ).fetchall()
-    spark_24h_map: dict[str, list[float]] = {}
-    for item_id, _ts, avg_c in rows_24h:
-        spark_24h_map.setdefault(item_id, []).append(round(float(avg_c), 2))
-    for k, arr in spark_24h_map.items():
-        spark_24h_map[k] = _sanitize_series(arr[-24:])
-
-    rows_7d = conn.execute(
-        """
-        SELECT item_id, CAST(hour_ts / 21600 AS INTEGER) AS bucket, AVG(chaos) AS avg_c
-        FROM snapshots
-        WHERE league = ? AND hour_ts > ? AND hour_ts <= ?
-        GROUP BY item_id, bucket
-        ORDER BY item_id ASC, bucket ASC
         """,
         (league, latest_ts - 7 * 86400, latest_ts),
     ).fetchall()
-    spark_7d_map: dict[str, list[float]] = {}
-    for item_id, _bucket, avg_c in rows_7d:
-        spark_7d_map.setdefault(item_id, []).append(round(float(avg_c), 2))
-    for k, arr in spark_7d_map.items():
-        if len(arr) > 28:
-            spark_7d_map[k] = arr[-28:]
 
-    # 최근 7일 안에 스냅샷이 있는 품목을 모두 넣고, 품목마다 가장 최근 스냅샷(가격·거래량)을 쓴다.
-    # 한 시간 스냅샷에만 있던 예전 방식은 그 시간에 거래가 없던 품목이 요약에서 빠져 앱이 poe.ninja로 메웠다.
-    item_rows = conn.execute(
-        """
-        WITH windowed AS (
-            SELECT item_id, MAX(hour_ts) AS last_trade_ts
-            FROM snapshots
-            WHERE league = ? AND hour_ts > ? AND hour_ts <= ?
-            GROUP BY item_id
-        ),
-        latest AS (
-            SELECT s.item_id, s.en_name, s.ko_name, s.chaos, s.divine, s.volume, s.hour_ts AS last_trade_ts
-            FROM snapshots s
-            JOIN windowed w ON w.item_id = s.item_id AND w.last_trade_ts = s.hour_ts
-            WHERE s.league = ?
-        ),
-        vol24 AS (
-            SELECT item_id, SUM(volume) AS vol_24h
-            FROM snapshots
-            WHERE league = ? AND hour_ts > ? AND hour_ts <= ?
-            GROUP BY item_id
-        ),
-        prev6h AS (
-            SELECT item_id, AVG(chaos) AS avg_6h
-            FROM snapshots
-            WHERE league = ? AND hour_ts >= ? AND hour_ts < ?
-            GROUP BY item_id
+    grouped: dict[str, list[tuple[int, str, str, float, int]]] = {}
+    for item_id, hour_ts, en_name, ko_name, chaos_val, volume in rows_7d_hourly:
+        grouped.setdefault(str(item_id), []).append(
+            (int(hour_ts), str(en_name), str(ko_name or ""), float(chaos_val), int(volume or 0))
         )
-        SELECT l.item_id, l.en_name, l.ko_name, l.chaos, l.divine, l.volume,
-               COALESCE(v.vol_24h, 0), p.avg_6h, l.last_trade_ts
-        FROM latest l
-        LEFT JOIN vol24 v ON v.item_id = l.item_id
-        LEFT JOIN prev6h p ON p.item_id = l.item_id
-        ORDER BY l.item_id ASC
-        """,
-        (
-            league, latest_ts - 7 * 86400, latest_ts,
-            league,
-            league, latest_ts - 24 * 3600, latest_ts,
-            league, latest_ts - 6 * 3600, latest_ts,
-        ),
-    ).fetchall()
+
+    cutoff_24h = latest_ts - 24 * 3600
+    cutoff_6h = latest_ts - 6 * 3600
+    cleaned_by_id: dict[str, dict[str, Any]] = {}
+    for item_id, seq in grouped.items():
+        raw_7d = [row[3] for row in seq]
+        raw_24h = [row[3] for row in seq if row[0] > cutoff_24h]
+        clean_7d = _sanitize_series(raw_7d, ref_vals=raw_24h[-24:])
+
+        spark_24h: list[float] = []
+        bucket_sum: dict[int, float] = {}
+        bucket_cnt: dict[int, int] = {}
+        vol_24h = 0
+        prev6h_vals: list[float] = []
+        prev6h_vols: list[int] = []
+        for (ts, _en, _ko, _raw_c, vol), clean_c in zip(seq, clean_7d):
+            if ts > cutoff_24h:
+                spark_24h.append(round(clean_c, 2))
+                vol_24h += vol
+            if cutoff_6h <= ts < latest_ts:
+                prev6h_vals.append(clean_c)
+                prev6h_vols.append(vol)
+            bkt = ts // 21600
+            bucket_sum[bkt] = bucket_sum.get(bkt, 0.0) + clean_c
+            bucket_cnt[bkt] = bucket_cnt.get(bkt, 0) + 1
+
+        spark_7d = [round(bucket_sum[b] / bucket_cnt[b], 2) for b in sorted(bucket_sum)][-28:]
+        last_ts, en_name, ko_name, _raw_last, last_vol = seq[-1]
+        clean_last = clean_7d[-1]
+        avg_6h = (sum(prev6h_vals) / len(prev6h_vals)) if prev6h_vals else None
+        vol_6h = sum(prev6h_vols)
+        avg_hourly_vol_6h = (vol_6h / len(prev6h_vols)) if prev6h_vols else 0.0
+
+        cleaned_by_id[item_id] = {
+            "en_name": en_name,
+            "ko_name": ko_name,
+            "clean_last": clean_last,
+            "last_trade_ts": last_ts,
+            "vol_1h": last_vol if last_ts == latest_ts else 0,
+            "vol_24h": vol_24h,
+            "avg_6h": avg_6h,
+            "vol_6h": vol_6h,
+            "avg_hourly_vol_6h": avg_hourly_vol_6h,
+            "spark_24h": spark_24h[-24:],
+            "spark_7d": spark_7d,
+        }
+
+    div_entry = cleaned_by_id.get("divine-orb")
+    div_exalted = round(float(div_entry["clean_last"]), 2) if div_entry and div_entry["clean_last"] > 0 else None
 
     items: dict[str, dict[str, Any]] = {}
-    for item_id, en_name, ko_name, ex_val, _div_val, vol_1h, vol_24h, avg_6h, last_trade_ts in item_rows:
-        ex_r = round(float(ex_val), 2)
+    spike_cands: list[tuple[float, str, dict[str, Any]]] = []
+    for item_id, entry in cleaned_by_id.items():
+        clean_last = float(entry["clean_last"])
+        ex_r = round(clean_last, 2)
         div_r = round(ex_r / div_exalted, 4) if div_exalted and div_exalted > 0 else None
-        last_trade_ts = int(last_trade_ts)
+        last_trade_ts = int(entry["last_trade_ts"])
         stale_hours = max(0, int((latest_ts - last_trade_ts) // 3600))
+        avg_6h = entry["avg_6h"]
+        vol_1h = int(entry["vol_1h"])
         chg_6h = None
         # 마지막 거래가 6시간보다 오래 전이면 그 전 가격으로 변동률을 만들지 않는다.
         if stale_hours <= 6 and avg_6h and float(avg_6h) > 0:
-            raw_chg = ((float(ex_val) - float(avg_6h)) / float(avg_6h)) * 100.0
+            raw_chg = ((clean_last - float(avg_6h)) / float(avg_6h)) * 100.0
             # 단일 시간대 RMT/오입력 오염(저유동성 급등 또는 300% 초과 폭등)은 변동률에서 제외
-            if not (raw_chg > 300.0 or (raw_chg > 150.0 and int(vol_1h or 0) < 10)):
+            if not (raw_chg > 300.0 or (raw_chg > 150.0 and vol_1h < 10)):
                 chg_6h = round(raw_chg, 2)
         items[item_id] = {
-            "en_name": en_name,
-            "name": ko_name or en_name,
+            "en_name": entry["en_name"],
+            "name": entry["ko_name"] or entry["en_name"],
             "chaos": ex_r,
             "exalted": ex_r,
             "divine": div_r,
-            "volume_1h": int(vol_1h or 0) if last_trade_ts == latest_ts else 0,
-            "volume_24h": int(vol_24h or 0),
+            "volume_1h": vol_1h,
+            "volume_24h": int(entry["vol_24h"]),
             "change_6h_pct": chg_6h,
             "avg_6h_chaos": round(float(avg_6h), 2) if avg_6h is not None else None,
-            "sparkline_24h": spark_24h_map.get(item_id, []),
-            "sparkline_7d": spark_7d_map.get(item_id, []),
+            "sparkline_24h": entry["spark_24h"],
+            "sparkline_7d": entry["spark_7d"],
             "last_trade_ts": last_trade_ts,
             "stale_hours": stale_hours,
         }
 
-    # 급등 Top 10: 조건은 PoE1과 같고 단가만 엑잘티드(ex) 기준이다.
-    spike_rows = conn.execute(
-        """
-        WITH latest AS (
-            SELECT item_id, en_name, ko_name, chaos
-            FROM snapshots
-            WHERE league = ? AND hour_ts = ? AND chaos >= 10.0 AND volume >= 10
-        ),
-        prev6h AS (
-            SELECT item_id,
-                   AVG(chaos) AS avg_6h_chaos,
-                   SUM(volume) AS volume_6h,
-                   AVG(volume) AS avg_hourly_vol
-            FROM snapshots
-            WHERE league = ? AND hour_ts >= ? AND hour_ts < ?
-            GROUP BY item_id
-            HAVING avg_6h_chaos >= 5.0 AND avg_hourly_vol >= 50.0 AND volume_6h >= 50
-        )
-        SELECT l.item_id,
-               l.en_name,
-               l.ko_name,
-               l.chaos AS current_chaos,
-               p.avg_6h_chaos,
-               ((l.chaos - p.avg_6h_chaos) / p.avg_6h_chaos) * 100.0 AS change_pct,
-               p.volume_6h
-        FROM latest l
-        JOIN prev6h p ON p.item_id = l.item_id
-        WHERE ((l.chaos - p.avg_6h_chaos) / p.avg_6h_chaos) * 100.0 BETWEEN 15.0 AND 300.0
-        ORDER BY change_pct DESC
-        LIMIT 10
-        """,
-        (league, latest_ts, league, latest_ts - 6 * 3600, latest_ts),
-    ).fetchall()
+        if (
+            last_trade_ts == latest_ts
+            and clean_last >= 10.0
+            and vol_1h >= 10
+            and avg_6h is not None
+            and avg_6h >= 5.0
+            and entry["avg_hourly_vol_6h"] >= 50.0
+            and entry["vol_6h"] >= 50
+        ):
+            chg_pct = ((clean_last - float(avg_6h)) / float(avg_6h)) * 100.0
+            if 15.0 <= chg_pct <= 300.0:
+                spike_cands.append((chg_pct, item_id, entry))
 
+    spike_cands.sort(key=lambda x: x[0], reverse=True)
     top_spikes: list[dict[str, Any]] = []
-    for item_id, en_name, ko_name, cur_ex, avg_6h, chg_pct, vol_6h in spike_rows:
-        cur_r = round(float(cur_ex), 2)
-        it = items.get(item_id, {})
+    for chg_pct, item_id, entry in spike_cands[:10]:
+        cur_r = round(float(entry["clean_last"]), 2)
+        it = items[item_id]
         top_spikes.append(
             {
                 "id": item_id,
-                "name": ko_name or en_name,
-                "en_name": en_name,
+                "name": it["name"],
+                "en_name": it["en_name"],
                 "current_chaos": cur_r,
                 "current_exalted": cur_r,
                 "chaos": cur_r,
                 "exalted": cur_r,
                 "divine": it.get("divine"),
-                "volume_1h": int(it.get("volume_1h") or 0),
-                "volume_24h": int(it.get("volume_24h") or 0),
+                "volume_1h": it["volume_1h"],
+                "volume_24h": it["volume_24h"],
                 "change_pct": round(float(chg_pct), 2),
                 "change_6h_pct": round(float(chg_pct), 2),
-                "avg_6h_chaos": round(float(avg_6h), 2),
-                "volume_6h": int(vol_6h or 0),
-                "sparkline_24h": spark_24h_map.get(item_id, []),
-                "sparkline_7d": spark_7d_map.get(item_id, []),
+                "avg_6h_chaos": it["avg_6h_chaos"],
+                "volume_6h": int(entry["vol_6h"]),
+                "sparkline_24h": it["sparkline_24h"],
+                "sparkline_7d": it["sparkline_7d"],
             }
         )
 
