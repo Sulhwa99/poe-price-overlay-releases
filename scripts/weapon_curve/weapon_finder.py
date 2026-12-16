@@ -81,6 +81,21 @@ def check_dps_key(key: Any) -> str:
         raise FinderError("DPS 종류를 확인해 주세요")
     return k
 
+
+def check_req_level_max(val: Any) -> int | None:
+    """착용 레벨 최대값(1~100 정수)을 검증한다. 비어 있으면 제한 없음(None)."""
+    if val in (None, ""):
+        return None
+    if isinstance(val, bool):
+        raise FinderError("착용 레벨은 1~100 사이 정수로 입력해 주세요")
+    try:
+        num = float(val)
+    except (TypeError, ValueError) as exc:
+        raise FinderError("착용 레벨은 1~100 사이 정수로 입력해 주세요") from exc
+    if not math.isfinite(num) or num != int(num) or not (1 <= int(num) <= 100):
+        raise FinderError("착용 레벨은 1~100 사이 정수로 입력해 주세요")
+    return int(num)
+
 _STAT_RE = re.compile(r"stat_(\d+)")
 _NUM_RE = re.compile(r"-?\d+(?:\.\d+)?")
 _MARKUP_RE = re.compile(r"\[([^\]|]*)\|?([^\]]*)\]")
@@ -219,10 +234,12 @@ def _digits(stat_id: Any) -> str:
 def build_query(category: str, *, price_max: float | None = None, currency: str = DEFAULT_CURRENCY,
                 dps_min: float | None = None, dps_max: float | None = None, dps_key: str = "dps", sort: dict | None = None,
                 stats: Iterable[tuple[str, float | None]] = (), base_type: str | None = None,
-                trade_mode: str = "securable", exclude_corrupted: bool = True) -> dict:
+                trade_mode: str = "securable", exclude_corrupted: bool = True,
+                req_level_max: int | None = None) -> dict:
     """Trade2 검색 본문. 무기 종류(category)는 `weapon.bow` 같은 거래소 분류 id.
 
     - 가격은 `trade_filters.price` (옵션 통화 + 최대값). 통화 옵션이 "엑잘 상당"인지는 실측 전 값이다.
+    - 착용 레벨 최대는 `req_filters.lvl.max` (공식 `/api/trade2/data/filters` 2026-12-13 확인).
     - 정렬 키는 `dps`/`pdps`/`edps` 모두 거래소가 받는다 (2026-12-09 1단계 실측).
     - 타락·축성은 기본 제외, 훼손은 제외하지 않는다 (Standard 고DPS 활의 96%가 훼손: 구조 확인 실측).
     """
@@ -234,6 +251,9 @@ def build_query(category: str, *, price_max: float | None = None, currency: str 
         if dps_max is not None:                       # 수집기: 상위 100개 다음 쪽(101~200위…)을 받을 때 윗쪽을 잘라 낸다
             rng["max"] = round(float(dps_max), 1)
         filters["equipment_filters"] = {"filters": {dps_key: rng}}
+    lvl_max = check_req_level_max(req_level_max)
+    if lvl_max is not None:
+        filters["req_filters"] = {"filters": {"lvl": {"max": lvl_max}}}
     misc: dict = {}
     if exclude_corrupted:
         misc["corrupted"] = {"option": "false"}
@@ -260,10 +280,10 @@ def build_query(category: str, *, price_max: float | None = None, currency: str 
 
 
 def listing_query(category: str, cand: dict, *, dps_key: str = "dps",
-                  trade_mode: str = "securable") -> dict:
+                  trade_mode: str = "securable", req_level_max: int | None = None) -> dict:
     """매물 하나에 맞춘 거래소 조건 검색 본문 (?q=).
 
-    무기 분류·베이스·DPS 최솟값(그 매물의 DPS)·가격 최댓값(같은 통화)을 그대로 건다.
+    무기 분류·베이스·DPS 최솟값(그 매물의 DPS)·가격 최댓값(같은 통화)·착용 레벨 최대를 그대로 건다.
     검색 id 대신 이 본문으로 웹 주소를 만들면 그 매물과 같은 조건의 목록이 열린다.
     """
     price = (cand or {}).get("price") or {}
@@ -277,7 +297,8 @@ def listing_query(category: str, cand: dict, *, dps_key: str = "dps",
     # (271.97 → 271.9). 작은 값을 더해 271.9*10 같은 부동소수 오차로 한 칸 더 내려가지 않게 한다.
     dps_min = math.floor(float(dps) * 10 + 1e-9) / 10
     return build_query(category, price_max=float(amount), currency=currency, dps_min=dps_min,
-                       base_type=base, dps_key=check_dps_key(dps_key), trade_mode=check_trade_mode(trade_mode))
+                       base_type=base, dps_key=check_dps_key(dps_key), trade_mode=check_trade_mode(trade_mode),
+                       req_level_max=req_level_max)
 
 
 # ---------------------------------------------------------------------------
@@ -412,6 +433,7 @@ async def find_by_budget(search: SearchFn, fetch: FetchFn, category: str, budget
                          rates: dict | None = None, progress: ProgressFn | None = None,
                          interim: InterimFn | None = None,
                          top: int = 5, dps_key: str = "dps", trade_mode: str = "securable",
+                         req_level_max: int | None = None,
                          max_rate_wait: float = MAX_RATE_WAIT,
                          sleep: Callable[[float], Awaitable[None]] = asyncio.sleep) -> dict:
     """예산 이하에서 DPS 와 접미를 함께 본 상위 후보를 찾는다.
@@ -424,6 +446,7 @@ async def find_by_budget(search: SearchFn, fetch: FetchFn, category: str, budget
     """
     dps_key = check_dps_key(dps_key)
     trade_mode = check_trade_mode(trade_mode)
+    req_level_max = check_req_level_max(req_level_max)
     p = presets or load_presets()
     w = (p.get("weapons") or {}).get(category)
     if not w:
@@ -519,7 +542,7 @@ async def find_by_budget(search: SearchFn, fetch: FetchFn, category: str, budget
         step += 1
         label = _CURRENCY_LABELS[cur]
         q = build_query(category, price_max=max_price, currency=cur, base_type=base_type,
-                        dps_key=dps_key, trade_mode=trade_mode)
+                        dps_key=dps_key, trade_mode=trade_mode, req_level_max=req_level_max)
         try:
             await run(q, f"{label} 기준 DPS 찾는 중", step, total_steps)
         except asyncio.CancelledError:
@@ -556,7 +579,7 @@ async def find_by_budget(search: SearchFn, fetch: FetchFn, category: str, budget
             label = _CURRENCY_LABELS[cur]
             q = build_query(category, price_max=max_price, currency=cur, dps_min=floor,
                             stats=[(s["id"], s.get("min")) for s in top2], base_type=base_type, dps_key=dps_key,
-                            trade_mode=trade_mode)
+                            trade_mode=trade_mode, req_level_max=req_level_max)
             try:
                 await run(q, f"{label} 접미 두 개 동시 검색 중", step, total_steps)
             except asyncio.CancelledError:
@@ -643,6 +666,7 @@ async def budget_for(search: SearchFn, fetch: FetchFn, category: str, *, dps_min
                      dps_steps: list[float] | None = None, progress: ProgressFn | None = None,
                      interim: InterimFn | None = None,
                      dps_key: str = "dps", trade_mode: str = "securable",
+                     req_level_max: int | None = None,
                      sample_pick: str = "median",
                      max_rate_wait: float = MAX_RATE_WAIT,
                      sleep: Callable[[float], Awaitable[None]] = asyncio.sleep) -> dict:
@@ -653,6 +677,7 @@ async def budget_for(search: SearchFn, fetch: FetchFn, category: str, *, dps_min
     """
     dps_key = check_dps_key(dps_key)
     trade_mode = check_trade_mode(trade_mode)
+    req_level_max = check_req_level_max(req_level_max)
     p = presets or load_presets()
     if category not in (p.get("weapons") or {}):
         raise FinderError("이 무기 종류는 아직 지원하지 않습니다")
@@ -662,7 +687,7 @@ async def budget_for(search: SearchFn, fetch: FetchFn, category: str, *, dps_min
     wait_budget = [0.0]
 
     async def one(dmin: float | None, label: str, step_no: int, total_steps: int) -> dict:
-        q = build_query(category, dps_min=dmin, dps_key=dps_key, stats=stats, base_type=base_type, sort={"price": "asc"}, trade_mode=trade_mode)
+        q = build_query(category, dps_min=dmin, dps_key=dps_key, stats=stats, base_type=base_type, sort={"price": "asc"}, trade_mode=trade_mode, req_level_max=req_level_max)
         res = await _call_with_rate_wait(
             search, q, wait_budget=wait_budget, max_wait=max_rate_wait, sleep=sleep,
             progress=progress, label=label, step_no=step_no, total_steps=total_steps,
