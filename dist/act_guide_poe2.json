@@ -1,7 +1,7 @@
 {
-  "version": "1.2.0",
+  "version": "1.3.0",
   "game": "poe2",
-  "updated_at": "2026-12-13",
+  "updated_at": "2026-12-15",
   "source_credit": "poe2db.tw (CC BY-NC-SA 3.0)",
   "acts": [
     {
@@ -53,8 +53,8 @@
       "required": true,
       "tip": "월드맵 출구 방향 외곽 따라 진행\n주황 불꽃(캠프·출구)·포식자 흔적 확인\n썩은 무리의 베이라 처치 시 냉기 저항 +10%",
       "next_area": "그렐우드",
-      "layout_dir": "ne",
-      "layout_pattern": "wall_follow",
+      "layout_dir": "n",
+      "layout_pattern": "fork",
       "bonuses": [
         {
           "id": "a1_beira_cold_res",
@@ -72,7 +72,8 @@
       "layout_labels": {
         "boss": "베이라",
         "exit": "그렐우드",
-        "hint": "주황 불꽃"
+        "event1": "신비한 캠프장",
+        "hint": "좌우 교차·북쪽 보스"
       }
     },
     {
@@ -145,10 +146,10 @@
       ],
       "layout_labels": {
         "wp": "영혼의 나무",
-        "event1": "오두막",
+        "event1": "아리아그네 오두막",
         "event2": "붉은 계곡",
         "exit": "으스스한 덩굴",
-        "hint": "강 상류·노란 버섯"
+        "hint": "강·뿌리·노란 버섯"
       }
     },
     {
@@ -184,8 +185,20 @@
       "required": true,
       "tip": "체크포인트 뒤 외곽 벽을 월드맵 출구 방향으로 진행\n공동묘지 이동 전 우나 대화(선택: 썩은 드루이드)",
       "next_area": "영원한 자의 공동묘지",
-      "layout_dir": "ne",
-      "layout_pattern": "wall_follow",
+      "layout_dir": "n",
+      "layout_pattern": "linear",
+      "layout_variants": [
+        {
+          "label": "남쪽 입구",
+          "pattern": "linear",
+          "dir": "n"
+        },
+        {
+          "label": "북쪽 입구",
+          "pattern": "linear",
+          "dir": "s"
+        }
+      ],
       "bonuses": [
         {
           "id": "a1_opt_rotten_druid",
@@ -197,7 +210,7 @@
       "layout_labels": {
         "event1": "썩은 드루이드",
         "exit": "공동묘지",
-        "hint": "체크포인트 뒤 벽"
+        "hint": "입구 반대 방향"
       }
     },
     {
@@ -219,7 +232,7 @@
         "event1": "능묘·무덤",
         "boss": "라클란",
         "exit": "사냥터",
-        "hint": "시계 외곽"
+        "hint": "한쪽 벽→반대쪽"
       }
     },
     {
@@ -245,9 +258,9 @@
         }
       ],
       "layout_labels": {
-        "wp": "중앙 십자방",
+        "wp": "중앙 표식",
         "boss": "드레이븐",
-        "hint": "대각선 반대편"
+        "hint": "관통선·대각 반대"
       }
     },
     {
@@ -262,8 +275,8 @@
       "required": true,
       "tip": "시작 지점 작은 벽면 쪽 매끄러운 외곽 따라 이동\n아시니아 처치 후 열쇠 조각 획득",
       "next_area": "영원한 자의 공동묘지",
-      "layout_dir": "",
-      "layout_pattern": "wall_follow",
+      "layout_dir": "n",
+      "layout_pattern": "boss_end",
       "bonuses": [
         {
           "id": "a1_opt_embattled_trove",
@@ -275,7 +288,7 @@
       "layout_labels": {
         "boss": "아시니아",
         "event1": "으스스한 보물",
-        "hint": "매끄러운 외곽"
+        "hint": "대체로 상단"
       }
     },
     {
@@ -291,7 +304,7 @@
       "tip": "체크포인트 반대편 외곽 탐색\n소 사체 → 크로우벨 / 표지판 → 오검 농지\n메뚜기 떼 → 프레이쏜 입구",
       "next_area": "프레이쏜 / 오검 농지",
       "layout_dir": "ne",
-      "layout_pattern": "wall_follow",
+      "layout_pattern": "four_corners",
       "bonuses": [
         {
           "id": "a1_crowbell_sp",
@@ -307,10 +320,11 @@
         }
       ],
       "layout_labels": {
+        "wp": "의식 제단",
         "boss": "까마귀종",
         "event1": "프레이쏜",
         "exit": "오검 농지",
-        "hint": "소 사체·표지판"
+        "hint": "외곽 4모서리"
       }
     },
     {
@@ -336,9 +350,9 @@
         }
       ],
       "layout_labels": {
-        "event1": "의식 제단 4",
+        "event1": "의식 제단",
         "boss": "연무 속의 왕",
-        "hint": "검은 연기"
+        "hint": "메뚜기 떼·검은 연기"
       }
     },
     {
@@ -353,8 +367,20 @@
       "required": true,
       "tip": "흙길을 따라 진행 (수레 더미는 밭으로 우회)\n벽 뒤 오두막에서 우나의 류트 회수 → 오검 마을",
       "next_area": "오검 마을",
-      "layout_dir": "ne",
+      "layout_dir": "sw",
       "layout_pattern": "fork",
+      "layout_variants": [
+        {
+          "label": "북동 입구",
+          "pattern": "fork",
+          "dir": "sw"
+        },
+        {
+          "label": "남동 입구",
+          "pattern": "fork",
+          "dir": "nw"
+        }
+      ],
       "bonuses": [
         {
           "id": "a1_unas_lute_sp",
@@ -372,7 +398,7 @@
       "layout_labels": {
         "event1": "우나의 류트",
         "exit": "오검 마을",
-        "hint": "흙길·수레"
+        "hint": "반대편 벽·수레"
       }
     },
     {
@@ -398,10 +424,10 @@
         }
       ],
       "layout_labels": {
-        "event1": "대장장이 상자",
+        "event1": "렌리 도구",
         "boss": "사형집행자",
         "exit": "저택 성벽",
-        "hint": "윗벽 따라"
+        "hint": "우측 벽·북쪽"
       }
     },
     {
@@ -416,8 +442,20 @@
       "required": true,
       "tip": "성벽 안쪽 벽을 따라 오검 저택으로 직진\n바깥쪽 벽에 선택 보상 교수대 위치",
       "next_area": "오검 저택",
-      "layout_dir": "nw",
-      "layout_pattern": "linear",
+      "layout_dir": "ne",
+      "layout_pattern": "wall_follow",
+      "layout_variants": [
+        {
+          "label": "아래 U자",
+          "pattern": "wall_follow",
+          "dir": "ne"
+        },
+        {
+          "label": "위 U자",
+          "pattern": "wall_follow",
+          "dir": "nw"
+        }
+      ],
       "bonuses": [
         {
           "id": "a1_opt_gallows_rope",
@@ -427,9 +465,9 @@
         }
       ],
       "layout_labels": {
-        "event1": "교수대(바깥)",
+        "event1": "교수대",
         "exit": "오검 저택",
-        "hint": "성벽 안쪽"
+        "hint": "U자 성벽"
       }
     },
     {
@@ -444,7 +482,7 @@
       "required": true,
       "tip": "1·2층 다리 통과 후 하강 (예배당 기둥: 캔들마스)\n3층은 북동쪽 끝에서 지오너 백작 처치",
       "next_area": "바스티리 외곽 (2막)",
-      "layout_dir": "se",
+      "layout_dir": "ne",
       "layout_pattern": "boss_end",
       "bonuses": [
         {
@@ -457,7 +495,7 @@
       "layout_labels": {
         "event1": "양초덩어리",
         "boss": "지오너 백작",
-        "hint": "다리·3층 북동"
+        "hint": "층마다 반대·다리"
       }
     },
     {
@@ -474,6 +512,18 @@
       "next_area": "아르듀라 카라반",
       "layout_dir": "",
       "layout_pattern": "wall_follow",
+      "layout_variants": [
+        {
+          "label": "오른쪽 기울기",
+          "pattern": "wall_follow",
+          "dir": "ne"
+        },
+        {
+          "label": "왼쪽 기울기",
+          "pattern": "wall_follow",
+          "dir": "nw"
+        }
+      ],
       "bonuses": [
         {
           "id": "a2_opt_raided_camp",
@@ -485,7 +535,7 @@
       "layout_labels": {
         "boss": "라트브레이커",
         "exit": "카라반",
-        "hint": "WP 외곽벽·90도 터널"
+        "hint": "기울기 따라 안쪽 벽"
       }
     },
     {
@@ -516,8 +566,20 @@
       "required": true,
       "tip": "터널과 사각 개활지를 대각선으로 횡단\n체크포인트 방향 모둔 광산으로 진입",
       "next_area": "모둔 광산",
-      "layout_dir": "",
-      "layout_pattern": "linear",
+      "layout_dir": "s",
+      "layout_pattern": "wall_follow",
+      "layout_variants": [
+        {
+          "label": "위→아래",
+          "pattern": "wall_follow",
+          "dir": "s"
+        },
+        {
+          "label": "아래→위",
+          "pattern": "wall_follow",
+          "dir": "n"
+        }
+      ],
       "bonuses": [
         {
           "id": "a2_opt_faridun_cache",
@@ -529,7 +591,7 @@
       "layout_labels": {
         "event1": "파리둔 보관함",
         "exit": "모둔 광산",
-        "hint": "대각선 횡단"
+        "hint": "다리·외곽벽"
       }
     },
     {
@@ -544,13 +606,13 @@
       "required": true,
       "tip": "입구 대각선 반대편을 향해 진행\n갈림길 좌측 원형 빛 구간 확인 후 루자 처치",
       "next_area": "배반자의 통로",
-      "layout_dir": "",
+      "layout_dir": "n",
       "layout_pattern": "boss_end",
       "bonuses": [],
       "layout_labels": {
         "boss": "루자",
         "exit": "배반자의 통로",
-        "hint": "좌측 원형 빛"
+        "hint": "북쪽 대각선"
       }
     },
     {
@@ -567,6 +629,18 @@
       "next_area": "할라니 관문",
       "layout_dir": "",
       "layout_pattern": "fork",
+      "layout_variants": [
+        {
+          "label": "기본 갈림길",
+          "pattern": "fork",
+          "dir": ""
+        },
+        {
+          "label": "여섯 자매 조기",
+          "pattern": "loop",
+          "dir": "loop"
+        }
+      ],
       "bonuses": [
         {
           "id": "a2_opt_bell_chest",
@@ -578,7 +652,7 @@
       "layout_labels": {
         "boss": "발바라",
         "exit": "할라니 관문",
-        "hint": "벽 부적"
+        "hint": "노란 벽 봉인"
       }
     },
     {
@@ -597,12 +671,29 @@
       "next_area": "케스 / 마스토돈 불모지 / 거신의 계곡",
       "layout_dir": "",
       "layout_pattern": "linear",
+      "layout_variants": [
+        {
+          "label": "위→아래",
+          "pattern": "linear",
+          "dir": "s"
+        },
+        {
+          "label": "아래→위",
+          "pattern": "linear",
+          "dir": "n"
+        },
+        {
+          "label": "왼쪽→오른쪽",
+          "pattern": "linear",
+          "dir": "e"
+        }
+      ],
       "bonuses": [],
       "layout_labels": {
         "event1": "관문 3곳",
         "boss": "자만라",
         "exit": "케스·거신",
-        "hint": "계곡 안쪽 벽"
+        "hint": "다리 따라 반대편"
       }
     },
     {
@@ -646,7 +737,7 @@
       "layout_labels": {
         "boss": "카발라",
         "exit": "잃어버린 도시",
-        "hint": "WP 외곽벽"
+        "hint": "외곽·반대 모서리"
       }
     },
     {
@@ -663,6 +754,18 @@
       "next_area": "묻힌 성소",
       "layout_dir": "",
       "layout_pattern": "wall_follow",
+      "layout_variants": [
+        {
+          "label": "왼쪽 다리",
+          "pattern": "wall_follow",
+          "dir": "w"
+        },
+        {
+          "label": "오른쪽 다리",
+          "pattern": "wall_follow",
+          "dir": "e"
+        }
+      ],
       "bonuses": [
         {
           "id": "a2_opt_golden_tomb",
@@ -680,7 +783,7 @@
       "layout_labels": {
         "event1": "황금 무덤",
         "exit": "묻힌 성소",
-        "hint": "외곽벽→중앙 다리"
+        "hint": "V자 다리·외곽"
       }
     },
     {
@@ -695,8 +798,20 @@
       "required": true,
       "tip": "입구 방 방향 기준 외곽 따라 케스의 심장부 이동\n아자리안 처치 후 물의 정수 획득",
       "next_area": "마스토돈 불모지",
-      "layout_dir": "ne",
-      "layout_pattern": "wall_follow",
+      "layout_dir": "",
+      "layout_pattern": "boss_end",
+      "layout_variants": [
+        {
+          "label": "남→북 교차",
+          "pattern": "boss_end",
+          "dir": "n"
+        },
+        {
+          "label": "북→남 교차",
+          "pattern": "boss_end",
+          "dir": "e"
+        }
+      ],
       "bonuses": [
         {
           "id": "a2_opt_protected_sarcophagus",
@@ -715,7 +830,7 @@
         "event1": "석관·원소 공물",
         "boss": "아자리안",
         "exit": "마스토돈",
-        "hint": "입구 방향 외곽"
+        "hint": "다리 방향 확인"
       }
     },
     {
@@ -743,7 +858,7 @@
       "layout_labels": {
         "event1": "무광의 통로",
         "exit": "뼈 구덩이",
-        "hint": "WP 외곽벽"
+        "hint": "벽 따라 이동"
       }
     },
     {
@@ -792,7 +907,7 @@
       "layout_labels": {
         "boss": "이크타브·에크바브",
         "exit": "거신의 계곡",
-        "hint": "중앙 구덩이 우회"
+        "hint": "입구 반대편 직선"
       }
     },
     {
@@ -818,9 +933,9 @@
         }
       ],
       "layout_labels": {
-        "event1": "봉인 3·제단",
+        "event1": "고대 봉인 3",
         "exit": "거신 석굴",
-        "hint": "석상 시선"
+        "hint": "외곽 순회·봉인 3"
       }
     },
     {
@@ -836,12 +951,12 @@
       "tip": "체크포인트 방향 벽을 따라 중앙 다리 2개 통과\n반대편 끝에서 잘마라트 처치 (화염 루비 획득)",
       "next_area": "데샤르",
       "layout_dir": "",
-      "layout_pattern": "wall_follow",
+      "layout_pattern": "boss_end",
       "bonuses": [],
       "layout_labels": {
         "boss": "잘마라트",
         "exit": "데샤르",
-        "hint": "중앙 다리 2개"
+        "hint": "반대편 계단 다리"
       }
     },
     {
@@ -876,7 +991,7 @@
       "layout_labels": {
         "event1": "마지막 편지",
         "exit": "통곡의 길",
-        "hint": "화로 건물"
+        "hint": "건물 기슭·반대 끝"
       }
     },
     {
@@ -892,7 +1007,7 @@
       "tip": "삼각형 지형 (직진 후 반대 벽에서 90도 회전)\n시작점 동일선상 출구로 이동",
       "next_area": "데샤르의 첨탑",
       "layout_dir": "",
-      "layout_pattern": "linear",
+      "layout_pattern": "wall_follow",
       "bonuses": [
         {
           "id": "a2_opt_silent_urn",
@@ -904,7 +1019,7 @@
       "layout_labels": {
         "event1": "침묵하는 단지",
         "exit": "데샤르의 첨탑",
-        "hint": "직진→90도 회전"
+        "hint": "3-3-3·반대편"
       }
     },
     {
@@ -932,7 +1047,7 @@
       "layout_labels": {
         "event1": "가루칸 자매",
         "boss": "토르 굴",
-        "hint": "가로 1행·G자 탑"
+        "hint": "반대편 직선·G자 탑"
       }
     },
     {
@@ -987,7 +1102,7 @@
       "layout_labels": {
         "event1": "오로크 모닥불",
         "exit": "지구라트 야영지",
-        "hint": "대각 코너"
+        "hint": "반대편 벽·모닥불 좌우"
       }
     },
     {
@@ -1038,7 +1153,7 @@
         "boss": "은빛주먹",
         "event1": "독액 지하실",
         "exit": "들끓는 불모지",
-        "hint": "입구 반대편"
+        "hint": "외곽벽·반대편 상단"
       }
     },
     {
@@ -1098,9 +1213,9 @@
         }
       ],
       "layout_labels": {
-        "event1": "아자크(좁은입구)",
-        "exit": "키메랄(넓은입구)",
-        "hint": "벌집 외곽"
+        "event1": "아자크 습지대",
+        "exit": "키메랄 습지대",
+        "hint": "외곽 CP·다리 끝"
       }
     },
     {
@@ -1115,7 +1230,7 @@
       "required": false,
       "tip": "가장 깊은 외곽 사분면 코너에 이그나그두크 위치\n어려울 시 화염 피부 제단(임시 화저 +25%) 활용",
       "next_area": "들끓는 불모지",
-      "layout_dir": "",
+      "layout_dir": "ne",
       "layout_pattern": "boss_end",
       "bonuses": [
         {
@@ -1127,7 +1242,7 @@
       ],
       "layout_labels": {
         "boss": "이그나그두크",
-        "hint": "가장 깊은 코너"
+        "hint": "북동 사분면"
       }
     },
     {
@@ -1144,6 +1259,18 @@
       "next_area": "지콰니의 기계실",
       "layout_dir": "",
       "layout_pattern": "wall_follow",
+      "layout_variants": [
+        {
+          "label": "혼돈의 사원",
+          "pattern": "wall_follow",
+          "dir": "n"
+        },
+        {
+          "label": "아레나 서쪽",
+          "pattern": "wall_follow",
+          "dir": "w"
+        }
+      ],
       "bonuses": [
         {
           "id": "a3_opt_ravaged_camp_helm",
@@ -1156,7 +1283,7 @@
         "event1": "혼돈의 사원",
         "boss": "자이클루시언",
         "exit": "기계실",
-        "hint": "좌측 외곽벽"
+        "hint": "외곽벽·사원 북쪽"
       }
     },
     {
@@ -1207,7 +1334,7 @@
         "boss": "검은턱",
         "event1": "영혼핵 3",
         "exit": "지성소",
-        "hint": "상단 코너"
+        "hint": "중앙 직선·좌우 방"
       }
     },
     {
@@ -1229,7 +1356,7 @@
         "event1": "발전기 2곳",
         "boss": "지코아틀",
         "exit": "마틀란 수로",
-        "hint": "사각 문양"
+        "hint": "좌우 대칭 2구역"
       }
     },
     {
@@ -1248,9 +1375,9 @@
       "layout_pattern": "linear",
       "bonuses": [],
       "layout_labels": {
-        "event1": "운하 지렛대",
+        "event1": "압력판",
         "exit": "물에 잠긴 도시",
-        "hint": "지그재그 단일길"
+        "hint": "압력판·지그재그"
       }
     },
     {
@@ -1266,12 +1393,24 @@
       "tip": "도로 따라 다리 건너 90도 꺾이는 매복 지점 통과\n북·동쪽 외곽에서 오물의 정점·녹아내린 금고 탐색",
       "next_area": "오물의 정점",
       "layout_dir": "",
-      "layout_pattern": "wall_follow",
+      "layout_pattern": "fork",
+      "layout_variants": [
+        {
+          "label": "오른쪽 갈림",
+          "pattern": "fork",
+          "dir": "e"
+        },
+        {
+          "label": "왼쪽 갈림",
+          "pattern": "fork",
+          "dir": "w"
+        }
+      ],
       "bonuses": [],
       "layout_labels": {
         "event1": "녹아내린 금고",
         "exit": "오물의 정점",
-        "hint": "다리·북동 외곽"
+        "hint": "매복 후 좌우"
       }
     },
     {
@@ -1320,8 +1459,8 @@
       "required": true,
       "tip": "체크포인트 이후 갈라지는 외곽 벽 따라 진행\n상단 양쪽 코너에서 오물의 여왕 처치",
       "next_area": "코펙의 사원",
-      "layout_dir": "",
-      "layout_pattern": "wall_follow",
+      "layout_dir": "n",
+      "layout_pattern": "center_wp",
       "bonuses": [
         {
           "id": "a3_opt_mushroom_cauldron",
@@ -1331,10 +1470,11 @@
         }
       ],
       "layout_labels": {
+        "wp": "중앙 플랫폼",
         "event1": "버섯 3종",
         "boss": "오물의 여왕",
         "exit": "코펙의 사원",
-        "hint": "상단 양 코너"
+        "hint": "중앙→좌측 다리"
       }
     },
     {
@@ -1355,7 +1495,7 @@
       "layout_labels": {
         "boss": "케출리",
         "exit": "웃자알",
-        "hint": "삼각 외곽 계단"
+        "hint": "삼각 3모서리"
       }
     },
     {
@@ -1371,12 +1511,24 @@
       "tip": "큰 도로를 따라 바이퍼 나푸앗지 처치 후 아고라트 이동\n바알 골리앗 처치 시 희생의 심장 획득",
       "next_area": "아고라트",
       "layout_dir": "",
-      "layout_pattern": "linear",
+      "layout_pattern": "fork",
+      "layout_variants": [
+        {
+          "label": "오른쪽 갈림",
+          "pattern": "fork",
+          "dir": "e"
+        },
+        {
+          "label": "왼쪽 갈림",
+          "pattern": "fork",
+          "dir": "w"
+        }
+      ],
       "bonuses": [],
       "layout_labels": {
         "boss": "바이퍼 나푸앗지",
         "exit": "아고라트",
-        "hint": "큰 도로 따라"
+        "hint": "처치 후 좌우"
       }
     },
     {
@@ -1391,8 +1543,8 @@
       "required": true,
       "tip": "영창 소리 광장 체크포인트 이후 양옆 제단 확인\n피의 희생 완료 후 붉은 수로를 따라 검은 내실 진입",
       "next_area": "검은 내실",
-      "layout_dir": "",
-      "layout_pattern": "boss_end",
+      "layout_dir": "n",
+      "layout_pattern": "fork",
       "bonuses": [
         {
           "id": "a3_blood_sacrifice_sp",
@@ -1404,7 +1556,7 @@
       "layout_labels": {
         "event1": "피의 희생 제단",
         "exit": "검은 내실",
-        "hint": "붉은 수로"
+        "hint": "좌우 갈림·상단 계단"
       }
     },
     {
@@ -1419,13 +1571,13 @@
       "required": true,
       "tip": "직사각형 3구획을 다리로 건너 반대편 끝 진입\n도리아니 처치 후 4막 킹스마치로 이동",
       "next_area": "킹스마치 (4막)",
-      "layout_dir": "",
+      "layout_dir": "n",
       "layout_pattern": "linear",
       "bonuses": [],
       "layout_labels": {
         "boss": "도리아니",
         "exit": "4막 킹스마치",
-        "hint": "다리 3구획"
+        "hint": "다리 3구획·중앙선"
       }
     },
     {
@@ -1487,7 +1639,7 @@
       "layout_labels": {
         "boss": "눈먼 짐승",
         "exit": "화산 땅굴",
-        "hint": "체크포인트 벽"
+        "hint": "반대 방향·외곽벽"
       }
     },
     {
@@ -1528,7 +1680,7 @@
         "event1": "화산 둥지",
         "boss": "크루톡",
         "exit": "닻의 만",
-        "hint": "입구 기준 벽"
+        "hint": "반대편 보스·외곽"
       }
     },
     {
@@ -1556,7 +1708,7 @@
       "layout_labels": {
         "event1": "[탐험] 지도 조각",
         "exit": "여정의 끝",
-        "hint": "해안·내륙 선형"
+        "hint": "경로 따라 반대편"
       }
     },
     {
@@ -1584,7 +1736,7 @@
       "layout_labels": {
         "boss": "프레야·하틀린",
         "exit": "와카파누 섬",
-        "hint": "해안 절벽"
+        "hint": "반대편 끝·외곽"
       }
     },
     {
@@ -1624,7 +1776,7 @@
       "layout_labels": {
         "event1": "상어 지느러미",
         "exit": "노래하는 암굴",
-        "hint": "비WP 외곽벽"
+        "hint": "외곽 경계 추적"
       }
     },
     {
@@ -1671,7 +1823,7 @@
         "event1": "부르는 조개",
         "boss": "디아모라",
         "exit": "히네코라의 눈",
-        "hint": "호수 외곽·중앙"
+        "hint": "원형·대각·중앙"
       }
     },
     {
@@ -1687,7 +1839,7 @@
       "tip": "고정 십자 동선 (안쪽 길 따라 3시험 진행)\n폭포 뒤 상자 및 외곽 고요한 전당 경의 표하기",
       "next_area": "죽음의 전당",
       "layout_dir": "",
-      "layout_pattern": "linear",
+      "layout_pattern": "fork",
       "bonuses": [
         {
           "id": "a4_navalis_rest_mana",
@@ -1703,9 +1855,9 @@
         }
       ],
       "layout_labels": {
-        "event1": "3시험·폭포 상자",
+        "event1": "고요한 전당",
         "exit": "죽음의 전당",
-        "hint": "고정 십자 동선"
+        "hint": "3시험 후 갈림"
       }
     },
     {
@@ -1737,10 +1889,10 @@
         }
       ],
       "layout_labels": {
-        "event1": "시험 3종",
+        "event1": "토템 3",
         "boss": "하얀 야마",
         "exit": "선조들의 심판",
-        "hint": "4모서리 순회"
+        "hint": "왼쪽 벽·사각 외곽"
       }
     },
     {
@@ -1805,7 +1957,7 @@
       "layout_labels": {
         "boss": "포로(쇠뇌 3회)",
         "exit": "때까치 섬",
-        "hint": "파도 해안벽"
+        "hint": "파도 치는 벽"
       }
     },
     {
@@ -1820,8 +1972,8 @@
       "required": true,
       "tip": "시계·반시계 안쪽 나선 방향으로 진행\n[탐험] 시신 둥지(해진 지도 조각) 회수 후 하늘의 재앙 처치",
       "next_area": "아라스타스",
-      "layout_dir": "loop",
-      "layout_pattern": "loop",
+      "layout_dir": "",
+      "layout_pattern": "linear",
       "bonuses": [
         {
           "id": "a4_opt_map_piece_shrike",
@@ -1834,7 +1986,7 @@
         "event1": "[탐험] 시신 둥지",
         "boss": "하늘의 재앙",
         "exit": "아라스타스",
-        "hint": "안쪽 나선"
+        "hint": "긴 구불길"
       }
     },
     {
@@ -1850,8 +2002,20 @@
       "required": true,
       "tip": "마을 밖 이중 아치 뒤 절벽 외곽 따라 진행\n아침·저녁 종(일직선 배치) 및 토르비안 처치",
       "next_area": "발굴터",
-      "layout_dir": "",
+      "layout_dir": "e",
       "layout_pattern": "wall_follow",
+      "layout_variants": [
+        {
+          "label": "동쪽 진행",
+          "pattern": "wall_follow",
+          "dir": "e"
+        },
+        {
+          "label": "서쪽 진행",
+          "pattern": "wall_follow",
+          "dir": "w"
+        }
+      ],
       "bonuses": [
         {
           "id": "a4_opt_morning_evening_bells",
@@ -1864,7 +2028,7 @@
         "event1": "아침·저녁 종",
         "boss": "토르비안",
         "exit": "발굴터",
-        "hint": "절벽 외곽"
+        "hint": "상단 벽·마주보는 종"
       }
     },
     {
@@ -1885,7 +2049,7 @@
       "layout_labels": {
         "boss": "베네딕투스",
         "exit": "응가카누",
-        "hint": "중앙 마름모→반대"
+        "hint": "벽 따라 반대 블록"
       }
     },
     {
@@ -1901,7 +2065,7 @@
       "required": true,
       "tip": "큰 건물 통과 후 울타리 문 바깥 경계 따라 이동\n2번째 체크포인트 벽을 따라 부족의 심장부 진입",
       "next_area": "부족의 심장부",
-      "layout_dir": "",
+      "layout_dir": "n",
       "layout_pattern": "wall_follow",
       "bonuses": [
         {
@@ -1914,7 +2078,7 @@
       "layout_labels": {
         "event1": "미친 도살자",
         "exit": "부족의 심장부",
-        "hint": "2번째 CP 벽"
+        "hint": "경계 벽 따라 위로"
       }
     },
     {
@@ -1929,13 +2093,13 @@
       "required": true,
       "tip": "건물 밖 외곽 우회 진행 (체크포인트 갈림길은 막다른 길)\n끝 지점에서 타바카이 처치",
       "next_area": "약탈의 거점 / 오리아스 항구 (5막)",
-      "layout_dir": "",
-      "layout_pattern": "linear",
+      "layout_dir": "n",
+      "layout_pattern": "boss_end",
       "bonuses": [],
       "layout_labels": {
         "boss": "타바카이",
         "exit": "5막 항구",
-        "hint": "건물 밖 외곽"
+        "hint": "북쪽 유지·CP 반대"
       }
     },
     {
@@ -2171,8 +2335,8 @@
       "area_ko": "몰락한 영지",
       "area_en": "Fallen Estates",
       "required": true,
-      "tip": "고위 템플러의 영지로 이동\n쾌락의 굴은 선택(동선 이후에 가능)",
-      "next_area": "쾌락의 굴(스킬포인트+2) / 고위 템플러의 영지",
+      "tip": "고위 템플러의 영지로 이동\n쾌락의 굴은 선택",
+      "next_area": "쾌락의 굴(선택) / 고위 템플러의 영지",
       "layout_dir": "",
       "layout_pattern": "",
       "bonuses": []
@@ -2203,8 +2367,8 @@
       "area_ko": "둥근 지하실",
       "area_en": "The Undercroft",
       "required": true,
-      "tip": "출구를 찾아 아홉의 요람으로\n쾌락의 굴",
-      "next_area": "쾌락의 굴(스킬포인트+2) / 아홉의 요람",
+      "tip": "출구를 찾아 아홉의 요람으로\n쾌락의 굴은 선택",
+      "next_area": "쾌락의 굴(선택) / 아홉의 요람",
       "layout_dir": "",
       "layout_pattern": "",
       "bonuses": []
