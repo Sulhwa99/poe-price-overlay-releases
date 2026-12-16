@@ -4026,110 +4026,110 @@
   },
   "weapon.trap": {
    "pdps": {
-    "d_top": 908.2,
+    "d_top": 932.6,
     "points": [
      {
       "dps_min": null,
       "total": 10000,
       "n": 10,
-      "min": 0.12,
-      "median": 0.24,
-      "max": 0.6,
+      "min": 0.1,
+      "median": 0.12,
+      "max": 0.12,
       "unknown_currency": 0,
       "sample": {
-       "base": "Medallion Trap",
-       "dps": 108.3,
+       "base": "Conduit Trap",
+       "dps": 109.0,
        "price": {
         "amount": 1.0,
-        "currency": "transmute"
+        "currency": "aug"
        },
-       "price_ex": 0.12,
+       "price_ex": 0.1,
        "mods": [
-        "Adds 2 to 7 Physical Damage",
-        "Adds 1 to 49 Lightning Damage",
+        "Adds 10 to 28 Physical Damage",
+        "Adds 3 to 38 Lightning Damage",
         "7% increased Attack Speed",
-        "Grants 4 Life per Enemy Hit",
-        "Leeches 5.8% of Physical Damage as Mana"
+        "Leeches 7.59% of Physical Damage as Life",
+        "15% increased Critical Hit Chance"
        ]
       }
      },
      {
-      "dps_min": 363.3,
-      "total": 8988,
+      "dps_min": 373.0,
+      "total": 8796,
       "n": 10,
-      "min": 4.0,
-      "median": 7.04,
-      "max": 7.04,
+      "min": 2.0,
+      "median": 5.81,
+      "max": 6.0,
       "unknown_currency": 0,
       "sample": {
        "base": "Mechanised Trap",
-       "dps": 364.9,
+       "dps": 386.8,
        "price": {
-        "amount": 4.0,
+        "amount": 2.0,
         "currency": "exalted"
        },
-       "price_ex": 4.0,
+       "price_ex": 2.0,
        "mods": [
         "Skills which Throw Traps have +1 Cooldown Use",
-        "79% increased Physical Damage",
-        "Adds 28 to 50 Physical Damage",
-        "+73 to Accuracy Rating",
-        "Gain 28 Mana per enemy killed"
+        "68% increased Physical Damage",
+        "+30 to Accuracy Rating",
+        "15% increased Attack Speed",
+        "+5 to Dexterity",
+        "20% increased Critical Hit Chance",
+        "Adds 24 to 50 Physical Damage"
        ]
       }
      },
      {
-      "dps_min": 544.9,
-      "total": 921,
+      "dps_min": 559.6,
+      "total": 798,
       "n": 10,
-      "min": 316.8,
-      "median": 401.4,
-      "max": 422.4,
+      "min": 319.54999999999995,
+      "median": 610.5,
+      "max": 610.5,
       "unknown_currency": 0,
       "sample": {
-       "base": "Hook Trap",
-       "dps": 548.3,
+       "base": "Mechanised Trap",
+       "dps": 568.6,
        "price": {
-        "amount": 45.0,
+        "amount": 55.0,
         "currency": "chaos"
        },
-       "price_ex": 316.8,
+       "price_ex": 319.54999999999995,
        "mods": [
-        "Snares targets Hit",
-        "137% increased Physical Damage",
-        "Adds 24 to 38 Cold Damage",
-        "+42 to Accuracy Rating",
-        "Gain 16 Mana per enemy killed",
-        "15% increased Light Radius",
-        "8% increased Attack Speed",
-        "Adds 32 to 43 Physical Damage"
+        "Skills which Throw Traps have +1 Cooldown Use",
+        "144% increased Physical Damage",
+        "+52 to Accuracy Rating",
+        "+18% to Critical Damage Bonus",
+        "Gain 79 Life per enemy killed",
+        "5% increased Attack Speed",
+        "Adds 27 to 41 Physical Damage"
        ]
       }
      },
      {
-      "dps_min": 726.6,
-      "total": 64,
+      "dps_min": 746.1,
+      "total": 61,
       "n": 10,
-      "min": 4816.799999999999,
-      "median": 6623.099999999999,
-      "max": 8028.0,
+      "min": 5901.5,
+      "median": 7631.25,
+      "max": 9564.5,
       "unknown_currency": 0,
       "sample": {
-       "base": "Masterwork Trap",
-       "dps": 745.2,
+       "base": "Lethal Trap",
+       "dps": 748.1,
        "price": {
-        "amount": 24.0,
+        "amount": 29.0,
         "currency": "divine"
        },
-       "price_ex": 4816.799999999999,
+       "price_ex": 5901.5,
        "mods": [
-        "+1 to Trap Limit",
-        "237% increased Physical Damage",
-        "+169 to Accuracy Rating",
-        "10% increased Attack Speed",
-        "+21 to Intelligence",
-        "Grants 3 Life per Enemy Hit",
-        "Adds 28 to 36 Physical Damage"
+        "Adds 50 to 68 Physical Damage",
+        "Adds 29 to 49 Fire Damage",
+        "+31 to Dexterity",
+        "Leeches 8.15% of Physical Damage as Mana",
+        "142% increased Physical Damage",
+        "16% increased Attack Speed"
        ]
       }
      }
@@ -4140,97 +4140,72 @@
      "unknown_currency": 0,
      "buckets": [
       {
-       "dps_lo": 625,
-       "n": 28,
-       "min": 1204.2,
-       "p25": 2157.52,
-       "median": 3813.3,
-       "p75": 7275.38,
+       "dps_lo": 650,
+       "n": 12,
+       "min": 1831.5,
+       "p25": 2950.75,
+       "median": 4273.5,
+       "p75": 6715.5,
        "sample": {
-        "base": "Amphora Trap",
-        "dps": 644.0,
+        "base": "Refined Trap",
+        "dps": 670.3,
         "price": {
          "amount": 20.0,
          "currency": "divine"
         },
-        "price_ex": 4014.0,
+        "price_ex": 4070.0,
         "mods": [
-         "62% increased Physical Damage",
-         "+132 to Accuracy Rating",
-         "Grants 5 Life per Enemy Hit",
-         "41% increased Critical Hit Chance",
          "+1 to Trap Limit",
-         "143% increased Physical Damage",
-         "Adds 22 to 43 Physical Damage"
-        ]
-       }
-      },
-      {
-       "dps_lo": 650,
-       "n": 18,
-       "min": 2408.4,
-       "p25": 4014.0,
-       "median": 5017.5,
-       "p75": 8028.0,
-       "sample": {
-        "base": "Medallion Trap",
-        "dps": 669.6,
-        "price": {
-         "amount": 25.0,
-         "currency": "divine"
-        },
-        "price_ex": 5017.5,
-        "mods": [
-         "+27 to Intelligence",
-         "Leeches 7.47% of Physical Damage as Mana",
-         "142% increased Physical Damage",
-         "17% increased Attack Speed",
-         "58% increased Physical Damage",
-         "+134 to Accuracy Rating",
-         "Adds 31 to 44 Physical Damage"
+         "+24 to Dexterity",
+         "205% increased Physical Damage",
+         "+108 to Accuracy Rating",
+         "18% increased Attack Speed",
+         "9% increased Spirit Reservation Efficiency of Skills",
+         "Adds 26 to 42 Physical Damage"
         ]
        }
       },
       {
        "dps_lo": 675,
-       "n": 17,
-       "min": 2408.4,
-       "p25": 3813.3,
-       "median": 7024.5,
-       "p75": 12042.0,
+       "n": 24,
+       "min": 1424.5,
+       "p25": 3713.88,
+       "median": 6613.75,
+       "p75": 9411.88,
        "sample": {
-        "base": "Voltaic Trap",
-        "dps": 693.9,
+        "base": "Lethal Trap",
+        "dps": 691.2,
         "price": {
-         "amount": 35.0,
+         "amount": 30.0,
          "currency": "divine"
         },
-        "price_ex": 7024.5,
+        "price_ex": 6105.0,
         "mods": [
-         "Leeches 7.77% of Physical Damage as Mana",
-         "240% increased Physical Damage",
-         "+197 to Accuracy Rating",
-         "22% increased Cooldown Recovery Rate for throwing Traps",
-         "You can apply +3 Maximum Impales on targets",
-         "Adds 24 to 49 Physical Damage"
+         "Leeches 9.21% of Physical Damage as Life",
+         "166% increased Physical Damage",
+         "Gain 32 Mana per enemy killed",
+         "78% increased Physical Damage",
+         "+192 to Accuracy Rating",
+         "Adds 29 to 50 Physical Damage",
+         "+3 to Level of all Attack Skills"
         ]
        }
       },
       {
        "dps_lo": 700,
-       "n": 12,
-       "min": 2809.8,
-       "p25": 6021.0,
-       "median": 11540.25,
-       "p75": 18012.82,
+       "n": 16,
+       "min": 4884.0,
+       "p25": 8903.12,
+       "median": 11396.0,
+       "p75": 16534.38,
        "sample": {
         "base": "Heavy Trap",
         "dps": 708.0,
         "price": {
-         "amount": 55.0,
+         "amount": 53.0,
          "currency": "divine"
         },
-        "price_ex": 11038.5,
+        "price_ex": 10785.5,
         "mods": [
          "Trap Rearm time is 4 seconds",
          "Traps have 100% Surpassing Chance to Rearm",
@@ -4245,201 +4220,280 @@
       },
       {
        "dps_lo": 725,
-       "n": 4,
-       "min": 6623.1,
-       "p25": 7676.77,
-       "median": 14049.0,
-       "p75": 26492.4,
+       "n": 11,
+       "min": 5087.5,
+       "p25": 11701.25,
+       "median": 18315.0,
+       "p75": 32560.0,
        "sample": {
-        "base": "Lethal Trap",
-        "dps": 726.2,
+        "base": "Voltaic Trap",
+        "dps": 728.6,
         "price": {
-         "amount": 40.0,
+         "amount": 90.0,
          "currency": "divine"
         },
-        "price_ex": 8028.0,
+        "price_ex": 18315.0,
         "mods": [
-         "+31 to Dexterity",
-         "215% increased Physical Damage",
-         "+121 to Accuracy Rating",
-         "12% increased Attack Speed",
-         "+2 to Level of all Trap Skills",
-         "Adds 26 to 47 Physical Damage"
+         "163% increased Physical Damage",
+         "18% increased Attack Speed",
+         "+3 to Level of all Trap Skills",
+         "+2 to Trap Limit",
+         "38% increased Physical Damage",
+         "+95 to Accuracy Rating",
+         "Adds 29 to 42 Physical Damage"
         ]
        }
       },
       {
        "dps_lo": 750,
-       "n": 4,
-       "min": 19869.3,
-       "p25": 24836.62,
-       "median": 30305.7,
-       "p75": 50676.75,
+       "n": 11,
+       "min": 6715.5,
+       "p25": 10683.75,
+       "median": 20146.5,
+       "p75": 39173.75,
        "sample": {
-        "base": "Amphora Trap",
-        "dps": 757.8,
+        "base": "Mechanised Trap",
+        "dps": 763.0,
         "price": {
-         "amount": 170.0,
+         "amount": 99.0,
          "currency": "divine"
         },
-        "price_ex": 34119.0,
+        "price_ex": 20146.5,
         "mods": [
-         "+22 to Intelligence",
-         "+1 to Trap Limit",
-         "161% increased Physical Damage",
-         "+5 to Level of all Trap Skills",
-         "77% increased Physical Damage",
-         "+189 to Accuracy Rating",
-         "Adds 22 to 54 Physical Damage"
+         "Skills which Throw Traps have +1 Cooldown Use",
+         "157% increased Physical Damage",
+         "Adds 48 to 84 Physical Damage",
+         "Adds 25 to 38 Cold Damage",
+         "Gain 44 Mana per enemy killed"
         ]
        }
       },
       {
        "dps_lo": 775,
-       "n": 2,
-       "min": 10035.0,
-       "p25": 10486.58,
-       "median": 10938.15,
-       "p75": 11389.72,
+       "n": 8,
+       "min": 9768.0,
+       "p25": 10175.0,
+       "median": 10683.75,
+       "p75": 50875.0,
        "sample": {
-        "base": "Masterwork Trap",
-        "dps": 796.0,
+        "base": "Heavy Trap",
+        "dps": 798.0,
         "price": {
          "amount": 50.0,
          "currency": "divine"
         },
-        "price_ex": 10035.0,
+        "price_ex": 10175.0,
         "mods": [
-         "+1 to Trap Limit",
-         "142% increased Physical Damage",
-         "Adds 54 to 82 Fire Damage",
+         "Trap Rearm time is 4 seconds",
+         "Traps have 100% Surpassing Chance to Rearm",
+         "26% Surpassing chance to extract an additional Impale",
+         "164% increased Physical Damage",
          "17% increased Attack Speed",
-         "25% reduced Attribute Requirements",
-         "32% increased Critical Hit Chance",
-         "Adds 47 to 79 Physical Damage"
+         "45% increased Physical Damage",
+         "+103 to Accuracy Rating",
+         "Adds 31 to 53 Physical Damage"
         ]
        }
       },
       {
        "dps_lo": 800,
-       "n": 2,
-       "min": 11038.5,
-       "p25": 12042.0,
-       "median": 13045.5,
-       "p75": 14049.0,
+       "n": 1,
+       "min": 15262.5,
+       "p25": 15262.5,
+       "median": 15262.5,
+       "p75": 15262.5,
        "sample": {
-        "base": "Heavy Trap",
-        "dps": 804.0,
+        "base": "Jaw Trap",
+        "dps": 816.9,
         "price": {
-         "amount": 55.0,
+         "amount": 75.0,
          "currency": "divine"
         },
-        "price_ex": 11038.5,
+        "price_ex": 15262.5,
         "mods": [
-         "Trap Rearm time is 4 seconds",
-         "Traps have 100% Surpassing Chance to Rearm",
-         "56% increased Physical Damage",
-         "+146 to Accuracy Rating",
-         "160% increased Physical Damage",
-         "Adds 37 to 67 Physical Damage",
-         "+54 to Accuracy Rating",
-         "15% increased Light Radius"
+         "Physical Damage is Pinning",
+         "Gain 22 Mana per enemy killed",
+         "178% increased Physical Damage",
+         "Adds 39 to 64 Physical Damage",
+         "+171 to Accuracy Rating",
+         "17% increased Attack Speed",
+         "+3 to Level of all Attack Skills"
         ]
        }
       },
       {
        "dps_lo": 825,
-       "n": 3,
-       "min": 20070.0,
-       "p25": 20070.0,
-       "median": 20070.0,
-       "p75": 32112.0,
+       "n": 2,
+       "min": 12210.0,
+       "p25": 18315.0,
+       "median": 24420.0,
+       "p75": 30525.0,
        "sample": {
         "base": "Heavy Trap",
-        "dps": 841.5,
+        "dps": 835.1,
         "price": {
-         "amount": 100.0,
+         "amount": 60.0,
          "currency": "divine"
         },
-        "price_ex": 20070.0,
+        "price_ex": 12210.0,
         "mods": [
          "Trap Rearm time is 4 seconds",
          "Traps have 100% Surpassing Chance to Rearm",
-         "Gain 65 Life per enemy killed",
-         "69% increased Physical Damage",
-         "+173 to Accuracy Rating",
-         "Adds 44 to 73 Physical Damage",
-         "+32 to Intelligence",
-         "127% increased Physical Damage"
+         "Adds 32 to 53 Cold Damage",
+         "146% increased Physical Damage",
+         "Adds 42 to 79 Physical Damage",
+         "+45 to Accuracy Rating",
+         "15% increased Light Radius",
+         "17% increased Cooldown Recovery Rate for throwing Traps"
         ]
        }
       },
       {
        "dps_lo": 850,
-       "n": 3,
-       "min": 25087.5,
-       "p25": 26592.75,
-       "median": 28098.0,
-       "p75": 28399.05,
+       "n": 4,
+       "min": 22385.0,
+       "p25": 23148.12,
+       "median": 23911.25,
+       "p75": 25437.5,
        "sample": {
-        "base": "Lethal Trap",
-        "dps": 863.2,
+        "base": "Heavy Trap",
+        "dps": 868.0,
         "price": {
-         "amount": 140.0,
+         "amount": 115.0,
          "currency": "divine"
         },
-        "price_ex": 28098.0,
+        "price_ex": 23402.5,
         "mods": [
-         "37% Surpassing chance to extract an additional Impale",
-         "168% increased Physical Damage",
-         "Adds 32 to 54 Physical Damage",
-         "19% increased Attack Speed",
-         "+4 to Level of all Trap Skills",
-         "60% increased Physical Damage",
-         "+140 to Accuracy Rating"
+         "Trap Rearm time is 4 seconds",
+         "Traps have 100% Surpassing Chance to Rearm",
+         "32% Surpassing chance to extract an additional Impale",
+         "160% increased Physical Damage",
+         "Adds 50 to 72 Physical Damage",
+         "Adds 4 to 127 Lightning Damage",
+         "17% increased Attack Speed",
+         "+3 to Level of all Attack Skills"
+        ]
+       }
+      },
+      {
+       "dps_lo": 875,
+       "n": 2,
+       "min": 61050.0,
+       "p25": 94118.75,
+       "median": 127187.5,
+       "p75": 160256.25,
+       "sample": {
+        "base": "Mechanised Trap",
+        "dps": 900.0,
+        "price": {
+         "amount": 300.0,
+         "currency": "divine"
+        },
+        "price_ex": 61050.0,
+        "mods": [
+         "Skills which Throw Traps have +1 Cooldown Use",
+         "Adds 38 to 55 Physical Damage",
+         "Gain 79 Life per enemy killed",
+         "250% increased Physical Damage",
+         "+188 to Accuracy Rating",
+         "17% increased Attack Speed",
+         "+4 to Level of all Trap Skills"
         ]
        }
       },
       {
        "dps_lo": 900,
-       "n": 4,
-       "min": 9031.5,
-       "p25": 17310.38,
-       "median": 23080.5,
-       "p75": 29553.07,
+       "n": 3,
+       "min": 20350.0,
+       "p25": 22385.0,
+       "median": 24420.0,
+       "p75": 28897.0,
        "sample": {
-        "base": "Medallion Trap",
-        "dps": 902.9,
+        "base": "Voltaic Trap",
+        "dps": 920.6,
         "price": {
-         "amount": 100.0,
+         "amount": 120.0,
          "currency": "divine"
         },
-        "price_ex": 20070.0,
+        "price_ex": 24420.0,
         "mods": [
-         "Gain 34 Mana per enemy killed",
-         "194% increased Physical Damage",
-         "Adds 42 to 77 Physical Damage",
-         "+88 to Accuracy Rating",
          "19% increased Attack Speed",
-         "+3 to Level of all Attack Skills"
+         "35% reduced Attribute Requirements",
+         "+27 to Dexterity",
+         "160% increased Physical Damage",
+         "Adds 46 to 84 Physical Damage",
+         "Adds 1 to 290 Lightning Damage"
+        ]
+       }
+      },
+      {
+       "dps_lo": 925,
+       "n": 2,
+       "min": 65120.0,
+       "p25": 66391.88,
+       "median": 67663.75,
+       "p75": 68935.62,
+       "sample": {
+        "base": "Amphora Trap",
+        "dps": 937.9,
+        "price": {
+         "amount": 320.0,
+         "currency": "divine"
+        },
+        "price_ex": 65120.0,
+        "mods": [
+         "Leeches 7.48% of Physical Damage as Mana",
+         "52% increased Physical Damage",
+         "Adds 34 to 80 Physical Damage",
+         "+117 to Accuracy Rating",
+         "+4 to Level of all Trap Skills",
+         "144% increased Physical Damage",
+         "16% increased Attack Speed"
+        ]
+       }
+      },
+      {
+       "dps_lo": 950,
+       "n": 3,
+       "min": 104802.5,
+       "p25": 126515.73,
+       "median": 148228.95,
+       "p75": 153174.23,
+       "sample": {
+        "base": "Masterwork Trap",
+        "dps": 952.0,
+        "price": {
+         "amount": 1.0,
+         "currency": "mirror"
+        },
+        "price_ex": 148228.95,
+        "mods": [
+         "+1 to Trap Limit",
+         "+5 to Level of all Trap Skills",
+         "73% increased Physical Damage",
+         "Adds 45 to 82 Physical Damage",
+         "+163 to Accuracy Rating",
+         "Gain 57 Life per enemy killed",
+         "Leeches 8.38% of Physical Damage as Mana",
+         "174% increased Physical Damage"
         ]
        }
       },
       {
        "dps_lo": 1000,
        "n": 1,
-       "min": 76266.0,
-       "p25": 76266.0,
-       "median": 76266.0,
-       "p75": 76266.0,
+       "min": 71225.0,
+       "p25": 71225.0,
+       "median": 71225.0,
+       "p75": 71225.0,
        "sample": {
         "base": "Masterwork Trap",
         "dps": 1015.7,
         "price": {
-         "amount": 380.0,
+         "amount": 350.0,
          "currency": "divine"
         },
-        "price_ex": 76266.0,
+        "price_ex": 71225.0,
         "mods": [
          "+1 to Trap Limit",
          "16% increased Attack Speed",
@@ -4449,36 +4503,10 @@
          "Adds 40 to 66 Physical Damage"
         ]
        }
-      },
-      {
-       "dps_lo": 1075,
-       "n": 2,
-       "min": 97941.6,
-       "p25": 123631.2,
-       "median": 149320.8,
-       "p75": 175010.4,
-       "sample": {
-        "base": "Voltaic Trap",
-        "dps": 1086.0,
-        "price": {
-         "amount": 488.0,
-         "currency": "divine"
-        },
-        "price_ex": 97941.59999999999,
-        "mods": [
-         "159% increased Physical Damage",
-         "Adds 49 to 86 Physical Damage",
-         "+4 to Level of all Trap Skills",
-         "53% increased Critical Hit Chance",
-         "58% increased Physical Damage",
-         "+147 to Accuracy Rating",
-         "16% increased Attack Speed"
-        ]
-       }
       }
      ]
     },
-    "collected_at": "2026-12-15T17:42Z"
+    "collected_at": "2026-12-16T01:25Z"
    },
    "edps": {
     "d_top": 718.7,
@@ -4886,5 +4914,5 @@
   }
  },
  "host": "https://www.pathofexile.com",
- "updated_at": "2026-12-16T00:42Z"
+ "updated_at": "2026-12-16T01:25Z"
 }
