@@ -624,55 +624,54 @@
     "collected_at": "2026-12-16T22:42Z"
    },
    "edps": {
-    "d_top": 507.6,
+    "d_top": 511.8,
     "points": [
      {
       "dps_min": null,
       "total": 10000,
       "n": 10,
-      "min": 0.68,
-      "median": 0.68,
-      "max": 0.68,
+      "min": 0.14,
+      "median": 0.30500000000000005,
+      "max": 0.98,
       "unknown_currency": 0,
       "sample": {
-       "base": "Zealot Bow",
-       "dps": 25.8,
+       "base": "Double Limb Bow",
+       "dps": 49.5,
        "price": {
         "amount": 1.0,
-        "currency": "regal"
+        "currency": "aug"
        },
-       "price_ex": 0.68,
+       "price_ex": 0.14,
        "mods": [
-        "22% increased Physical Damage",
-        "Adds 1 to 3 Fire Damage",
-        "Adds 1 to 38 Lightning Damage",
-        "+44 to Accuracy Rating",
-        "+14% to Critical Damage Bonus",
-        "Gain 17 Life per enemy killed"
+        "Repeatable Attacks have 25% chance to Repeat an additional time",
+        "Adds 13 to 24 Fire Damage",
+        "Adds 2 to 47 Lightning Damage",
+        "+23 to Accuracy Rating",
+        "Grants 2 Life per Enemy Hit"
        ]
       }
      },
      {
-      "dps_min": 152.3,
+      "dps_min": 153.6,
       "total": 10000,
       "n": 10,
-      "min": 1.0,
+      "min": 0.98,
       "median": 1.0,
       "max": 1.0,
       "unknown_currency": 0,
       "sample": {
        "base": "Artillery Bow",
-       "dps": 154.1,
+       "dps": 154.7,
        "price": {
         "amount": 1.0,
-        "currency": "exalted"
+        "currency": "regal"
        },
-       "price_ex": 1.0,
+       "price_ex": 0.98,
        "mods": [
         "Bow Rain Skills fire 50% increased number of Projectiles",
-        "Adds 80 to 188 Fire Damage",
-        "285% increased Flammability Magnitude",
-        "96% increased Ignite Magnitude",
+        "Adds 84 to 185 Fire Damage",
+        "225% increased Flammability Magnitude",
+        "90% increased Ignite Magnitude",
         "30% reduced Life Recovery rate",
         "-30 Physical Damage taken from Hits",
         "Attack Hits inflict Spectral Fire for 8 seconds"
@@ -680,36 +679,36 @@
       }
      },
      {
-      "dps_min": 228.4,
-      "total": 7015,
+      "dps_min": 230.3,
+      "total": 8549,
       "n": 10,
-      "min": 7.04,
-      "median": 14.08,
-      "max": 14.08,
+      "min": 7.09,
+      "median": 12.09,
+      "max": 14.18,
       "unknown_currency": 0,
       "sample": {
-       "base": "Obliterator Bow",
-       "dps": 239.2,
+       "base": "Warbow",
+       "dps": 240.0,
        "price": {
         "amount": 1.0,
         "currency": "chaos"
        },
-       "price_ex": 7.04,
+       "price_ex": 7.09,
        "mods": [
-        "Bow Rain Skills fire 50% increased number of Projectiles",
-        "Adds 32 to 42 Fire Damage",
-        "Adds 46 to 74 Cold Damage",
-        "Adds 6 to 168 Lightning Damage",
-        "+42 to Accuracy Rating",
-        "Gain 9 Mana per enemy killed",
-        "15% increased Light Radius",
-        "Leeches 7.27% of Physical Damage as Life"
+        "+20% to Maximum Quality",
+        "50% reduced Projectile Range",
+        "Adds 23 to 34 Fire Damage",
+        "Adds 23 to 34 Cold Damage",
+        "Adds 8 to 191 Lightning Damage",
+        "+22% to Critical Damage Bonus",
+        "Grants 5 Life per Enemy Hit",
+        "16% increased Attack Speed"
        ]
       }
      },
      {
-      "dps_min": 304.6,
-      "total": 5137,
+      "dps_min": 307.1,
+      "total": 6501,
       "n": 0,
       "min": null,
       "median": null,
@@ -717,8 +716,8 @@
       "unknown_currency": 10
      },
      {
-      "dps_min": 380.7,
-      "total": 4701,
+      "dps_min": 383.9,
+      "total": 6004,
       "n": 0,
       "min": null,
       "median": null,
@@ -728,31 +727,31 @@
     ],
     "top": {
      "pages": 1,
-     "n": 100,
-     "unknown_currency": 0,
+     "n": 99,
+     "unknown_currency": 1,
      "buckets": [
       {
        "dps_lo": 475,
-       "n": 87,
-       "min": 183.04,
-       "p25": 1030.3,
-       "median": 1854.54,
-       "p75": 3090.9,
+       "n": 86,
+       "min": 453.04,
+       "p25": 906.08,
+       "median": 1585.64,
+       "p75": 3114.65,
        "sample": {
         "base": "Tribal Bow",
-        "dps": 486.9,
+        "dps": 489.4,
         "price": {
-         "amount": 9.0,
+         "amount": 7.0,
          "currency": "divine"
         },
-        "price_ex": 1854.54,
+        "price_ex": 1585.64,
         "mods": [
          "Targets can be affected by +1 of your Poisons at the same time",
-         "Adds 153 to 505 Fire Damage",
-         "18% increased Attack Speed",
+         "Adds 194 to 501 Fire Damage",
+         "13% increased Attack Speed",
          "Ignites inflicted with this Weapon Spread to other\nEnemies that stay within 2 metres for 0.5 seconds",
          "Modifiers which make Ignite deal damage faster also affect how quickly it Spreads",
-         "Ignites you inflict deal Damage 58% faster",
+         "Ignites you inflict deal Damage 78% faster",
          "Avatar of Fire"
         ]
        }
@@ -760,32 +759,32 @@
       {
        "dps_lo": 500,
        "n": 13,
-       "min": 246.4,
-       "p25": 1236.36,
-       "median": 1854.54,
-       "p75": 3090.9,
+       "min": 1359.12,
+       "p25": 1812.16,
+       "median": 4077.36,
+       "p75": 5663.0,
        "sample": {
         "base": "Tribal Bow",
-        "dps": 510.1,
+        "dps": 514.4,
         "price": {
-         "amount": 9.0,
+         "amount": 18.0,
          "currency": "divine"
         },
-        "price_ex": 1854.54,
+        "price_ex": 4077.36,
         "mods": [
          "Targets can be affected by +1 of your Poisons at the same time",
-         "Adds 193 to 516 Fire Damage",
-         "16% increased Attack Speed",
+         "Adds 187 to 517 Fire Damage",
+         "17% increased Attack Speed",
          "Ignites inflicted with this Weapon Spread to other\nEnemies that stay within 2 metres for 0.5 seconds",
          "Modifiers which make Ignite deal damage faster also affect how quickly it Spreads",
-         "Ignites you inflict deal Damage 50% faster",
+         "Ignites you inflict deal Damage 56% faster",
          "Avatar of Fire"
         ]
        }
       }
      ]
     },
-    "collected_at": "2026-12-16T14:42Z"
+    "collected_at": "2026-12-16T23:42Z"
    }
   },
   "weapon.crossbow": {
@@ -4849,5 +4848,5 @@
   }
  },
  "host": "https://www.pathofexile.com",
- "updated_at": "2026-12-16T22:42Z"
+ "updated_at": "2026-12-16T23:42Z"
 }
