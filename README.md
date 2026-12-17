@@ -10,7 +10,7 @@
 > - 개인이 만든 **비공식** 도구입니다. Grinding Gear Games·카카오게임즈와 관계없고, 그들이 보증하지 않습니다.
 >   *This product isn't affiliated with or endorsed by Grinding Gear Games or Kakao Games in any way.*
 > - 게임 파일·메모리를 읽거나 바꾸지 않고, 마우스를 대신 움직이지 않으며, 기본적으로 화면을 읽지 않습니다.
->   예외로 **PoE2 탐험 보상 가격 표시**(기본 꺼짐, 켤 때 동의 필요)를 켠 경우에만 영역은 처음에 자동으로 잡히고 안 맞으면 직접 지정하며, 가격 표시 단축키를 누른 순간 그 영역을 1회 읽습니다(이미지 저장·전송 없음, 키·마우스 입력 없음). 15초 안에 같은 단축키를 다시 누르면 이전 칩을 지우고 같은 영역을 다시 1회 읽으며, 두 번째 스캔부터 누적 요약 창(보상 이름+수량 중복 합침)이 함께 표시됩니다(ESC·15초 무입력·닫기 때 초기화). 탐험 가격 표시는 선택적으로 게임패드 버튼 상태를 읽을 수 있습니다(읽기만, 입력 전송 없음, 기본 꺼짐). 표시 시간(기본 8초, 2~60초)·바깥 클릭 닫기(기본 꺼짐)·누적 요약 창 사용(기본 켜짐, 칩·요약 창 우클릭 메뉴로도 전환)은 **설정 > 시세**에서 바꿀 수 있습니다.
+>   예외로 **PoE2 탐험 보상 가격 표시**(기본 꺼짐, 켤 때 동의 필요)를 켠 경우에만 영역은 처음에 자동으로 잡히고 안 맞으면 직접 지정하며, 가격 표시 단축키를 누른 순간 그 영역을 1회 읽습니다(프로그램에 포함된 로컬 한국어 OCR 모델만 사용해 오프라인 처리, Windows 한국어 언어팩 불필요, 런타임 다운로드·이미지 저장·전송·키/마우스 입력 없음). 15초 안에 같은 단축키를 다시 누르면 이전 칩을 지우고 같은 영역을 다시 1회 읽으며, 두 번째 스캔부터 누적 요약 창(보상 이름+수량 중복 합침)이 함께 표시됩니다(ESC·15초 무입력·닫기 때 초기화). 탐험 가격 표시는 선택적으로 게임패드 버튼 상태를 읽을 수 있습니다(읽기만, 입력 전송 없음, 기본 꺼짐). 표시 시간(기본 8초, 0.1~60초)·바깥 클릭 닫기(기본 꺼짐)·누적 요약 창 사용(기본 켜짐, 칩·요약 창 우클릭 메뉴로도 전환)은 **설정 > 탐험 보상 시세**에서 바꿀 수 있습니다.
 >   키 한 번에 클립보드 복사 한 번, 버튼 한 번에 채팅 한 줄, 그리고 공식 거래소 사이트가 쓰는 웹 API를 씁니다(개발자용으로 공개된 API가 아니며, GGG가 허용한다고 확인한 것은 아닙니다).
 > - 그래도 계정 제재 여부는 운영사가 정합니다. **사용에 따른 책임은 사용자 본인에게 있습니다.**
 
@@ -139,6 +139,7 @@ Windows **설정 → 앱**에서 "PoE 시세 오버레이"를 제거합니다.
 - 시세 데이터: [poe.ninja](https://poe.ninja), 카카오 PoE 공식 거래소
 - 옵션 문장 표: [Awakened PoE Trade](https://github.com/SnosMe/awakened-poe-trade) (MIT)
 - 고양이 테마 그림: [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (MIT)
+- 탐험 보상 한국어 OCR 모델: [PaddlePaddle korean_PP-OCRv5](https://huggingface.co/PaddlePaddle/korean_PP-OCRv5_mobile_rec_onnx) · [RapidOCR ch_PP-OCRv4_det](https://github.com/RapidAI/RapidOCR) (Apache-2.0)
 - 글꼴: [Pretendard](https://github.com/orioncactus/pretendard) (OFL), [네이버 나눔스퀘어](https://hangeul.naver.com/font) (OFL), [넥슨 메이플스토리 서체](https://maplestory.nexon.com/media/font)
   — 이 프로그램에는 네이버 나눔글꼴과 메이플스토리가 제공한 메이플스토리 서체가 적용되어 있습니다.
 - 라이선스 전문은 설치 폴더의 `LICENSE*.txt` 에 있습니다.
