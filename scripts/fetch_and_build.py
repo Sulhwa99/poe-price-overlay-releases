@@ -16,9 +16,11 @@ import argparse
 import concurrent.futures
 import json
 import logging
+import math
 import os
 import re
 import sqlite3
+import statistics
 import time
 import urllib.error
 import urllib.request
@@ -436,6 +438,96 @@ def _sanitize_series(vals: list[float], *, ref_vals: list[float] | None = None) 
     return out
 
 
+def _compute_extended_metrics(
+    *,
+    current_val: float,
+    avg_6h: float | None,
+    chg_6h: float | None,
+    spark_24h: list[float],
+    vol_1h: int,
+    vol_6h: int,
+    count_6h: int,
+    vol_24h: int,
+    count_24h: int,
+    stale_hours: int = 0,
+) -> dict[str, Any]:
+    """24h 평균/중앙값, 6h/24h 거래량 비율, 주의 등급(caution_tier), 기준 기간, 실수요 급등 점수를 계산한다."""
+    avg_24h: float | None = None
+    median_24h: float | None = None
+    if spark_24h:
+        avg_24h = round(sum(spark_24h) / len(spark_24h), 2)
+        median_24h = round(float(statistics.median(spark_24h)), 2)
+
+    chg_24h: float | None = None
+    if stale_hours <= 6 and avg_24h is not None and avg_24h > 0:
+        raw_chg_24h = ((current_val - avg_24h) / avg_24h) * 100.0
+        if not (raw_chg_24h > 300.0 or (raw_chg_24h > 150.0 and vol_1h < 10)):
+            chg_24h = round(raw_chg_24h, 2)
+
+    avg_1h_vol_24h = round(float(vol_24h) / float(max(1, count_24h)), 1)
+    avg_1h_vol_6h = float(vol_6h) / float(max(1, count_6h))
+    vol_ratio_6h_vs_24h = round(avg_1h_vol_6h / max(1.0, avg_1h_vol_24h), 2)
+
+    ratio_to_med = (current_val / median_24h) if (median_24h is not None and median_24h > 0) else None
+    avg6_to_med = (float(avg_6h) / median_24h) if (avg_6h is not None and median_24h is not None and median_24h > 0) else None
+
+    big_jump = (chg_6h is not None and abs(chg_6h) >= 40.0) or (
+        ratio_to_med is not None and (ratio_to_med >= 1.5 or ratio_to_med <= 0.5)
+    )
+    thin_vol = (vol_1h <= 30) or (avg_1h_vol_24h > 0 and vol_1h < avg_1h_vol_24h * 0.5)
+    avg6_diverged = avg6_to_med is not None and (avg6_to_med >= 1.4 or avg6_to_med <= 0.6)
+
+    if (big_jump and thin_vol) or avg6_diverged:
+        caution_tier = "manipulation_suspect"
+    elif chg_6h is not None and abs(chg_6h) >= 30.0:
+        caution_tier = "volatile"
+    elif (
+        1 <= vol_1h <= 300
+        and (chg_6h is None or abs(chg_6h) < 25.0)
+        and (ratio_to_med is None or 0.85 <= ratio_to_med <= 1.20)
+    ):
+        caution_tier = "low_volume_stable"
+    else:
+        caution_tier = "none"
+
+    baseline_period = (
+        "24h"
+        if caution_tier == "manipulation_suspect"
+        or (avg6_to_med is not None and (avg6_to_med >= 1.4 or avg6_to_med <= 0.7))
+        else "6h"
+    )
+
+    chg_for_score = chg_6h if chg_6h is not None else chg_24h
+    if (
+        stale_hours > 6
+        or caution_tier == "manipulation_suspect"
+        or vol_6h < 300
+        or vol_ratio_6h_vs_24h < 1.0
+        or chg_for_score is None
+        or chg_for_score <= 15.0
+        or chg_for_score > 300.0
+        or current_val < 5.0
+    ):
+        meaningful_surge_score = 0.0
+    else:
+        meaningful_surge_score = round(
+            chg_for_score * math.log10(max(10, vol_6h)) * min(2.5, max(1.0, vol_ratio_6h_vs_24h)),
+            2,
+        )
+
+    return {
+        "avg_24h_chaos": avg_24h,
+        "median_24h_chaos": median_24h,
+        "change_24h_pct": chg_24h,
+        "volume_6h": int(vol_6h),
+        "avg_1h_vol_24h": avg_1h_vol_24h,
+        "vol_ratio_6h_vs_24h": vol_ratio_6h_vs_24h,
+        "baseline_period": baseline_period,
+        "caution_tier": caution_tier,
+        "meaningful_surge_score": meaningful_surge_score,
+    }
+
+
 def build_summary(conn: sqlite3.Connection, league: str) -> dict[str, Any]:
     """SQLite SQL 집계로 top_spikes와 아이템별 24h/7d 스파크라인 요약 JSON을 생성한다."""
     latest_row = conn.execute(
@@ -450,6 +542,7 @@ def build_summary(conn: sqlite3.Connection, league: str) -> dict[str, Any]:
             "league": league,
             "divine_to_chaos": None,
             "top_spikes": [],
+            "top_meaningful_spikes": [],
             "items": {},
         }
 
@@ -493,7 +586,7 @@ def build_summary(conn: sqlite3.Connection, league: str) -> dict[str, Any]:
         if len(arr) > 28:
             spark_7d_map[k] = arr[-28:]
 
-    # 아이템별 최신가 + 24h 누적 거래량 + 직전 6h 평균 대비 변동률
+    # 아이템별 최신가 + 6h/24h 누적 거래량 + 직전 6h 평균 대비 변동률
     item_rows = conn.execute(
         """
         WITH latest AS (
@@ -502,7 +595,13 @@ def build_summary(conn: sqlite3.Connection, league: str) -> dict[str, Any]:
             WHERE league = ? AND hour_ts = ?
         ),
         vol24 AS (
-            SELECT item_id, SUM(volume) AS vol_24h
+            SELECT item_id, SUM(volume) AS vol_24h, COUNT(*) AS cnt_24h
+            FROM snapshots
+            WHERE league = ? AND hour_ts > ? AND hour_ts <= ?
+            GROUP BY item_id
+        ),
+        vol6 AS (
+            SELECT item_id, SUM(volume) AS vol_6h, COUNT(*) AS cnt_6h
             FROM snapshots
             WHERE league = ? AND hour_ts > ? AND hour_ts <= ?
             GROUP BY item_id
@@ -514,9 +613,12 @@ def build_summary(conn: sqlite3.Connection, league: str) -> dict[str, Any]:
             GROUP BY item_id
         )
         SELECT l.item_id, l.en_name, l.ko_name, l.chaos, l.divine, l.volume,
-               COALESCE(v.vol_24h, l.volume), p.avg_6h
+               COALESCE(v.vol_24h, l.volume), COALESCE(v.cnt_24h, 1),
+               COALESCE(v6.vol_6h, l.volume), COALESCE(v6.cnt_6h, 1),
+               p.avg_6h
         FROM latest l
         LEFT JOIN vol24 v ON v.item_id = l.item_id
+        LEFT JOIN vol6 v6 ON v6.item_id = l.item_id
         LEFT JOIN prev6h p ON p.item_id = l.item_id
         ORDER BY l.item_id ASC
         """,
@@ -524,11 +626,13 @@ def build_summary(conn: sqlite3.Connection, league: str) -> dict[str, Any]:
             league, latest_ts,
             league, latest_ts - 24 * 3600, latest_ts,
             league, latest_ts - 6 * 3600, latest_ts,
+            league, latest_ts - 6 * 3600, latest_ts,
         ),
     ).fetchall()
 
     items: dict[str, dict[str, Any]] = {}
-    for item_id, en_name, ko_name, chaos_val, div_val, _vol, vol_24h, avg_6h in item_rows:
+    meaningful_cands: list[tuple[float, str, dict[str, Any]]] = []
+    for item_id, en_name, ko_name, chaos_val, div_val, _vol, vol_24h, cnt_24h, vol_6h, cnt_6h, avg_6h in item_rows:
         chaos_r = round(float(chaos_val), 2)
         if div_val is not None:
             div_r = round(float(div_val), 2)
@@ -536,22 +640,40 @@ def build_summary(conn: sqlite3.Connection, league: str) -> dict[str, Any]:
             div_r = round(chaos_r / div_chaos, 2)
         else:
             div_r = None
+        vol_1h = int(_vol or 0)
         chg_6h = None
         if avg_6h and float(avg_6h) > 0:
             raw_chg = ((float(chaos_val) - float(avg_6h)) / float(avg_6h)) * 100.0
             # 단일 시간대 RMT/오입력 오염(저유동성 급등 또는 300% 초과 폭등)은 변동률에서 제외
-            if not (raw_chg > 300.0 or (raw_chg > 150.0 and int(_vol or 0) < 10)):
+            if not (raw_chg > 300.0 or (raw_chg > 150.0 and vol_1h < 10)):
                 chg_6h = round(raw_chg, 2)
+        spark_24h = spark_24h_map.get(item_id, [])
+        ext = _compute_extended_metrics(
+            current_val=float(chaos_val),
+            avg_6h=float(avg_6h) if avg_6h is not None else None,
+            chg_6h=chg_6h,
+            spark_24h=spark_24h,
+            vol_1h=vol_1h,
+            vol_6h=int(vol_6h or 0),
+            count_6h=int(cnt_6h or 1),
+            vol_24h=int(vol_24h or 0),
+            count_24h=int(cnt_24h or 1),
+        )
         items[item_id] = {
             "en_name": en_name,
             "name": ko_name or en_name,
             "chaos": chaos_r,
             "divine": div_r,
+            "volume_1h": vol_1h,
             "volume_24h": int(vol_24h or 0),
             "change_6h_pct": chg_6h,
-            "sparkline_24h": spark_24h_map.get(item_id, []),
+            "avg_6h_chaos": round(float(avg_6h), 2) if avg_6h is not None else None,
+            "sparkline_24h": spark_24h,
             "sparkline_7d": spark_7d_map.get(item_id, []),
+            **ext,
         }
+        if ext["meaningful_surge_score"] > 0:
+            meaningful_cands.append((ext["meaningful_surge_score"], item_id, items[item_id]))
 
     # 급등 Top 10: 현재가 >= 10c, 직전 6h 평균 >= 5c, 마지막 1h 거래량 >= 10, 직전 6h 시간당 평균 >= 50, +15% ~ +300%
     spike_rows = conn.execute(
@@ -602,12 +724,40 @@ def build_summary(conn: sqlite3.Connection, league: str) -> dict[str, Any]:
             }
         )
 
+    meaningful_cands.sort(key=lambda x: x[0], reverse=True)
+    top_meaningful_spikes: list[dict[str, Any]] = []
+    for score, item_id, it in meaningful_cands[:15]:
+        top_meaningful_spikes.append(
+            {
+                "id": item_id,
+                "name": it["name"],
+                "en_name": it["en_name"],
+                "current_chaos": it["chaos"],
+                "avg_6h_chaos": it["avg_6h_chaos"] if it["avg_6h_chaos"] is not None else it["chaos"],
+                "avg_24h_chaos": it["avg_24h_chaos"],
+                "median_24h_chaos": it["median_24h_chaos"],
+                "change_pct": it["change_6h_pct"] if it["change_6h_pct"] is not None else (it["change_24h_pct"] or 0.0),
+                "change_6h_pct": it["change_6h_pct"],
+                "change_24h_pct": it["change_24h_pct"],
+                "volume_1h": it["volume_1h"],
+                "volume_6h": it["volume_6h"],
+                "volume_24h": it["volume_24h"],
+                "vol_ratio_6h_vs_24h": it["vol_ratio_6h_vs_24h"],
+                "baseline_period": it["baseline_period"],
+                "caution_tier": it["caution_tier"],
+                "meaningful_surge_score": score,
+                "sparkline_24h": it["sparkline_24h"],
+                "sparkline_7d": it["sparkline_7d"],
+            }
+        )
+
     return {
         "updated_at": datetime.fromtimestamp(latest_ts, tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "latest_hour_ts": latest_ts,
         "league": league,
         "divine_to_chaos": div_chaos,
         "top_spikes": top_spikes,
+        "top_meaningful_spikes": top_meaningful_spikes,
         "items": items,
     }
 
@@ -633,6 +783,7 @@ def build_summary_poe2(conn: sqlite3.Connection, league: str) -> dict[str, Any]:
             "divine_to_exalted": None,
             "divine_to_chaos": None,
             "top_spikes": [],
+            "top_meaningful_spikes": [],
             "items": {},
         }
 
@@ -667,12 +818,19 @@ def build_summary_poe2(conn: sqlite3.Connection, league: str) -> dict[str, Any]:
         bucket_sum: dict[int, float] = {}
         bucket_cnt: dict[int, int] = {}
         vol_24h = 0
+        cnt_24h = 0
+        vol_6h_recent = 0
+        cnt_6h_recent = 0
         prev6h_vals: list[float] = []
         prev6h_vols: list[int] = []
         for (ts, _en, _ko, _raw_c, vol), clean_c in zip(seq, clean_7d):
             if ts > cutoff_24h:
                 spark_24h.append(round(clean_c, 2))
                 vol_24h += vol
+                cnt_24h += 1
+            if ts > cutoff_6h:
+                vol_6h_recent += vol
+                cnt_6h_recent += 1
             if cutoff_6h <= ts < latest_ts:
                 prev6h_vals.append(clean_c)
                 prev6h_vols.append(vol)
@@ -694,6 +852,9 @@ def build_summary_poe2(conn: sqlite3.Connection, league: str) -> dict[str, Any]:
             "last_trade_ts": last_ts,
             "vol_1h": last_vol if last_ts == latest_ts else 0,
             "vol_24h": vol_24h,
+            "cnt_24h": max(1, cnt_24h),
+            "vol_6h_recent": vol_6h_recent,
+            "cnt_6h_recent": max(1, cnt_6h_recent),
             "avg_6h": avg_6h,
             "vol_6h": vol_6h,
             "avg_hourly_vol_6h": avg_hourly_vol_6h,
@@ -706,6 +867,7 @@ def build_summary_poe2(conn: sqlite3.Connection, league: str) -> dict[str, Any]:
 
     items: dict[str, dict[str, Any]] = {}
     spike_cands: list[tuple[float, str, dict[str, Any]]] = []
+    meaningful_cands: list[tuple[float, str, dict[str, Any]]] = []
     for item_id, entry in cleaned_by_id.items():
         clean_last = float(entry["clean_last"])
         ex_r = round(clean_last, 2)
@@ -721,6 +883,18 @@ def build_summary_poe2(conn: sqlite3.Connection, league: str) -> dict[str, Any]:
             # 단일 시간대 RMT/오입력 오염(저유동성 급등 또는 300% 초과 폭등)은 변동률에서 제외
             if not (raw_chg > 300.0 or (raw_chg > 150.0 and vol_1h < 10)):
                 chg_6h = round(raw_chg, 2)
+        ext = _compute_extended_metrics(
+            current_val=clean_last,
+            avg_6h=float(avg_6h) if avg_6h is not None else None,
+            chg_6h=chg_6h,
+            spark_24h=entry["spark_24h"],
+            vol_1h=vol_1h,
+            vol_6h=int(entry["vol_6h_recent"]),
+            count_6h=int(entry["cnt_6h_recent"]),
+            vol_24h=int(entry["vol_24h"]),
+            count_24h=int(entry["cnt_24h"]),
+            stale_hours=stale_hours,
+        )
         items[item_id] = {
             "en_name": entry["en_name"],
             "name": entry["ko_name"] or entry["en_name"],
@@ -735,7 +909,10 @@ def build_summary_poe2(conn: sqlite3.Connection, league: str) -> dict[str, Any]:
             "sparkline_7d": entry["spark_7d"],
             "last_trade_ts": last_trade_ts,
             "stale_hours": stale_hours,
+            **ext,
         }
+        if ext["meaningful_surge_score"] > 0:
+            meaningful_cands.append((ext["meaningful_surge_score"], item_id, items[item_id]))
 
         if (
             last_trade_ts == latest_ts
@@ -776,6 +953,39 @@ def build_summary_poe2(conn: sqlite3.Connection, league: str) -> dict[str, Any]:
             }
         )
 
+    meaningful_cands.sort(key=lambda x: x[0], reverse=True)
+    top_meaningful_spikes: list[dict[str, Any]] = []
+    for score, item_id, it in meaningful_cands[:15]:
+        cur_r = it["chaos"]
+        chg_p = it["change_6h_pct"] if it["change_6h_pct"] is not None else (it["change_24h_pct"] or 0.0)
+        top_meaningful_spikes.append(
+            {
+                "id": item_id,
+                "name": it["name"],
+                "en_name": it["en_name"],
+                "current_chaos": cur_r,
+                "current_exalted": cur_r,
+                "chaos": cur_r,
+                "exalted": cur_r,
+                "divine": it.get("divine"),
+                "volume_1h": it["volume_1h"],
+                "volume_6h": it["volume_6h"],
+                "volume_24h": it["volume_24h"],
+                "change_pct": chg_p,
+                "change_6h_pct": it["change_6h_pct"],
+                "change_24h_pct": it["change_24h_pct"],
+                "avg_6h_chaos": it["avg_6h_chaos"] if it["avg_6h_chaos"] is not None else cur_r,
+                "avg_24h_chaos": it["avg_24h_chaos"],
+                "median_24h_chaos": it["median_24h_chaos"],
+                "vol_ratio_6h_vs_24h": it["vol_ratio_6h_vs_24h"],
+                "baseline_period": it["baseline_period"],
+                "caution_tier": it["caution_tier"],
+                "meaningful_surge_score": score,
+                "sparkline_24h": it["sparkline_24h"],
+                "sparkline_7d": it["sparkline_7d"],
+            }
+        )
+
     return {
         "game": "poe2",
         "currency_unit": "ex",
@@ -785,6 +995,7 @@ def build_summary_poe2(conn: sqlite3.Connection, league: str) -> dict[str, Any]:
         "divine_to_exalted": div_exalted,
         "divine_to_chaos": div_exalted,
         "top_spikes": top_spikes,
+        "top_meaningful_spikes": top_meaningful_spikes,
         "items": items,
     }
 
