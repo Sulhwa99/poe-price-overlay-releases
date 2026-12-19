@@ -8,6 +8,8 @@ GitHub Actions(30분~1시간 주기) 또는 로컬에서 Python 3.11 표준 라�
 - SQLite에 저장하고 14일이 지난 행은 자동 DELETE + VACUUM
 - 직전 6시간 이동평균 대비 급등 Top 10(top_spikes) 및 아이템별 24h/7d 스파크라인 계산
 - dist/market_summary.json(PoE1) / dist/market_summary_poe2.json(PoE2) 생성
+- `--variant hardcore`: 같은 DB의 하드코어 리그만 집계해 dist/market_summary_hc.json(PoE1) / dist/market_summary_poe2_hc.json(PoE2) 생성
+  (소프트코어로 대체하지 않으며, 하드코어 리그 자료가 없으면 직전 파일을 그대로 두고 종료 코드 2)
 """
 
 from __future__ import annotations
@@ -386,6 +388,42 @@ def prune_old_data(conn: sqlite3.Connection, retention_days: int = 14, now_ts: i
     if deleted > 0:
         conn.execute("VACUUM")
     return deleted
+
+
+def hardcore_league_name(primary: str, game: str) -> str:
+    """주 리그(primary)에 대응하는 하드코어 리그 이름을 규칙으로 만든다.
+
+    - `Standard` → `Hardcore` (두 게임 공통)
+    - 이미 하드코어 리그면 대소문자 무시하고 그대로 반환(PoE1 `Hardcore `, PoE2 `HC ` 접두)
+    - PoE1: `Covens` → `Hardcore Covens`, PoE2: `Conquerors of Wraeclast` → `HC Conquerors of Wraeclast`
+    """
+    name = (primary or "").strip()
+    if not name:
+        return ""
+    if name.casefold() == "standard":
+        return "Hardcore"
+    if name.casefold() == "hardcore" or name.upper() == "HC":
+        return name
+    if name.casefold().startswith("hardcore ") or name.upper().startswith("HC "):
+        return name
+    prefix = "HC " if game == "poe2" else "Hardcore "
+    return prefix + name
+
+
+def pick_hardcore_league(conn: sqlite3.Connection, primary: str, game: str) -> str:
+    """primary에 대응하는 하드코어 리그 이름을 DB snapshots에서 대소문자 무시로 찾아 반환한다.
+
+    해당 리그 행이 없으면 빈 문자열을 반환한다. 소프트코어(primary)나 다른 리그로 절대 폴백하지 않는다.
+    """
+    target = hardcore_league_name(primary, game)
+    if not target:
+        return ""
+    want = target.casefold()
+    rows = conn.execute("SELECT DISTINCT league FROM snapshots").fetchall()
+    for (league,) in rows:
+        if str(league).strip().casefold() == want:
+            return str(league)
+    return ""
 
 
 def pick_league(conn: sqlite3.Connection, preferred: str | None = None, game: str = "poe1") -> str:
@@ -1018,6 +1056,17 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--db", default="", help="SQLite DB 경로 (비우면 게임별 기본값)")
     parser.add_argument("--out", default="", help="출력 요약 JSON 경로 (비우면 게임별 기본값)")
     parser.add_argument("--league", default="", help="우선 선택할 리그 이름 (비우면 활성 시즌 리그)")
+    parser.add_argument(
+        "--variant",
+        choices=("primary", "hardcore"),
+        default="primary",
+        help="요약 종류: primary(기본 주 리그) 또는 hardcore(대응 하드코어 리그만 별도 집계)",
+    )
+    parser.add_argument(
+        "--skip-collect",
+        action="store_true",
+        help="이름표 로드·스냅샷 수집·오래된 행 정리를 건너뛰고 DB만 읽어 요약을 만든다",
+    )
     parser.add_argument("--backfill-hours", type=int, default=168, help="최대 역수집 시간(기본 168h)")
     parser.add_argument("--max-fetch", type=int, default=48, help="한 번 실행 시 최대 API fetch 시간 수")
     parser.add_argument("--retention-days", type=int, default=14, help="DB 보관 일수(기본 14일)")
@@ -1025,7 +1074,10 @@ def main(argv: list[str] | None = None) -> int:
         "--min-items",
         type=int,
         default=None,
-        help=f"요약 품목이 이보다 적으면 저장하지 않고 실패 종료 (PoE2 기본 {POE2_MIN_SUMMARY_ITEMS}, PoE1 기본 검사 안 함)",
+        help=(
+            f"요약 품목이 이보다 적으면 저장하지 않고 실패 종료 "
+            f"(PoE2 기본 {POE2_MIN_SUMMARY_ITEMS}, PoE1 하드코어 기본 1, PoE1 기본 검사 안 함)"
+        ),
     )
     args = parser.parse_args(argv)
 
@@ -1033,37 +1085,65 @@ def main(argv: list[str] | None = None) -> int:
     cfg = GAME_CONFIG[args.game]
     db_path = Path(args.db or cfg["default_db"])
     db_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path = Path(args.out or cfg["default_out"])
+    if args.out:
+        out_path = Path(args.out)
+    else:
+        default_out = cfg["default_out"]
+        if args.variant == "hardcore":
+            default_out = (default_out[:-5] + "_hc.json") if default_out.endswith(".json") else (default_out + "_hc.json")
+        out_path = Path(default_out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
     headers = {"User-Agent": build_user_agent()}
-    base_names = load_base_names(headers, game=args.game)
-    ko_names = load_ko_names(headers, game=args.game)
-    log.info("이름표 로드(%s): 영문 %d개, 한글 %d개", args.game, len(base_names), len(ko_names))
+    if not args.skip_collect:
+        base_names = load_base_names(headers, game=args.game)
+        ko_names = load_ko_names(headers, game=args.game)
+        log.info("이름표 로드(%s): 영문 %d개, 한글 %d개", args.game, len(base_names), len(ko_names))
 
     conn = sqlite3.connect(str(db_path))
     try:
         init_db(conn)
-        saved = collect_snapshots(
-            conn,
-            headers,
-            base_names,
-            ko_names,
-            backfill_hours=args.backfill_hours,
-            max_fetch=args.max_fetch,
-            game=args.game,
-        )
-        deleted = prune_old_data(conn, retention_days=args.retention_days)
-        league = pick_league(conn, args.league or None, game=args.game)
+        saved = 0
+        deleted = 0
+        if not args.skip_collect:
+            saved = collect_snapshots(
+                conn,
+                headers,
+                base_names,
+                ko_names,
+                backfill_hours=args.backfill_hours,
+                max_fetch=args.max_fetch,
+                game=args.game,
+            )
+            deleted = prune_old_data(conn, retention_days=args.retention_days)
+        primary = pick_league(conn, args.league or None, game=args.game)
+        if args.variant == "hardcore":
+            league = pick_hardcore_league(conn, primary, game=args.game)
+            if not league:
+                log.error(
+                    "대상 하드코어 리그 없음(%s): 주 리그 '%s'에 대응하는 하드코어 리그 자료가 DB에 없습니다 — "
+                    "소프트코어로 대체하지 않고 %s를 그대로 둡니다.",
+                    args.game, primary, out_path,
+                )
+                return 2
+        else:
+            league = primary
         summary = build_summary_poe2(conn, league) if args.game == "poe2" else build_summary(conn, league)
         log.info(
-            "수집 완료(%s): 신규 %d시간, 정리 %d행, 리그=%s, 급등=%d개, 품목=%d개",
-            args.game, saved, deleted, league, len(summary["top_spikes"]), len(summary["items"]),
+            "요약 완료(%s, variant=%s): 신규 %d시간, 정리 %d행, 주 리그=%s, 선택 리그=%s, 급등=%d개, 품목=%d개",
+            args.game, args.variant, saved, deleted, primary, league, len(summary["top_spikes"]), len(summary["items"]),
         )
     finally:
         conn.close()
 
-    min_items = args.min_items if args.min_items is not None else (POE2_MIN_SUMMARY_ITEMS if args.game == "poe2" else 0)
+    if args.min_items is not None:
+        min_items = args.min_items
+    elif args.game == "poe2":
+        min_items = POE2_MIN_SUMMARY_ITEMS
+    elif args.variant == "hardcore":
+        min_items = 1
+    else:
+        min_items = 0
     if len(summary["items"]) < min_items:
         # 비정상 요약으로 직전 정상 파일을 덮어쓰지 않는다 (워크플로가 직전 파일을 복원해 두므로 그대로 유지된다).
         log.error(
