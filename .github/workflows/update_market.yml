@@ -1,15 +1,11 @@
-# 파우스투스 화폐거래소 시계열 수집·요약 (공개 저장소 버전).
-# 원본 스크립트: Sulhwa99/poe-price-overlay(비공개) scripts/fetch_and_build.py — 이 저장소의 사본은 직접 고치지 말 것.
-# 운영·이전 절차: 원본 저장소 docs/시세-수집-운영.md
-#
-# 공개 저장소의 표준 러너는 무료·무제한이라 분(minutes) 걱정 없이 자주 돌릴 수 있다.
-# 2026-12-09 컷오버 완료: 비공개 저장소의 같은 워크플로는 수동 전용으로 바꿨다. 이 파일이 정기 수집의 유일한 실행 주체다.
-# 주의: 깃허브 schedule은 "요청"일 뿐이라 실제 간격은 5~25시간이다 (더 자주 필요하면 외부에서 workflow_dispatch 호출).
 name: Update Faustus Market History
 
+# 2026-12-09 컷오버: 정기 수집은 공개 저장소(Sulhwa99/poe-price-overlay-releases)로 옮겼다.
+# 이 비공개 저장소의 Actions 분(월 2,000분)을 아끼기 위해 예약 실행을 끄고, 비상용 수동 실행만 남긴다.
+# 수동으로 돌려도 공개 저장소 market-data는 건드리지 않는다. 절차: docs/시세-수집-운영.md
 on:
-  schedule:
-    - cron: "12 * * * *"
+  # schedule:
+  #   - cron: "12 * * * *"
   workflow_dispatch:
     inputs:
       backfill_hours:
@@ -27,33 +23,35 @@ concurrency:
 jobs:
   collect-and-publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
     steps:
       - name: Checkout source scripts
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Setup Python 3.11
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: "3.11"
 
-      - name: Restore history DBs and previous summaries from market-data branch
+      - name: Restore history DBs from market-data branch
         run: |
           mkdir -p data dist
           if git fetch origin market-data --depth=1 2>/dev/null; then
-            # DB는 gzip(.db.gz)으로 저장한다 (PoE1 약 63MB는 깃허브 파일 경고 한도 50MB를 넘는다).
-            for f in history history_poe2; do
-              git show "origin/market-data:data/$f.db.gz" 2>/dev/null | gunzip > "data/$f.db" || rm -f "data/$f.db"
-            done
-            # 이번 수집이 실패해도 직전 정상 요약이 사라지지 않게 미리 복원한다.
+            git show origin/market-data:data/history.db > data/history.db || rm -f data/history.db
+            git show origin/market-data:data/history_poe2.db > data/history_poe2.db || rm -f data/history_poe2.db
+            # PoE2 수집이 실패해도 직전 정상 요약이 사라지지 않게 미리 복원한다.
+            # (이후 단계가 새 요약을 정상적으로 만들면 덮어쓰고, 실패하면 그대로 남아 재배포된다.
+            #  클라이언트는 24시간이 지나면 이 파일을 쓰지 않고 poe.ninja로 돌아간다.)
+            git show origin/market-data:dist/market_summary_poe2.json > dist/market_summary_poe2.json || rm -f dist/market_summary_poe2.json
             # 기본·하드코어 요약 4개를 모두 복원한다(하코 빌드가 실패하면 직전 하드코어 파일이 그대로 재배포된다).
-            for f in market_summary market_summary_hc market_summary_poe2 market_summary_poe2_hc; do
-              git show "origin/market-data:dist/$f.json" > "dist/$f.json" 2>/dev/null || rm -f "dist/$f.json"
-            done
+            git show origin/market-data:dist/market_summary.json > dist/market_summary.json || rm -f dist/market_summary.json
+            git show origin/market-data:dist/market_summary_hc.json > dist/market_summary_hc.json || rm -f dist/market_summary_hc.json
+            git show origin/market-data:dist/market_summary_poe2_hc.json > dist/market_summary_poe2_hc.json || rm -f dist/market_summary_poe2_hc.json
           fi
 
       - name: Collect snapshots and build market_summary.json
         env:
+          POE_CLIENT_ID: ${{ secrets.POE_CLIENT_ID }}
+          POE_CLIENT_SECRET: ${{ secrets.POE_CLIENT_SECRET }}
           POE_USER_AGENT: ${{ secrets.POE_USER_AGENT }}
         run: |
           python scripts/fetch_and_build.py \
@@ -62,9 +60,11 @@ jobs:
             --backfill-hours "${{ inputs.backfill_hours || '168' }}"
 
       - name: Collect PoE2 snapshots and build market_summary_poe2.json
-        # PoE2 수집이 일시 실패해도(또는 품목이 너무 적어 저장을 건너뛰어도) PoE1 배포는 그대로 진행한다.
+        # PoE2 수집이 일시 실패해도 PoE1 배포는 그대로 진행한다.
         continue-on-error: true
         env:
+          POE_CLIENT_ID: ${{ secrets.POE_CLIENT_ID }}
+          POE_CLIENT_SECRET: ${{ secrets.POE_CLIENT_SECRET }}
           POE_USER_AGENT: ${{ secrets.POE_USER_AGENT }}
         run: |
           python scripts/fetch_and_build.py --game poe2 \
@@ -86,20 +86,19 @@ jobs:
           python scripts/fetch_and_build.py --game poe2 --variant hardcore --skip-collect \
             --db data/history_poe2.db --out dist/market_summary_poe2_hc.json
 
-      - name: Publish DBs (gzip) and summaries to market-data branch (single commit)
-        env:
-          PUSH_URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
+      - name: Publish history DBs & summaries to private market-data branch (single commit)
         run: |
           work=$(mktemp -d)
           cd "$work"
           git init -q
           git checkout --orphan market-data
-          git remote add origin "$PUSH_URL"
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
           mkdir -p data dist
+          cp "$GITHUB_WORKSPACE/data/history.db" data/history.db
           cp "$GITHUB_WORKSPACE/dist/market_summary.json" dist/market_summary.json
-          gzip -9 -n -c "$GITHUB_WORKSPACE/data/history.db" > data/history.db.gz
+          # 첫 실행 등으로 PoE2 파일이 없어도 PoE1 배포를 막지 않는다.
           if [ -f "$GITHUB_WORKSPACE/data/history_poe2.db" ]; then
-            gzip -9 -n -c "$GITHUB_WORKSPACE/data/history_poe2.db" > data/history_poe2.db.gz
+            cp "$GITHUB_WORKSPACE/data/history_poe2.db" data/history_poe2.db
           fi
           if [ -f "$GITHUB_WORKSPACE/dist/market_summary_poe2.json" ]; then
             cp "$GITHUB_WORKSPACE/dist/market_summary_poe2.json" dist/market_summary_poe2.json
@@ -112,7 +111,11 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data dist
+          git add data/history.db dist/market_summary.json
+          [ -f data/history_poe2.db ] && git add data/history_poe2.db || true
+          [ -f dist/market_summary_poe2.json ] && git add dist/market_summary_poe2.json || true
+          [ -f dist/market_summary_hc.json ] && git add dist/market_summary_hc.json || true
+          [ -f dist/market_summary_poe2_hc.json ] && git add dist/market_summary_poe2_hc.json || true
           git commit -q -m "chore: update market history ($(date -u +%Y-%m-%dT%H:%MZ))"
           # 이력 누적 방지: 매 실행 단일 커밋(orphan)만 force push 한다.
           git push --force origin market-data

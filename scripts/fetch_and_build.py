@@ -1,5 +1,3 @@
-# 원본: Sulhwa99/poe-price-overlay(비공개) scripts/fetch_and_build.py — 이 사본을 직접 고치지 말 것.
-# 원본을 고치면 같은 변경을 여기로 복사한다 (절차: 원본 저장소 docs/시세-수집-운영.md 5절).
 """파우스투스 화폐 거래소 시계열 수집 · SQLite 적재 · 요약 JSON 빌드 스크립트.
 
 GitHub Actions(30분~1시간 주기) 또는 로컬에서 Python 3.11 표준 라이브러리만으로 실행된다.
