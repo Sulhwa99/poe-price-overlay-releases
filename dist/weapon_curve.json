@@ -620,55 +620,55 @@
     "collected_at": "2026-12-20T01:10Z"
    },
    "edps": {
-    "d_top": 513.3,
+    "d_top": 507.4,
     "points": [
      {
       "dps_min": null,
       "total": 10000,
       "n": 10,
       "min": 0.22,
-      "median": 0.33,
-      "max": 0.5,
+      "median": 0.22,
+      "max": 0.38,
       "unknown_currency": 0,
       "sample": {
-       "base": "Greatbow",
-       "dps": 28.6,
+       "base": "Tribal Bow",
+       "dps": 2.9,
        "price": {
         "amount": 1.0,
         "currency": "aug"
        },
        "price_ex": 0.22,
        "mods": [
-        "+20% to Maximum Quality",
-        "50% reduced Projectile Range",
-        "Adds 1 to 51 Lightning Damage",
-        "+16% to Critical Damage Bonus",
-        "Gain 17 Life per enemy killed",
-        "Gain 3 Mana per enemy killed"
+        "Targets can be affected by +1 of your Poisons at the same time",
+        "20% increased Physical Damage",
+        "Adds 1 to 4 Fire Damage",
+        "+42 to Accuracy Rating",
+        "15% reduced Attribute Requirements",
+        "27% increased Critical Hit Chance"
        ]
       }
      },
      {
-      "dps_min": 154.0,
+      "dps_min": 152.2,
       "total": 10000,
       "n": 10,
-      "min": 1.04,
-      "median": 1.04,
-      "max": 1.04,
+      "min": 0.9,
+      "median": 0.9,
+      "max": 0.9,
       "unknown_currency": 0,
       "sample": {
        "base": "Artillery Bow",
-       "dps": 157.6,
+       "dps": 154.7,
        "price": {
         "amount": 1.0,
         "currency": "regal"
        },
-       "price_ex": 1.04,
+       "price_ex": 0.9,
        "mods": [
         "Bow Rain Skills fire 50% increased number of Projectiles",
-        "Adds 98 to 176 Fire Damage",
-        "283% increased Flammability Magnitude",
-        "89% increased Ignite Magnitude",
+        "Adds 81 to 188 Fire Damage",
+        "210% increased Flammability Magnitude",
+        "77% increased Ignite Magnitude",
         "30% reduced Life Recovery rate",
         "-30 Physical Damage taken from Hits",
         "Attack Hits inflict Spectral Fire for 8 seconds"
@@ -676,83 +676,79 @@
       }
      },
      {
-      "dps_min": 231.0,
+      "dps_min": 228.3,
       "total": 10000,
       "n": 10,
-      "min": 5.0,
-      "median": 13.85,
-      "max": 13.85,
+      "min": 1.0,
+      "median": 13.28,
+      "max": 13.28,
       "unknown_currency": 0,
       "sample": {
-       "base": "Obliterator Bow",
-       "dps": 252.8,
+       "base": "Gemini Bow",
+       "dps": 232.8,
        "price": {
-        "amount": 5.0,
+        "amount": 1.0,
         "currency": "exalted"
        },
-       "price_ex": 5.0,
+       "price_ex": 1.0,
        "mods": [
-        "Bow Rain Skills fire 50% increased number of Projectiles",
-        "+289 to Accuracy Rating",
-        "Adds 42 to 67 Fire Damage",
-        "Adds 9 to 206 Lightning Damage",
-        "+46 to Accuracy Rating",
-        "15% increased Light Radius",
-        "39% increased Magnitude of Damaging Ailments you inflict",
-        "14% increased Attack Speed"
+        "Bow Attacks have +50% Surpassing chance to fire an additional Projectile",
+        "Adds 26 to 34 Cold Damage",
+        "Adds 41 to 63 Fire Damage",
+        "Adds 7 to 179 Lightning Damage",
+        "Leeches 8.7% of Physical Damage as Mana",
+        "28% increased Critical Hit Chance",
+        "16% increased Attack Speed"
        ]
       }
      },
      {
-      "dps_min": 308.0,
+      "dps_min": 304.5,
       "total": 10000,
       "n": 10,
-      "min": 55.4,
-      "median": 69.25,
-      "max": 69.25,
+      "min": 26.56,
+      "median": 53.12,
+      "max": 53.12,
       "unknown_currency": 0,
       "sample": {
-       "base": "Tribal Bow",
-       "dps": 430.3,
+       "base": "Fanatic Bow",
+       "dps": 307.6,
        "price": {
-        "amount": 4.0,
+        "amount": 2.0,
         "currency": "chaos"
        },
-       "price_ex": 55.4,
+       "price_ex": 26.56,
        "mods": [
-        "Targets can be affected by +1 of your Poisons at the same time",
-        "Adds 183 to 479 Fire Damage",
-        "13% increased Attack Speed",
-        "Ignites inflicted with this Weapon Spread to other\nEnemies that stay within 2 metres for 0.5 seconds",
-        "Modifiers which make Ignite deal damage faster also affect how quickly it Spreads",
-        "Ignites you inflict deal Damage 62% faster",
-        "Avatar of Fire"
+        "Adds 1 to 465 Lightning Damage",
+        "100% of Lightning Damage Converted to Chaos Damage",
+        "10% increased Attack Speed",
+        "Chaos Damage from Hits also Contributes to Shock Chance"
        ]
       }
      },
      {
-      "dps_min": 385.0,
+      "dps_min": 380.6,
       "total": 10000,
       "n": 10,
-      "min": 55.4,
-      "median": 69.25,
-      "max": 69.25,
+      "min": 39.839999999999996,
+      "median": 53.12,
+      "max": 53.12,
       "unknown_currency": 0,
       "sample": {
        "base": "Tribal Bow",
-       "dps": 447.6,
+       "dps": 434.3,
        "price": {
-        "amount": 4.0,
+        "amount": 3.0,
         "currency": "chaos"
        },
-       "price_ex": 55.4,
+       "price_ex": 39.839999999999996,
        "mods": [
         "Targets can be affected by +1 of your Poisons at the same time",
-        "Adds 182 to 491 Fire Damage",
-        "16% increased Attack Speed",
+        "Adds 187 to 471 Fire Damage",
+        "15% increased Attack Speed",
         "Ignites inflicted with this Weapon Spread to other\nEnemies that stay within 2 metres for 0.5 seconds",
         "Modifiers which make Ignite deal damage faster also affect how quickly it Spreads",
-        "Ignites you inflict deal Damage 55% faster",
+        "Ignites you inflict deal Damage 99% faster",
         "Avatar of Fire"
        ]
       }
@@ -765,59 +761,59 @@
      "buckets": [
       {
        "dps_lo": 475,
-       "n": 78,
-       "min": 277.0,
-       "p25": 912.75,
-       "median": 1521.25,
-       "p75": 3651.0,
+       "n": 84,
+       "min": 265.6,
+       "p25": 902.25,
+       "median": 1804.5,
+       "p75": 3684.19,
        "sample": {
         "base": "Tribal Bow",
-        "dps": 494.8,
+        "dps": 499.4,
         "price": {
-         "amount": 5.0,
+         "amount": 6.0,
          "currency": "divine"
         },
-        "price_ex": 1521.25,
+        "price_ex": 1804.5,
         "mods": [
          "Targets can be affected by +1 of your Poisons at the same time",
-         "Adds 187 to 499 Fire Damage",
+         "Adds 179 to 514 Fire Damage",
          "16% increased Attack Speed",
          "Ignites inflicted with this Weapon Spread to other\nEnemies that stay within 2 metres for 0.5 seconds",
          "Modifiers which make Ignite deal damage faster also affect how quickly it Spreads",
-         "Ignites you inflict deal Damage 90% faster",
+         "Ignites you inflict deal Damage 75% faster",
          "Avatar of Fire"
         ]
        }
       },
       {
        "dps_lo": 500,
-       "n": 22,
-       "min": 1217.0,
-       "p25": 2434.0,
-       "median": 3955.25,
-       "p75": 7606.25,
+       "n": 16,
+       "min": 601.5,
+       "p25": 2030.06,
+       "median": 2857.12,
+       "p75": 6165.38,
        "sample": {
         "base": "Tribal Bow",
-        "dps": 512.7,
+        "dps": 506.2,
         "price": {
-         "amount": 12.0,
+         "amount": 9.0,
          "currency": "divine"
         },
-        "price_ex": 3651.0,
+        "price_ex": 2706.75,
         "mods": [
          "Targets can be affected by +1 of your Poisons at the same time",
-         "Adds 189 to 507 Fire Damage",
-         "18% increased Attack Speed",
+         "Adds 185 to 507 Fire Damage",
+         "17% increased Attack Speed",
          "Ignites inflicted with this Weapon Spread to other\nEnemies that stay within 2 metres for 0.5 seconds",
          "Modifiers which make Ignite deal damage faster also affect how quickly it Spreads",
-         "Ignites you inflict deal Damage 85% faster",
+         "Ignites you inflict deal Damage 97% faster",
          "Avatar of Fire"
         ]
        }
       }
      ]
     },
-    "collected_at": "2026-12-19T18:40Z"
+    "collected_at": "2026-12-20T02:42Z"
    }
   },
   "weapon.crossbow": {
@@ -4922,5 +4918,5 @@
   }
  },
  "host": "https://www.pathofexile.com",
- "updated_at": "2026-12-20T01:10Z"
+ "updated_at": "2026-12-20T02:42Z"
 }
