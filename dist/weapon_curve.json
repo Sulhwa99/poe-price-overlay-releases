@@ -686,33 +686,32 @@
   },
   "weapon.crossbow": {
    "pdps": {
-    "d_top": 1051.5,
+    "d_top": 1024.7,
     "points": [
      {
       "dps_min": null,
       "total": 10000,
       "n": 10,
-      "min": 0.16,
-      "median": 0.19,
-      "max": 0.44,
+      "min": 0.2,
+      "median": 0.2,
+      "max": 0.22,
       "unknown_currency": 0,
       "sample": {
        "base": "Trarthan Cannon",
        "dps": 148.4,
        "price": {
         "amount": 1.0,
-        "currency": "aug"
+        "currency": "transmute"
        },
-       "price_ex": 0.16,
+       "price_ex": 0.2,
        "mods": [
-        "32% increased Cooldown Recovery Rate for Grenade Skills",
-        "Cannot load or fire Ammunition",
-        "+2 to Level of all Projectile Skills"
+        "27% increased Cooldown Recovery Rate for Grenade Skills",
+        "Cannot load or fire Ammunition"
        ]
       }
      },
      {
-      "dps_min": 420.6,
+      "dps_min": 409.9,
       "total": 10000,
       "n": 10,
       "min": 1.0,
@@ -721,75 +720,73 @@
       "unknown_currency": 0,
       "sample": {
        "base": "Trarthan Cannon",
-       "dps": 433.6,
+       "dps": 434.0,
        "price": {
         "amount": 1.0,
         "currency": "exalted"
        },
        "price_ex": 1.0,
        "mods": [
-        "27% increased Cooldown Recovery Rate for Grenade Skills",
+        "28% increased Cooldown Recovery Rate for Grenade Skills",
         "Cannot load or fire Ammunition",
-        "81% increased Physical Damage",
-        "Adds 22 to 47 Physical Damage",
-        "+82 to Accuracy Rating",
-        "16% increased Attack Speed",
-        "Gain 46 Life per enemy killed",
-        "14% increased Cooldown Recovery Rate for Grenade Skills"
+        "92% increased Physical Damage",
+        "Adds 36 to 57 Physical Damage",
+        "+18 to Accuracy Rating",
+        "Leeches 7.32% of Physical Damage as Mana"
        ]
       }
      },
      {
-      "dps_min": 630.9,
-      "total": 3100,
+      "dps_min": 614.8,
+      "total": 3762,
       "n": 10,
-      "min": 25.64,
-      "median": 38.46,
-      "max": 51.28,
+      "min": 23.3,
+      "median": 34.975,
+      "max": 39.0,
       "unknown_currency": 0,
       "sample": {
        "base": "Trarthan Cannon",
-       "dps": 646.1,
+       "dps": 616.0,
        "price": {
         "amount": 2.0,
         "currency": "chaos"
        },
-       "price_ex": 25.64,
+       "price_ex": 23.3,
        "mods": [
-        "27% increased Cooldown Recovery Rate for Grenade Skills",
+        "26% increased Cooldown Recovery Rate for Grenade Skills",
         "Cannot load or fire Ammunition",
-        "337% increased Physical Damage",
+        "317% increased Physical Damage",
         "Hits with this Weapon have no Critical Damage Bonus",
-        "36% reduced Cooldown Recovery Rate",
+        "40% reduced Cooldown Recovery Rate",
         "Gain 1 Explosive Rhythm every 2 times you use a Grenade Skill\n Remove all Explosive Rhythm on reaching 10 to gain Explosive Fervour for 10 Seconds"
        ]
       }
      },
      {
-      "dps_min": 841.2,
-      "total": 44,
+      "dps_min": 819.8,
+      "total": 56,
       "n": 10,
-      "min": 9619.800000000001,
-      "median": 24049.5,
-      "max": 32066.000000000004,
+      "min": 6550.5,
+      "median": 16376.25,
+      "max": 20842.5,
       "unknown_currency": 0,
       "sample": {
        "base": "Trarthan Cannon",
-       "dps": 866.2,
+       "dps": 821.1,
        "price": {
-        "amount": 30.0,
+        "amount": 22.0,
         "currency": "divine"
        },
-       "price_ex": 9619.800000000001,
+       "price_ex": 6550.5,
        "mods": [
-        "33% increased Cooldown Recovery Rate for Grenade Skills",
+        "31% increased Cooldown Recovery Rate for Grenade Skills",
         "Cannot load or fire Ammunition",
-        "217% increased Physical Damage",
-        "+115 to Accuracy Rating",
-        "18% increased Attack Speed",
-        "Gain 70 Life per enemy killed",
-        "11% increased Cooldown Recovery Rate for Grenade Skills",
-        "Adds 24 to 48 Physical Damage"
+        "50% increased Physical Damage",
+        "+104 to Accuracy Rating",
+        "158% increased Physical Damage",
+        "Adds 47 to 61 Physical Damage",
+        "Leeches 9.19% of Physical Damage as Life",
+        "35% increased Magnitude of Damaging Ailments you inflict"
        ]
       }
      }
@@ -801,115 +798,117 @@
      "buckets": [
       {
        "dps_lo": 775,
-       "n": 41,
-       "min": 961.98,
-       "p25": 2244.62,
-       "median": 5771.88,
-       "p75": 9619.8,
+       "n": 31,
+       "min": 893.25,
+       "p25": 3870.75,
+       "median": 5955.0,
+       "p75": 11910.0,
        "sample": {
         "base": "Trarthan Cannon",
-        "dps": 788.2,
+        "dps": 798.0,
         "price": {
-         "amount": 18.0,
+         "amount": 20.0,
          "currency": "divine"
         },
-        "price_ex": 5771.88,
+        "price_ex": 5955.0,
         "mods": [
-         "34% increased Cooldown Recovery Rate for Grenade Skills",
+         "31% increased Cooldown Recovery Rate for Grenade Skills",
          "Cannot load or fire Ammunition",
-         "397% increased Physical Damage",
+         "400% increased Physical Damage",
          "Hits with this Weapon have no Critical Damage Bonus",
-         "20% reduced Cooldown Recovery Rate",
-         "Gain 1 Explosive Rhythm every 1 time you use a Grenade Skill\nRemove all Explosive Rhythm on reaching 10 to gain Explosive Fervour for 10 Seconds"
+         "34% reduced Cooldown Recovery Rate",
+         "Gain 1 Explosive Rhythm every 2 times you use a Grenade Skill\n Remove all Explosive Rhythm on reaching 10 to gain Explosive Fervour for 10 Seconds"
         ]
        }
       },
       {
        "dps_lo": 800,
-       "n": 18,
-       "min": 8016.5,
-       "p25": 16033.0,
-       "median": 25813.13,
-       "p75": 46495.7,
+       "n": 17,
+       "min": 6550.5,
+       "p25": 14887.5,
+       "median": 23820.0,
+       "p75": 50617.5,
        "sample": {
-        "base": "Trarthan Cannon",
-        "dps": 819.1,
+        "base": "Siege Crossbow",
+        "dps": 809.9,
         "price": {
-         "amount": 76.0,
+         "amount": 80.0,
          "currency": "divine"
         },
-        "price_ex": 24370.160000000003,
+        "price_ex": 23820.0,
         "mods": [
-         "30% increased Cooldown Recovery Rate for Grenade Skills",
-         "Cannot load or fire Ammunition",
-         "191% increased Physical Damage",
-         "Adds 26 to 54 Physical Damage",
-         "+105 to Accuracy Rating",
-         "16% increased Attack Speed",
-         "Grants 4 Life per Enemy Hit",
-         "+3 to Level of all Projectile Skills"
+         "Grenade Skills Fire an additional Projectile",
+         "71% increased Physical Damage",
+         "Adds 49 to 69 Physical Damage",
+         "+159 to Accuracy Rating",
+         "25% reduced Attribute Requirements",
+         "44% increased Critical Hit Chance",
+         "133% increased Physical Damage",
+         "+3 to Level of all Attack Skills"
         ]
        }
       },
       {
        "dps_lo": 825,
-       "n": 9,
-       "min": 8016.5,
-       "p25": 19239.6,
-       "median": 27256.1,
-       "p75": 35272.6,
+       "n": 11,
+       "min": 7443.75,
+       "p25": 19353.75,
+       "median": 23820.0,
+       "p75": 44662.5,
        "sample": {
         "base": "Gemini Crossbow",
-        "dps": 838.1,
+        "dps": 838.9,
         "price": {
-         "amount": 85.0,
+         "amount": 80.0,
          "currency": "divine"
         },
-        "price_ex": 27256.100000000002,
+        "price_ex": 23820.0,
         "mods": [
          "Rain Skills fire an additional Projectile",
-         "159% increased Physical Damage",
-         "Adds 2 to 140 Lightning Damage",
-         "+2 to Level of all Projectile Skills",
-         "26% increased Magnitude of Damaging Ailments you inflict",
-         "Adds 41 to 76 Physical Damage",
-         "14% increased Attack Speed"
+         "67% increased Physical Damage",
+         "+169 to Accuracy Rating",
+         "56% increased Critical Hit Chance",
+         "154% increased Physical Damage",
+         "Adds 22 to 45 Physical Damage",
+         "17% increased Attack Speed",
+         "+3 to Level of all Attack Skills"
         ]
        }
       },
       {
        "dps_lo": 850,
-       "n": 7,
-       "min": 9619.8,
-       "p25": 29500.72,
-       "median": 40082.5,
-       "p75": 56115.5,
+       "n": 10,
+       "min": 8932.5,
+       "p25": 21959.06,
+       "median": 32008.12,
+       "p75": 48384.38,
        "sample": {
-        "base": "Siege Crossbow",
-        "dps": 854.7,
+        "base": "Trarthan Cannon",
+        "dps": 873.7,
         "price": {
-         "amount": 125.0,
+         "amount": 90.0,
          "currency": "divine"
         },
-        "price_ex": 40082.5,
+        "price_ex": 26797.5,
         "mods": [
-         "Grenade Skills Fire an additional Projectile",
-         "219% increased Physical Damage",
-         "+111 to Accuracy Rating",
-         "19% increased Attack Speed",
-         "Leeches 7.05% of Physical Damage as Life",
-         "+22 to Strength",
-         "Adds 26 to 53 Physical Damage"
+         "34% increased Cooldown Recovery Rate for Grenade Skills",
+         "Cannot load or fire Ammunition",
+         "57% increased Physical Damage",
+         "+147 to Accuracy Rating",
+         "25% reduced Attribute Requirements",
+         "169% increased Physical Damage",
+         "18% increased Attack Speed",
+         "+5 to Level of all Projectile Skills"
         ]
        }
       },
       {
        "dps_lo": 875,
-       "n": 1,
-       "min": 19239.6,
-       "p25": 19239.6,
-       "median": 19239.6,
-       "p75": 19239.6,
+       "n": 2,
+       "min": 17865.0,
+       "p25": 41685.0,
+       "median": 65505.0,
+       "p75": 89325.0,
        "sample": {
         "base": "Desolate Crossbow",
         "dps": 890.5,
@@ -917,7 +916,7 @@
          "amount": 60.0,
          "currency": "divine"
         },
-        "price_ex": 19239.600000000002,
+        "price_ex": 17865.0,
         "mods": [
          "25% increased Cooldown Recovery Rate",
          "168% increased Physical Damage",
@@ -932,45 +931,45 @@
       },
       {
        "dps_lo": 900,
-       "n": 6,
-       "min": 22446.2,
-       "p25": 40082.5,
-       "median": 75194.77,
-       "p75": 105737.64,
+       "n": 10,
+       "min": 20842.5,
+       "p25": 39451.88,
+       "median": 70120.12,
+       "p75": 111656.25,
        "sample": {
         "base": "Elegant Crossbow",
-        "dps": 918.0,
+        "dps": 908.0,
         "price": {
-         "amount": 200.0,
+         "amount": 196.0,
          "currency": "divine"
         },
-        "price_ex": 64132.00000000001,
+        "price_ex": 58359.0,
         "mods": [
          "Bolts Pierce 1 additional target",
-         "24% chance to double Projectiles of Merging Skills",
-         "224% increased Physical Damage",
-         "Adds 45 to 76 Physical Damage",
-         "+158 to Accuracy Rating",
-         "7% increased Attack Speed",
+         "175% increased Physical Damage",
+         "Adds 47 to 85 Physical Damage",
+         "+80 to Accuracy Rating",
+         "Loads an additional bolt",
+         "14% increased Attack Speed",
          "+3 to Level of all Attack Skills"
         ]
        }
       },
       {
        "dps_lo": 925,
-       "n": 2,
-       "min": 31424.68,
-       "p25": 47618.01,
-       "median": 63811.34,
-       "p75": 80004.67,
+       "n": 4,
+       "min": 19056.0,
+       "p25": 24415.5,
+       "median": 30966.0,
+       "p75": 47640.0,
        "sample": {
         "base": "Siege Crossbow",
         "dps": 927.9,
         "price": {
-         "amount": 98.0,
+         "amount": 88.0,
          "currency": "divine"
         },
-        "price_ex": 31424.680000000004,
+        "price_ex": 26202.0,
         "mods": [
          "Grenade Skills Fire an additional Projectile",
          "Gain 48 Life per enemy killed",
@@ -984,11 +983,11 @@
       },
       {
        "dps_lo": 950,
-       "n": 3,
-       "min": 44892.4,
-       "p25": 46495.7,
-       "median": 48099.0,
-       "p75": 84974.9,
+       "n": 4,
+       "min": 41685.0,
+       "p25": 43918.12,
+       "median": 78903.75,
+       "p75": 133838.62,
        "sample": {
         "base": "Desolate Crossbow",
         "dps": 960.2,
@@ -996,7 +995,7 @@
          "amount": 150.0,
          "currency": "divine"
         },
-        "price_ex": 48099.00000000001,
+        "price_ex": 44662.5,
         "mods": [
          "22% increased Cooldown Recovery Rate",
          "154% increased Physical Damage",
@@ -1011,19 +1010,19 @@
       },
       {
        "dps_lo": 975,
-       "n": 4,
-       "min": 64132.0,
-       "p25": 136280.5,
-       "median": 169789.47,
-       "p75": 410895.47,
+       "n": 3,
+       "min": 89325.0,
+       "p25": 116122.5,
+       "median": 142920.0,
+       "p75": 638311.43,
        "sample": {
         "base": "Siege Crossbow",
         "dps": 999.9,
         "price": {
-         "amount": 500.0,
+         "amount": 480.0,
          "currency": "divine"
         },
-        "price_ex": 160330.0,
+        "price_ex": 142920.0,
         "mods": [
          "Grenade Skills Fire an additional Projectile",
          "Grenade Skills have +1 Cooldown Use",
@@ -1038,10 +1037,10 @@
       {
        "dps_lo": 1000,
        "n": 3,
-       "min": 96198.0,
-       "p25": 126660.7,
-       "median": 157123.4,
-       "p75": 174759.7,
+       "min": 89325.0,
+       "p25": 117611.25,
+       "median": 145897.5,
+       "p75": 192048.75,
        "sample": {
         "base": "Siege Crossbow",
         "dps": 1007.1,
@@ -1049,7 +1048,7 @@
          "amount": 490.0,
          "currency": "divine"
         },
-        "price_ex": 157123.40000000002,
+        "price_ex": 145897.5,
         "mods": [
          "Grenade Skills Fire an additional Projectile",
          "58% increased Physical Damage",
@@ -1065,37 +1064,37 @@
       {
        "dps_lo": 1025,
        "n": 1,
-       "min": 17636.3,
-       "p25": 17636.3,
-       "median": 17636.3,
-       "p75": 17636.3,
+       "min": 108678.75,
+       "p25": 108678.75,
+       "median": 108678.75,
+       "p75": 108678.75,
        "sample": {
-        "base": "Trarthan Cannon",
-        "dps": 1039.1,
+        "base": "Gemini Crossbow",
+        "dps": 1038.5,
         "price": {
-         "amount": 55.0,
+         "amount": 365.0,
          "currency": "divine"
         },
-        "price_ex": 17636.300000000003,
+        "price_ex": 108678.75,
         "mods": [
-         "29% increased Cooldown Recovery Rate for Grenade Skills",
-         "Cannot load or fire Ammunition",
-         "Gain 59 Life per enemy killed",
-         "45% increased Physical Damage",
-         "Adds 51 to 82 Physical Damage",
-         "+107 to Accuracy Rating",
-         "33% increased Cooldown Recovery Rate for Grenade Skills",
-         "163% increased Physical Damage"
+         "Rain Skills fire an additional Projectile",
+         "167% increased Physical Damage",
+         "Adds 42 to 85 Physical Damage",
+         "Loads 2 additional bolts",
+         "Leeches 8.42% of Physical Damage as Mana",
+         "55% increased Physical Damage",
+         "+131 to Accuracy Rating",
+         "+3 to Level of all Attack Skills"
         ]
        }
       },
       {
        "dps_lo": 1050,
-       "n": 1,
-       "min": 157123.4,
-       "p25": 157123.4,
-       "median": 157123.4,
-       "p75": 157123.4,
+       "n": 2,
+       "min": 99746.25,
+       "p25": 111284.06,
+       "median": 122821.88,
+       "p75": 134359.69,
        "sample": {
         "base": "Desolate Crossbow",
         "dps": 1063.8,
@@ -1103,7 +1102,7 @@
          "amount": 490.0,
          "currency": "divine"
         },
-        "price_ex": 157123.40000000002,
+        "price_ex": 145897.5,
         "mods": [
          "25% increased Cooldown Recovery Rate",
          "The final bolt of Crossbow Attacks inflicts Bleeding on Hit",
@@ -1118,11 +1117,11 @@
       },
       {
        "dps_lo": 1075,
-       "n": 2,
-       "min": 112231.0,
-       "p25": 132272.25,
-       "median": 152313.5,
-       "p75": 172354.75,
+       "n": 1,
+       "min": 104212.5,
+       "p25": 104212.5,
+       "median": 104212.5,
+       "p75": 104212.5,
        "sample": {
         "base": "Siege Crossbow",
         "dps": 1084.1,
@@ -1130,7 +1129,7 @@
          "amount": 350.0,
          "currency": "divine"
         },
-        "price_ex": 112231.00000000001,
+        "price_ex": 104212.5,
         "mods": [
          "Grenade Skills Fire an additional Projectile",
          "179% increased Physical Damage",
@@ -1146,18 +1145,18 @@
       {
        "dps_lo": 1125,
        "n": 1,
-       "min": 124416.08,
-       "p25": 124416.08,
-       "median": 124416.08,
-       "p75": 124416.08,
+       "min": 92600.25,
+       "p25": 92600.25,
+       "median": 92600.25,
+       "p75": 92600.25,
        "sample": {
         "base": "Siege Crossbow",
         "dps": 1139.6,
         "price": {
-         "amount": 388.0,
+         "amount": 311.0,
          "currency": "divine"
         },
-        "price_ex": 124416.08000000002,
+        "price_ex": 92600.25,
         "mods": [
          "Grenade Skills Fire an additional Projectile",
          "157% increased Physical Damage",
@@ -1169,37 +1168,10 @@
          "+161 to Accuracy Rating"
         ]
        }
-      },
-      {
-       "dps_lo": 1300,
-       "n": 1,
-       "min": 552917.52,
-       "p25": 552917.52,
-       "median": 552917.52,
-       "p75": 552917.52,
-       "sample": {
-        "base": "Siege Crossbow",
-        "dps": 1300.5,
-        "price": {
-         "amount": 1.0,
-         "currency": "mirror"
-        },
-        "price_ex": 552917.52,
-        "mods": [
-         "Grenade Skills Fire an additional Projectile",
-         "169% increased Physical Damage",
-         "Adds 48 to 85 Physical Damage",
-         "16% increased Attack Speed",
-         "+5 to Level of all Projectile Skills",
-         "77% increased Physical Damage",
-         "+177 to Accuracy Rating",
-         "17% increased Physical Damage"
-        ]
-       }
       }
      ]
     },
-    "collected_at": "2026-12-21T03:42Z"
+    "collected_at": "2026-12-21T12:42Z"
    },
    "edps": {
     "d_top": 689.2,
@@ -4669,5 +4641,5 @@
   }
  },
  "host": "https://www.pathofexile.com",
- "updated_at": "2026-12-21T11:42Z"
+ "updated_at": "2026-12-21T12:42Z"
 }
