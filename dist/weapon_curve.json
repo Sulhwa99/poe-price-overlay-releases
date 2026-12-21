@@ -4,136 +4,137 @@
  "weapons": {
   "weapon.bow": {
    "pdps": {
-    "d_top": 679.4,
+    "d_top": 708.7,
     "points": [
      {
       "dps_min": null,
       "total": 10000,
       "n": 10,
-      "min": 0.19,
-      "median": 0.19,
-      "max": 0.38,
+      "min": 0.22,
+      "median": 0.22,
+      "max": 0.23,
       "unknown_currency": 0,
       "sample": {
-       "base": "Ironwood Shortbow",
-       "dps": 87.5,
+       "base": "Double Limb Bow",
+       "dps": 63.2,
        "price": {
         "amount": 1.0,
         "currency": "aug"
        },
-       "price_ex": 0.19,
+       "price_ex": 0.22,
        "mods": [
-        "Adds 9 to 16 Fire Damage",
-        "Adds 1 to 72 Lightning Damage",
-        "Gain 60 Life per enemy killed",
-        "12% increased Critical Hit Chance"
+        "Repeatable Attacks have 20% chance to Repeat an additional time",
+        "Adds 1 to 6 Lightning Damage",
+        "30% reduced Attribute Requirements",
+        "+12 to Dexterity",
+        "Bow Attacks have +47% Surpassing chance to fire an additional Projectile"
        ]
       }
      },
      {
-      "dps_min": 203.8,
+      "dps_min": 212.6,
       "total": 10000,
       "n": 10,
       "min": 1.0,
       "median": 1.0,
-      "max": 1.52,
+      "max": 1.17,
       "unknown_currency": 0,
       "sample": {
-       "base": "Warbow",
-       "dps": 218.7,
+       "base": "Cavalry Bow",
+       "dps": 243.6,
        "price": {
         "amount": 1.0,
         "currency": "exalted"
        },
        "price_ex": 1.0,
        "mods": [
-        "+20% to Maximum Quality",
-        "50% reduced Projectile Range",
-        "52% increased Physical Damage",
-        "Adds 21 to 42 Physical Damage",
-        "+105 to Accuracy Rating",
-        "17% increased Attack Speed",
-        "+8 to Dexterity",
-        "43% increased Critical Hit Chance"
+        "105% increased Physical Damage",
+        "Adds 12 to 22 Physical Damage",
+        "+17% to Critical Damage Bonus",
+        "35% reduced Attribute Requirements",
+        "Gain 84 Life per enemy killed"
        ]
       }
      },
      {
-      "dps_min": 305.7,
+      "dps_min": 318.9,
       "total": 10000,
       "n": 10,
-      "min": 13.29,
-      "median": 13.29,
-      "max": 26.58,
+      "min": 11.87,
+      "median": 11.87,
+      "max": 11.87,
       "unknown_currency": 0,
       "sample": {
-       "base": "Guardian Bow",
-       "dps": 307.6,
+       "base": "Obliterator Bow",
+       "dps": 338.7,
        "price": {
         "amount": 1.0,
         "currency": "chaos"
        },
-       "price_ex": 13.29,
+       "price_ex": 11.87,
        "mods": [
-        "Projectile Attacks have 27% chance to Chain",
-        "146% increased Physical Damage",
-        "Adds 15 to 25 Physical Damage",
-        "+18 to Dexterity",
-        "Gain 63 Life per enemy killed"
+        "Bow Rain Skills fire 50% increased number of Projectiles",
+        "112% increased Physical Damage",
+        "+131 to Accuracy Rating",
+        "Leeches 9.65% of Physical Damage as Life",
+        "Gain 9 Life per enemy killed",
+        "Leeches 6.2% of Physical Damage as Mana",
+        "Adds 22 to 36 Physical Damage"
        ]
       }
      },
      {
-      "dps_min": 407.7,
-      "total": 3927,
+      "dps_min": 425.2,
+      "total": 3275,
       "n": 10,
-      "min": 93.03,
-      "median": 438.56999999999994,
-      "max": 531.5999999999999,
+      "min": 415.45,
+      "median": 504.47499999999997,
+      "max": 589.7,
       "unknown_currency": 0,
       "sample": {
        "base": "Warmonger Bow",
-       "dps": 415.4,
+       "dps": 427.4,
        "price": {
-        "amount": 7.0,
+        "amount": 35.0,
         "currency": "chaos"
        },
-       "price_ex": 93.03,
+       "price_ex": 415.45,
        "mods": [
-        "Gain 44 Life per enemy killed",
-        "142% increased Physical Damage",
-        "+146 to Accuracy Rating",
-        "15% increased Attack Speed",
-        "Grants 5 Life per Enemy Hit",
-        "Adds 17 to 36 Physical Damage"
+        "42% increased Physical Damage",
+        "Adds 27 to 56 Physical Damage",
+        "+92 to Accuracy Rating",
+        "+32 to Dexterity",
+        "Gain 57 Life per enemy killed",
+        "52% increased Physical Damage",
+        "16% increased Attack Speed"
        ]
       }
      },
      {
-      "dps_min": 509.6,
-      "total": 923,
+      "dps_min": 531.5,
+      "total": 728,
       "n": 10,
-      "min": 3949.56,
-      "median": 4936.95,
-      "max": 4936.95,
+      "min": 3538.2000000000003,
+      "median": 5749.575000000001,
+      "max": 5897.0,
       "unknown_currency": 0,
       "sample": {
-       "base": "Obliterator Bow",
-       "dps": 515.7,
+       "base": "Warbow",
+       "dps": 533.8,
        "price": {
         "amount": 12.0,
         "currency": "divine"
        },
-       "price_ex": 3949.56,
+       "price_ex": 3538.2000000000003,
        "mods": [
-        "Bow Rain Skills fire 50% increased number of Projectiles",
-        "Grants 5 Life per Enemy Hit",
-        "181% increased Physical Damage",
-        "+92 to Accuracy Rating",
-        "Gain 31 Mana per enemy killed",
-        "17% increased Attack Speed",
-        "Companions have 12% increased Attack Speed",
-        "Adds 21 to 40 Physical Damage"
+        "+20% to Maximum Quality",
+        "50% reduced Projectile Range",
+        "35% reduced Attribute Requirements",
+        "Gain 48 Life per enemy killed",
+        "179% increased Physical Damage",
+        "+83 to Accuracy Rating",
+        "16% increased Attack Speed",
+        "Companions have 12% increased Attack Speed"
        ]
       }
      }
@@ -144,258 +145,231 @@
      "unknown_currency": 0,
      "buckets": [
       {
-       "dps_lo": 450,
-       "n": 2,
-       "min": 5595.21,
-       "p25": 7487.71,
-       "median": 9380.2,
-       "p75": 11272.7,
-       "sample": {
-        "base": "Guardian Bow",
-        "dps": 474.1,
-        "price": {
-         "amount": 17.0,
-         "currency": "divine"
-        },
-        "price_ex": 5595.21,
-        "mods": [
-         "Projectile Attacks have 26% chance to Chain",
-         "30% reduced Attribute Requirements",
-         "158% increased Physical Damage",
-         "Adds 4 to 89 Lightning Damage",
-         "16% increased Attack Speed",
-         "Companions have 14% increased Attack Speed",
-         "Adds 19 to 42 Physical Damage",
-         "+2 to Level of all Attack Skills"
-        ]
-       }
-      },
-      {
        "dps_lo": 475,
-       "n": 48,
-       "min": 2633.04,
-       "p25": 6582.6,
-       "median": 9873.9,
-       "p75": 17279.33,
+       "n": 15,
+       "min": 2653.65,
+       "p25": 6339.28,
+       "median": 10319.75,
+       "p75": 17691.0,
        "sample": {
         "base": "Warmonger Bow",
-        "dps": 487.2,
+        "dps": 499.2,
         "price": {
-         "amount": 30.0,
+         "amount": 35.0,
          "currency": "divine"
         },
-        "price_ex": 9873.9,
+        "price_ex": 10319.75,
         "mods": [
-         "155% increased Physical Damage",
-         "Adds 30 to 50 Fire Damage",
-         "+31 to Dexterity",
-         "54% increased Critical Hit Chance",
-         "17% increased Attack Speed",
-         "Companions have 18% increased Attack Speed",
-         "Adds 22 to 36 Physical Damage"
+         "Grants 5 Life per Enemy Hit",
+         "161% increased Physical Damage",
+         "Gain 77 Life per enemy killed",
+         "Gain 42 Mana per enemy killed",
+         "53% increased Physical Damage",
+         "+116 to Accuracy Rating",
+         "Adds 24 to 34 Physical Damage"
         ]
        }
       },
       {
        "dps_lo": 500,
-       "n": 23,
-       "min": 6582.6,
-       "p25": 9051.08,
-       "median": 11519.55,
-       "p75": 21393.45,
+       "n": 34,
+       "min": 5897.0,
+       "p25": 7739.81,
+       "median": 10319.75,
+       "p75": 18280.7,
        "sample": {
         "base": "Warmonger Bow",
-        "dps": 513.6,
+        "dps": 522.6,
         "price": {
          "amount": 35.0,
          "currency": "divine"
         },
-        "price_ex": 11519.55,
+        "price_ex": 10319.75,
         "mods": [
-         "Leeches 7.66% of Physical Damage as Mana",
-         "14% reduced Movement Speed Penalty from using Skills while moving",
-         "167% increased Physical Damage",
-         "64% increased Physical Damage",
-         "+144 to Accuracy Rating",
-         "Adds 22 to 41 Physical Damage",
+         "Gain 73 Life per enemy killed",
+         "208% increased Physical Damage",
+         "+92 to Accuracy Rating",
+         "18% increased Attack Speed",
+         "Companions have 16% increased Attack Speed",
+         "Adds 19 to 28 Physical Damage",
          "+2 to Level of all Attack Skills"
         ]
        }
       },
       {
        "dps_lo": 525,
-       "n": 8,
-       "min": 6582.6,
-       "p25": 17690.74,
-       "median": 29457.14,
-       "p75": 64509.48,
+       "n": 20,
+       "min": 5897.0,
+       "p25": 14668.79,
+       "median": 19902.38,
+       "p75": 30222.12,
        "sample": {
         "base": "Obliterator Bow",
-        "dps": 541.6,
+        "dps": 533.3,
         "price": {
-         "amount": 99.0,
+         "amount": 75.0,
          "currency": "divine"
         },
-        "price_ex": 32583.87,
+        "price_ex": 22113.75,
         "mods": [
          "Bow Rain Skills fire 50% increased number of Projectiles",
-         "Adds 37 to 58 Physical Damage",
-         "136% increased Physical Damage",
-         "Gain 59 Life per enemy killed",
-         "Leeches 8.84% of Physical Damage as Mana",
-         "58% increased Physical Damage",
-         "+128 to Accuracy Rating",
-         "+2 to Level of all Attack Skills"
+         "163% increased Physical Damage",
+         "Adds 34 to 53 Cold Damage",
+         "+31 to Dexterity",
+         "65% increased Critical Hit Chance",
+         "16% increased Attack Speed",
+         "Companions have 13% increased Attack Speed",
+         "Adds 22 to 40 Physical Damage"
         ]
        }
       },
       {
        "dps_lo": 550,
-       "n": 8,
-       "min": 11519.55,
-       "p25": 16374.22,
-       "median": 19089.54,
-       "p75": 26412.68,
+       "n": 7,
+       "min": 7960.95,
+       "p25": 16069.33,
+       "median": 29485.0,
+       "p75": 69289.75,
        "sample": {
-        "base": "Cavalry Bow",
-        "dps": 552.5,
+        "base": "Obliterator Bow",
+        "dps": 567.5,
         "price": {
-         "amount": 60.0,
+         "amount": 100.0,
          "currency": "divine"
         },
-        "price_ex": 19747.8,
+        "price_ex": 29485.000000000004,
         "mods": [
-         "204% increased Physical Damage",
-         "+95 to Accuracy Rating",
-         "Leeches 9.03% of Physical Damage as Life",
-         "Gain 35 Life per enemy killed",
-         "16% increased Attack Speed",
-         "Companions have 16% increased Attack Speed",
-         "Adds 17 to 37 Physical Damage"
+         "Bow Rain Skills fire 50% increased number of Projectiles",
+         "77% increased Physical Damage",
+         "+200 to Accuracy Rating",
+         "167% increased Physical Damage",
+         "Leeches 9.72% of Physical Damage as Life",
+         "Leeches 7.38% of Physical Damage as Mana",
+         "Adds 21 to 53 Physical Damage",
+         "+2 to Level of all Attack Skills"
         ]
        }
       },
       {
        "dps_lo": 575,
-       "n": 2,
-       "min": 23039.1,
-       "p25": 26741.81,
-       "median": 30444.52,
-       "p75": 34147.24,
+       "n": 12,
+       "min": 11499.15,
+       "p25": 20639.5,
+       "median": 27568.48,
+       "p75": 69289.75,
        "sample": {
         "base": "Warmonger Bow",
-        "dps": 592.7,
+        "dps": 599.9,
         "price": {
-         "amount": 70.0,
+         "amount": 100.0,
          "currency": "divine"
         },
-        "price_ex": 23039.1,
+        "price_ex": 29485.000000000004,
         "mods": [
-         "11% reduced Movement Speed Penalty from using Skills while moving",
-         "64% increased Physical Damage",
-         "Adds 31 to 42 Physical Damage",
-         "+135 to Accuracy Rating",
-         "56% increased Critical Hit Chance",
-         "136% increased Physical Damage",
-         "15% increased Attack Speed"
+         "Grants 4 Life per Enemy Hit",
+         "177% increased Physical Damage",
+         "19% increased Attack Speed",
+         "Gain 26 Mana per enemy killed",
+         "49% increased Physical Damage",
+         "+118 to Accuracy Rating",
+         "Adds 23 to 28 Physical Damage"
         ]
        }
       },
       {
        "dps_lo": 600,
-       "n": 1,
-       "min": 27976.05,
-       "p25": 27976.05,
-       "median": 27976.05,
-       "p75": 27976.05,
+       "n": 2,
+       "min": 20639.5,
+       "p25": 21376.62,
+       "median": 22113.75,
+       "p75": 22850.88,
        "sample": {
-        "base": "Warbow",
-        "dps": 601.6,
+        "base": "Warmonger Bow",
+        "dps": 604.2,
         "price": {
-         "amount": 85.0,
+         "amount": 70.0,
          "currency": "divine"
         },
-        "price_ex": 27976.05,
+        "price_ex": 20639.5,
         "mods": [
-         "+20% to Maximum Quality",
-         "50% reduced Projectile Range",
-         "Grants 5 Life per Enemy Hit",
-         "48% increased Critical Hit Chance",
-         "46% increased Physical Damage",
-         "Adds 28 to 48 Physical Damage",
-         "+106 to Accuracy Rating",
-         "142% increased Physical Damage"
-        ]
-       }
-      },
-      {
-       "dps_lo": 625,
-       "n": 1,
-       "min": 49369.5,
-       "p25": 49369.5,
-       "median": 49369.5,
-       "p75": 49369.5,
-       "sample": {
-        "base": "Warbow",
-        "dps": 626.3,
-        "price": {
-         "amount": 150.0,
-         "currency": "divine"
-        },
-        "price_ex": 49369.5,
-        "mods": [
-         "+20% to Maximum Quality",
-         "50% reduced Projectile Range",
-         "14% reduced Movement Speed Penalty from using Skills while moving",
-         "175% increased Physical Damage",
+         "25% reduced Attribute Requirements",
+         "190% increased Physical Damage",
+         "Adds 28 to 51 Physical Damage",
+         "+101 to Accuracy Rating",
          "17% increased Attack Speed",
-         "Gain 54 Life per enemy killed",
-         "50% increased Physical Damage",
-         "+115 to Accuracy Rating"
-        ]
-       }
-      },
-      {
-       "dps_lo": 650,
-       "n": 1,
-       "min": 42786.9,
-       "p25": 42786.9,
-       "median": 42786.9,
-       "p75": 42786.9,
-       "sample": {
-        "base": "Fanatic Bow",
-        "dps": 657.5,
-        "price": {
-         "amount": 130.0,
-         "currency": "divine"
-        },
-        "price_ex": 42786.9,
-        "mods": [
-         "Adds 37 to 63 Physical Damage",
-         "184% increased Physical Damage",
-         "+150 to Accuracy Rating",
-         "15% increased Light Radius",
-         "18% increased Attack Speed",
          "Companions have 14% increased Attack Speed",
          "+2 to Level of all Attack Skills"
         ]
        }
       },
       {
-       "dps_lo": 675,
+       "dps_lo": 625,
        "n": 2,
-       "min": 219200.58,
-       "p25": 230226.43,
-       "median": 241252.29,
-       "p75": 252278.14,
+       "min": 20049.8,
+       "p25": 26094.23,
+       "median": 32138.65,
+       "p75": 38183.07,
+       "sample": {
+        "base": "Guardian Bow",
+        "dps": 628.3,
+        "price": {
+         "amount": 68.0,
+         "currency": "divine"
+        },
+        "price_ex": 20049.800000000003,
+        "mods": [
+         "Projectile Attacks have 26% chance to Chain",
+         "Gain 60 Life per enemy killed",
+         "192% increased Physical Damage",
+         "Adds 39 to 62 Physical Damage",
+         "+140 to Accuracy Rating",
+         "9% increased Cost Efficiency of Attacks",
+         "15% increased Attack Speed"
+        ]
+       }
+      },
+      {
+       "dps_lo": 650,
+       "n": 2,
+       "min": 55431.8,
+       "p25": 65898.98,
+       "median": 76366.15,
+       "p75": 86833.33,
+       "sample": {
+        "base": "Warmonger Bow",
+        "dps": 658.9,
+        "price": {
+         "amount": 188.0,
+         "currency": "divine"
+        },
+        "price_ex": 55431.8,
+        "mods": [
+         "46% increased Physical Damage",
+         "+118 to Accuracy Rating",
+         "Always Poison on Hit with Attacks",
+         "Gain 48 Life per enemy killed",
+         "145% increased Physical Damage",
+         "Adds 39 to 63 Physical Damage",
+         "Bow Attacks have +144% Surpassing chance to fire an additional Projectile",
+         "16% increased Attack Speed"
+        ]
+       }
+      },
+      {
+       "dps_lo": 675,
+       "n": 1,
+       "min": 176910.0,
+       "p25": 176910.0,
+       "median": 176910.0,
+       "p75": 176910.0,
        "sample": {
         "base": "Warmonger Bow",
         "dps": 681.6,
         "price": {
-         "amount": 800.0,
+         "amount": 600.0,
          "currency": "divine"
         },
-        "price_ex": 263304.0,
+        "price_ex": 176910.0,
         "mods": [
          "178% increased Physical Damage",
          "Adds 35 to 61 Physical Damage",
@@ -410,10 +384,10 @@
       {
        "dps_lo": 725,
        "n": 1,
-       "min": 246518.37,
-       "p25": 246518.37,
-       "median": 246518.37,
-       "p75": 246518.37,
+       "min": 220842.65,
+       "p25": 220842.65,
+       "median": 220842.65,
+       "p75": 220842.65,
        "sample": {
         "base": "Warmonger Bow",
         "dps": 735.7,
@@ -421,7 +395,7 @@
          "amount": 749.0,
          "currency": "divine"
         },
-        "price_ex": 246518.37,
+        "price_ex": 220842.65000000002,
         "mods": [
          "Bow Attacks have +200% Surpassing chance to fire an additional Projectile",
          "220% increased Physical Damage",
@@ -433,65 +407,63 @@
        }
       },
       {
-       "dps_lo": 850,
+       "dps_lo": 800,
        "n": 1,
-       "min": 230391.0,
-       "p25": 230391.0,
-       "median": 230391.0,
-       "p75": 230391.0,
+       "min": 132682.5,
+       "p25": 132682.5,
+       "median": 132682.5,
+       "p75": 132682.5,
        "sample": {
-        "base": "Obliterator Bow",
-        "dps": 855.7,
+        "base": "Warmonger Bow",
+        "dps": 818.0,
         "price": {
-         "amount": 700.0,
+         "amount": 450.0,
          "currency": "divine"
         },
-        "price_ex": 230391.0,
+        "price_ex": 132682.5,
         "mods": [
-         "Bow Rain Skills fire 50% increased number of Projectiles",
-         "174% increased Physical Damage",
-         "70% increased Physical Damage",
-         "+158 to Accuracy Rating",
-         "62% increased Critical Hit Chance",
-         "Bow Attacks have +196% Surpassing chance to fire an additional Projectile",
-         "Adds 29 to 47 Physical Damage",
+         "179% increased Physical Damage",
+         "72% increased Physical Damage",
+         "+164 to Accuracy Rating",
+         "19% increased Attack Speed",
+         "35% reduced Attribute Requirements",
+         "Adds 31 to 65 Physical Damage",
          "+2 to Level of all Attack Skills"
         ]
        }
       },
       {
-       "dps_lo": 875,
-       "n": 1,
-       "min": 658260.0,
-       "p25": 658260.0,
-       "median": 658260.0,
-       "p75": 658260.0,
+       "dps_lo": 850,
+       "n": 2,
+       "min": 206395.0,
+       "p25": 298455.69,
+       "median": 390516.39,
+       "p75": 482577.08,
        "sample": {
         "base": "Warmonger Bow",
-        "dps": 886.6,
+        "dps": 857.0,
         "price": {
-         "amount": 2000.0,
-         "currency": "divine"
+         "amount": 1.0,
+         "currency": "mirror"
         },
-        "price_ex": 658260.0,
+        "price_ex": 574637.77,
         "mods": [
-         "178% increased Physical Damage",
-         "76% increased Physical Damage",
-         "+192 to Accuracy Rating",
-         "19% increased Attack Speed",
-         "+4 to Level of all Projectile Skills",
-         "Bow Attacks have +179% Surpassing chance to fire an additional Projectile",
-         "Adds 39 to 65 Physical Damage"
+         "252% increased Physical Damage",
+         "+190 to Accuracy Rating",
+         "18% increased Attack Speed",
+         "30% reduced Attribute Requirements",
+         "Adds 36 to 66 Physical Damage",
+         "+2 to Level of all Attack Skills"
         ]
        }
       },
       {
        "dps_lo": 950,
        "n": 1,
-       "min": 164565.0,
-       "p25": 164565.0,
-       "median": 164565.0,
-       "p75": 164565.0,
+       "min": 147425.0,
+       "p25": 147425.0,
+       "median": 147425.0,
+       "p75": 147425.0,
        "sample": {
         "base": "Obliterator Bow",
         "dps": 973.5,
@@ -499,7 +471,7 @@
          "amount": 500.0,
          "currency": "divine"
         },
-        "price_ex": 164565.0,
+        "price_ex": 147425.0,
         "mods": [
          "Bow Rain Skills fire 50% increased number of Projectiles",
          "45% increased Critical Hit Chance",
@@ -514,7 +486,7 @@
       }
      ]
     },
-    "collected_at": "2026-12-21T02:22Z"
+    "collected_at": "2026-12-21T10:42Z"
    },
    "edps": {
     "d_top": 516.2,
@@ -4698,5 +4670,5 @@
   }
  },
  "host": "https://www.pathofexile.com",
- "updated_at": "2026-12-21T09:16Z"
+ "updated_at": "2026-12-21T10:42Z"
 }
