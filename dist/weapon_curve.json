@@ -2933,108 +2933,107 @@
     "collected_at": "2026-12-21T05:42Z"
    },
    "edps": {
-    "d_top": 711.6,
+    "d_top": 681.9,
     "points": [
      {
       "dps_min": null,
       "total": 10000,
       "n": 10,
-      "min": 1.05,
-      "median": 1.05,
-      "max": 1.2,
+      "min": 0.34,
+      "median": 0.44,
+      "max": 1.18,
       "unknown_currency": 0,
       "sample": {
-       "base": "Montante",
-       "dps": 115.0,
+       "base": "Claymore",
+       "dps": 22.8,
        "price": {
         "amount": 1.0,
-        "currency": "regal"
+        "currency": "aug"
        },
-       "price_ex": 1.05,
+       "price_ex": 0.34,
        "mods": [
-        "19% increased Area of Effect for Attacks",
-        "Adds 23 to 37 Fire Damage",
-        "Adds 6 to 134 Lightning Damage",
-        "+25 to Strength",
-        "Gain 25 Life per enemy killed",
-        "Leeches 6.21% of Physical Damage as Mana"
+        "Culling Strike against Unique Enemies",
+        "Adds 3 to 5 Fire Damage",
+        "Adds 2 to 28 Lightning Damage",
+        "Gain 12 Mana per enemy killed",
+        "Causes 41% increased Stun Buildup"
        ]
       }
      },
      {
-      "dps_min": 213.5,
+      "dps_min": 204.6,
       "total": 10000,
       "n": 10,
       "min": 1.0,
       "median": 1.0,
-      "max": 1.78,
+      "max": 1.18,
       "unknown_currency": 0,
       "sample": {
-       "base": "Flamberge",
-       "dps": 243.1,
+       "base": "Greatsword",
+       "dps": 273.5,
        "price": {
         "amount": 1.0,
         "currency": "exalted"
        },
        "price_ex": 1.0,
        "mods": [
-        "Hits have 13% chance to refresh Bleeding Duration",
-        "Adds 85 to 116 Fire Damage",
-        "Adds 33 to 61 Cold Damage",
-        "Adds 5 to 89 Lightning Damage",
-        "Gain 48 Life per enemy killed",
-        "Leeches 7.65% of Physical Damage as Mana",
-        "Gain 32 Mana per enemy killed"
+        "25% increased Melee Strike Range with this weapon",
+        "Adds 87 to 111 Fire Damage",
+        "Adds 86 to 148 Cold Damage",
+        "Adds 6 to 109 Lightning Damage",
+        "35% reduced Attribute Requirements",
+        "Gain 33 Mana per enemy killed",
+        "Causes 73% increased Stun Buildup"
        ]
       }
      },
      {
-      "dps_min": 320.2,
+      "dps_min": 306.9,
       "total": 10000,
       "n": 10,
       "min": 1.0,
-      "median": 5.0,
-      "max": 7.0,
+      "median": 3.0,
+      "max": 5.0,
       "unknown_currency": 0,
       "sample": {
-       "base": "Tyrant Blade",
-       "dps": 331.4,
+       "base": "Ancestral Sword",
+       "dps": 330.0,
        "price": {
         "amount": 1.0,
         "currency": "exalted"
        },
        "price_ex": 1.0,
        "mods": [
-        "Intimidate enemies in your Presence on kill",
-        "Adds 37 to 69 Fire Damage",
-        "Adds 67 to 94 Cold Damage",
-        "Adds 3 to 236 Lightning Damage",
-        "9% increased Attack Speed",
-        "30% reduced Attribute Requirements",
-        "Causes 51% increased Stun Buildup"
+        "Buried Blades are Ancestrally Boosted",
+        "Adds 103 to 168 Fire Damage",
+        "Adds 4 to 253 Lightning Damage",
+        "Gain 73 Life per enemy killed",
+        "Leeches 7.21% of Physical Damage as Mana",
+        "Gain 11 Mana per enemy killed",
+        "Hits with this Weapon Penetrate 22% Fire Resistance"
        ]
       }
      },
      {
-      "dps_min": 427.0,
-      "total": 8298,
+      "dps_min": 409.2,
+      "total": 8995,
       "n": 10,
-      "min": 13.34,
-      "median": 26.68,
-      "max": 26.68,
+      "min": 20.0,
+      "median": 20.0,
+      "max": 20.0,
       "unknown_currency": 0,
       "sample": {
        "base": "Twilight Longsword",
-       "dps": 463.7,
+       "dps": 444.2,
        "price": {
-        "amount": 1.0,
-        "currency": "chaos"
+        "amount": 20.0,
+        "currency": "exalted"
        },
-       "price_ex": 13.34,
+       "price_ex": 20.0,
        "mods": [
         "Bejewelled",
         "No Physical Damage",
-        "Adds 268 to 376 Fire Damage",
+        "Adds 266 to 351 Fire Damage",
         "15% increased Attack Speed",
         "Hits with this Weapon always Ignite targets that are on Full Life",
         "Gain 12% of Damage as Extra Fire Damage per Sacrificial Flame",
@@ -3043,28 +3042,30 @@
       }
      },
      {
-      "dps_min": 533.7,
-      "total": 52,
+      "dps_min": 511.4,
+      "total": 80,
       "n": 10,
-      "min": 2601.68,
-      "median": 7317.224999999999,
-      "max": 14309.24,
+      "min": 2169.51,
+      "median": 4803.915,
+      "max": 7748.25,
       "unknown_currency": 0,
       "sample": {
-       "base": "Balanced Longsword",
-       "dps": 550.6,
+       "base": "Tyrant Blade",
+       "dps": 518.3,
        "price": {
-        "amount": 8.0,
+        "amount": 7.0,
         "currency": "divine"
        },
-       "price_ex": 2601.68,
+       "price_ex": 2169.51,
        "mods": [
-        "Adds 105 to 154 Cold Damage",
-        "Adds 87 to 119 Fire Damage",
-        "Adds 12 to 267 Lightning Damage",
-        "35% reduced Attribute Requirements",
-        "Leeches 8.11% of Physical Damage as Mana",
-        "23% increased Attack Speed"
+        "Intimidate enemies in your Presence on kill",
+        "Your Sand Disks are Vampiric",
+        "Trigger Blood Pool when your Sand Disks expire",
+        "Adds 108 to 153 Fire Damage",
+        "Adds 51 to 78 Cold Damage",
+        "Adds 13 to 269 Lightning Damage",
+        "18% increased Attack Speed",
+        "+29 to Strength"
        ]
       }
      }
@@ -3076,23 +3077,23 @@
      "buckets": [
       {
        "dps_lo": 500,
-       "n": 39,
-       "min": 2276.47,
-       "p25": 9918.9,
-       "median": 14634.45,
-       "p75": 22602.09,
+       "n": 62,
+       "min": 1549.65,
+       "p25": 6973.43,
+       "median": 12397.2,
+       "p75": 17743.49,
        "sample": {
         "base": "Twilight Longsword",
-        "dps": 516.4,
+        "dps": 512.5,
         "price": {
-         "amount": 45.0,
+         "amount": 40.0,
          "currency": "divine"
         },
-        "price_ex": 14634.449999999999,
+        "price_ex": 12397.2,
         "mods": [
          "Bejewelled",
          "No Physical Damage",
-         "Adds 266 to 409 Fire Damage",
+         "Adds 265 to 405 Fire Damage",
          "22% increased Attack Speed",
          "Hits with this Weapon always Ignite targets that are on Full Life",
          "Gain 12% of Damage as Extra Fire Damage per Sacrificial Flame",
@@ -3102,37 +3103,37 @@
       },
       {
        "dps_lo": 525,
-       "n": 16,
-       "min": 3902.52,
-       "p25": 9268.48,
-       "median": 21951.67,
-       "p75": 40651.25,
+       "n": 11,
+       "min": 4648.95,
+       "p25": 17820.98,
+       "median": 30993.0,
+       "p75": 41840.55,
        "sample": {
-        "base": "Ornate Longsword",
-        "dps": 526.7,
+        "base": "Holy Longsword",
+        "dps": 547.9,
         "price": {
-         "amount": 65.0,
+         "amount": 100.0,
          "currency": "divine"
         },
-        "price_ex": 21138.649999999998,
+        "price_ex": 30993.0,
         "mods": [
-         "Bejewelled",
-         "Adds 86 to 102 Fire Damage",
-         "Adds 79 to 147 Cold Damage",
-         "Adds 10 to 260 Lightning Damage",
+         "Purifies on Killing Blow",
+         "Trigger Flesh Chunks on kill",
+         "Adds 117 to 142 Fire Damage",
+         "Adds 98 to 126 Cold Damage",
+         "Adds 8 to 134 Lightning Damage",
          "+5 to Level of all Melee Skills",
-         "Gain 35 Life per enemy killed",
-         "23% increased Attack Speed"
+         "24% increased Attack Speed"
         ]
        }
       },
       {
        "dps_lo": 550,
-       "n": 8,
-       "min": 2601.68,
-       "p25": 10731.93,
-       "median": 25691.59,
-       "p75": 34147.05,
+       "n": 4,
+       "min": 12397.2,
+       "p25": 23554.68,
+       "median": 52378.17,
+       "p75": 92979.0,
        "sample": {
         "base": "Tyrant Blade",
         "dps": 561.8,
@@ -3140,7 +3141,7 @@
          "amount": 88.0,
          "currency": "divine"
         },
-        "price_ex": 28618.48,
+        "price_ex": 27273.84,
         "mods": [
          "Intimidate enemies in your Presence on kill",
          "Adds 74 to 105 Fire Damage",
@@ -3154,38 +3155,37 @@
       },
       {
        "dps_lo": 575,
-       "n": 15,
-       "min": 3902.52,
-       "p25": 15284.87,
-       "median": 22764.7,
-       "p75": 30569.74,
+       "n": 9,
+       "min": 7748.25,
+       "p25": 15496.5,
+       "median": 21695.1,
+       "p75": 30993.0,
        "sample": {
         "base": "Holy Longsword",
-        "dps": 587.3,
+        "dps": 586.7,
         "price": {
          "amount": 70.0,
          "currency": "divine"
         },
-        "price_ex": 22764.699999999997,
+        "price_ex": 21695.100000000002,
         "mods": [
          "Purifies on Killing Blow",
-         "Your Sand Disks are Vampiric",
-         "Trigger Blood Pool when your Sand Disks expire",
-         "Adds 105 to 161 Fire Damage",
-         "Adds 12 to 258 Lightning Damage",
-         "+4 to Level of all Melee Skills",
-         "Adds 92 to 125 Cold Damage",
-         "25% increased Attack Speed"
+         "+33 to Dexterity",
+         "Adds 97 to 167 Fire Damage",
+         "Adds 1 to 274 Lightning Damage",
+         "27% increased Attack Speed",
+         "Adds 84 to 115 Cold Damage",
+         "+3 to Level of all Attack Skills"
         ]
        }
       },
       {
        "dps_lo": 600,
-       "n": 7,
-       "min": 9105.88,
-       "p25": 24065.54,
-       "median": 39025.2,
-       "p75": 42277.3,
+       "n": 4,
+       "min": 8678.04,
+       "p25": 30063.21,
+       "median": 37191.6,
+       "p75": 44165.03,
        "sample": {
         "base": "Lithe Blade",
         "dps": 610.4,
@@ -3193,7 +3193,7 @@
          "amount": 120.0,
          "currency": "divine"
         },
-        "price_ex": 39025.2,
+        "price_ex": 37191.6,
         "mods": [
          "Adds 208 to 296 Fire Damage",
          "+4 to Level of all Melee Skills",
@@ -3205,37 +3205,36 @@
       },
       {
        "dps_lo": 625,
-       "n": 6,
-       "min": 16260.5,
-       "p25": 26016.8,
-       "median": 42765.11,
-       "p75": 46586.33,
+       "n": 4,
+       "min": 34092.3,
+       "p25": 37114.12,
+       "median": 40445.87,
+       "p75": 52998.03,
        "sample": {
-        "base": "Flamberge",
-        "dps": 645.6,
+        "base": "Balanced Longsword",
+        "dps": 643.1,
         "price": {
-         "amount": 125.0,
+         "amount": 138.0,
          "currency": "divine"
         },
-        "price_ex": 40651.25,
+        "price_ex": 42770.340000000004,
         "mods": [
-         "Hits have 14% chance to refresh Bleeding Duration",
-         "Your Sand Disks are Vampiric",
-         "Trigger Blood Pool when your Sand Disks expire",
-         "Adds 204 to 332 Fire Damage",
+         "Gain 39 Life per enemy killed",
+         "Adds 128 to 192 Fire Damage",
+         "Adds 45 to 81 Cold Damage",
          "+5 to Level of all Melee Skills",
-         "Adds 117 to 180 Fire Damage",
-         "24% increased Attack Speed"
+         "Adds 18 to 323 Lightning Damage",
+         "23% increased Attack Speed"
         ]
        }
       },
       {
        "dps_lo": 675,
        "n": 2,
-       "min": 14634.45,
-       "p25": 37805.66,
-       "median": 60976.87,
-       "p75": 84148.09,
+       "min": 13946.85,
+       "p25": 31380.41,
+       "median": 48813.97,
+       "p75": 66247.54,
        "sample": {
         "base": "Balanced Longsword",
         "dps": 677.2,
@@ -3243,7 +3242,7 @@
          "amount": 45.0,
          "currency": "divine"
         },
-        "price_ex": 14634.449999999999,
+        "price_ex": 13946.85,
         "mods": [
          "Gain 37 Mana per enemy killed",
          "Adds 141 to 215 Fire Damage",
@@ -3256,11 +3255,11 @@
       },
       {
        "dps_lo": 700,
-       "n": 3,
-       "min": 45529.4,
-       "p25": 67806.29,
-       "median": 90083.17,
-       "p75": 118213.83,
+       "n": 2,
+       "min": 85850.61,
+       "p25": 99255.08,
+       "median": 112659.55,
+       "p75": 126064.03,
        "sample": {
         "base": "Lithe Blade",
         "dps": 703.3,
@@ -3268,7 +3267,7 @@
          "amount": 277.0,
          "currency": "divine"
         },
-        "price_ex": 90083.17,
+        "price_ex": 85850.61,
         "mods": [
          "Your Sand Disks are Vampiric",
          "Trigger Blood Pool when your Sand Disks expire",
@@ -3281,64 +3280,12 @@
        }
       },
       {
-       "dps_lo": 725,
-       "n": 1,
-       "min": 28618.48,
-       "p25": 28618.48,
-       "median": 28618.48,
-       "p75": 28618.48,
-       "sample": {
-        "base": "Ancestral Sword",
-        "dps": 728.8,
-        "price": {
-         "amount": 88.0,
-         "currency": "divine"
-        },
-        "price_ex": 28618.48,
-        "mods": [
-         "Buried Blades are Ancestrally Boosted",
-         "Adds 139 to 213 Fire Damage",
-         "Adds 18 to 305 Lightning Damage",
-         "28% increased Attack Speed",
-         "Leeches 9.26% of Physical Damage as Life",
-         "Adds 56 to 106 Cold Damage",
-         "+3 to Level of all Attack Skills"
-        ]
-       }
-      },
-      {
-       "dps_lo": 750,
-       "n": 1,
-       "min": 78050.4,
-       "p25": 78050.4,
-       "median": 78050.4,
-       "p75": 78050.4,
-       "sample": {
-        "base": "Tyrant Blade",
-        "dps": 767.2,
-        "price": {
-         "amount": 240.0,
-         "currency": "divine"
-        },
-        "price_ex": 78050.4,
-        "mods": [
-         "Intimidate enemies in your Presence on kill",
-         "Break 92% increased Armour",
-         "Adds 114 to 155 Cold Damage",
-         "Adds 17 to 307 Lightning Damage",
-         "Adds 138 to 210 Fire Damage",
-         "25% increased Attack Speed",
-         "+3 to Level of all Attack Skills"
-        ]
-       }
-      },
-      {
        "dps_lo": 775,
        "n": 1,
-       "min": 35122.68,
-       "p25": 35122.68,
-       "median": 35122.68,
-       "p75": 35122.68,
+       "min": 33472.44,
+       "p25": 33472.44,
+       "median": 33472.44,
+       "p75": 33472.44,
        "sample": {
         "base": "Lithe Blade",
         "dps": 776.7,
@@ -3346,7 +3293,7 @@
          "amount": 108.0,
          "currency": "divine"
         },
-        "price_ex": 35122.68,
+        "price_ex": 33472.44,
         "mods": [
          "Grants 5 Life per Enemy Hit",
          "Adds 114 to 164 Cold Damage",
@@ -3360,10 +3307,10 @@
       {
        "dps_lo": 850,
        "n": 1,
-       "min": 969207.1,
-       "p25": 969207.1,
-       "median": 969207.1,
-       "p75": 969207.1,
+       "min": 1166234.82,
+       "p25": 1166234.82,
+       "median": 1166234.82,
+       "p75": 1166234.82,
        "sample": {
         "base": "Lithe Blade",
         "dps": 856.6,
@@ -3371,7 +3318,7 @@
          "amount": 2.0,
          "currency": "mirror"
         },
-        "price_ex": 969207.1,
+        "price_ex": 1166234.82,
         "mods": [
          "+18 to Maximum Rage",
          "Adds 257 to 417 Fire Damage",
@@ -3383,7 +3330,7 @@
       }
      ]
     },
-    "collected_at": "2026-12-20T22:36Z"
+    "collected_at": "2026-12-21T06:42Z"
    }
   },
   "weapon.dagger": {
@@ -4649,5 +4596,5 @@
   }
  },
  "host": "https://www.pathofexile.com",
- "updated_at": "2026-12-21T05:42Z"
+ "updated_at": "2026-12-21T06:42Z"
 }
