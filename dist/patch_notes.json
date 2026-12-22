@@ -1,5 +1,47 @@
 [
   {
+    "version": "2.7.15",
+    "date": "2026-12-23",
+    "title": "창고 시세·탐험 가격 카드·룬 트래커 새 디자인 · 룬 트래커·일반 창고 검색 정식",
+    "highlights": [
+      {
+        "badge": "🔕 구매 귓속말 알림창을 끌 수 있어요",
+        "image_url": "https://raw.githubusercontent.com/Sulhwa99/poe-price-overlay-releases/main/dist/assets/patch_notes/v2715_whisper_toggle.webp",
+        "desc": "설정 > `알림 메시지` > 거래·채팅·즐겨찾기의 `구매 귓속말 알림창`을 끄면 귓속말이 와도 알림창이 뜨지 않아요. 기본은 켜짐이에요."
+      },
+      {
+        "badge": "🏦 창고 시세 창 새 디자인",
+        "image_url": "https://raw.githubusercontent.com/Sulhwa99/poe-price-overlay-releases/main/dist/assets/patch_notes/v2715_stash_window.webp",
+        "desc": "왼쪽에 총액·추이 그래프와 품목 목록, 오른쪽에 창고 탭 목록이 있어요. 품목은 `금액 순`·`단가 순`·`1 div 이상`으로 볼 수 있고 색은 테마를 따라요.\n실제 게임 화면 위에서는 아직 확인하지 못했어요."
+      },
+      {
+        "badge": "💰 탐험 보상 가격 카드 새 디자인",
+        "image_url": "https://raw.githubusercontent.com/Sulhwa99/poe-price-overlay-releases/main/dist/assets/patch_notes/v2715_expedition_card.webp",
+        "desc": "윗줄에 이름, 아랫줄에 가격을 두는 두 줄 카드예요. 그 화면의 최고가 카드는 값어치에 따라 5단계로 강조해요.\n해상도·UI 배율별 정렬은 아직 실제 게임에서 확인하지 못했어요."
+      },
+      {
+        "badge": "🧭 룬 트래커 새 디자인 · 정식 기능이 됐어요",
+        "image_url": "https://raw.githubusercontent.com/Sulhwa99/poe-price-overlay-releases/main/dist/assets/patch_notes/v2715_rune_tracker.webp",
+        "desc": "창과 아이콘·버튼이 커지고 `고른 룬 · 누적 룬 · 등록 · 스캔 보상` 순서로 정리했어요.\n설정 > `탐험 보상 시세`에서 켜요(기본 꺼짐). `일반 창고 검색`도 설정 > `시세·거래소`에서 켤 수 있어요(기본 꺼짐, 일부 칸은 못 읽을 수 있어요).\n화면 읽기는 직접 켠 경우에만, 키를 누를 때 1회 동작해요. GGG가 허용한다고 확인한 기능은 아니며 책임은 사용자에게 있어요."
+      },
+      {
+        "badge": "🪙 Alt+E 화폐 시세 창 정리",
+        "image_url": "https://raw.githubusercontent.com/Sulhwa99/poe-price-overlay-releases/main/dist/assets/patch_notes/v2715_alt_e.webp",
+        "desc": "`아이템·추이·시세·변동` 머리줄을 넣고, 상승은 빨강·하락은 파랑으로 통일했어요. 헤더 버튼도 작아졌어요."
+      },
+      {
+        "badge": "🔍 Ctrl+D 요구사항 필터",
+        "image_url": "https://raw.githubusercontent.com/Sulhwa99/poe-price-overlay-releases/main/dist/assets/patch_notes/v2715_requirement_filter.webp",
+        "desc": "무기·방어구·장신구 시세 창에서 `요구사항`을 펼쳐 레벨·힘·민첩·지능의 최소·최대를 넣을 수 있어요. 비워 두면 결과는 전과 같아요."
+      },
+      {
+        "badge": "🔧 버그 수정",
+        "image_url": "",
+        "desc": "- 대탐험이 아닌 맵에서 룬 트래커가 열리던 문제, 접어 둔 트래커가 알트탭 뒤 다시 펼쳐지던 문제를 고쳤어요.\n- 룬 트래커에서 고른 룬이 지워지거나 창이 화면 밖으로 나가던 문제를 고쳤어요.\n- 검색 중에 시세 창을 닫아도 결과가 오면 다시 뜨던 문제를 고쳤어요.\n- 거래소 한도 대기가 지나치게 길게 뜨던 문제를 고쳤어요.\n- 의식 보상 조회에서 징조가 빠지던 문제, 6칸 룬 금색을 못 찾던 문제를 고쳤어요.\n- 일부 PC에서 의식 아이콘을 SSL 오류로 못 받던 문제에 대응했어요.\n- Alt+E 우클릭 메뉴가 안 닫히던 문제, `인게임으로`가 별도창처럼 움직이던 문제를 고쳤어요.\n- PoE2 `심연 1개 추가 등장` 검색을 고치고, 능력치 합산을 `능력치 총` 하나로 바꿨어요.\n- 거래소 버튼은 항상 카카오, `영문 거래소에서 보기`는 항상 영문 거래소로 열려요."
+      }
+    ]
+  },
+  {
     "version": "2.7.14",
     "date": "2026-12-22",
     "title": "설정 창 새 단장 · Ctrl+D 시세 창 새 배치 · Alt+E 창 선택 · PoE2 화면 읽기 조회 빨라짐",
