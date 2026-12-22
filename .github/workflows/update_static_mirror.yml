@@ -1,0 +1,80 @@
+# PoE1/PoE2 거래소 정적 데이터 미러 (공개 저장소 전용, 하루 1회).
+# market-data 브랜치(update_market.yml이 매시간 orphan force push)와 충돌하지 않도록
+# 별도 static-data 브랜치 dist/ 에만 게시한다.
+name: Update Static Data Mirror
+
+on:
+  schedule:
+    - cron: "23 4 * * *"
+  workflow_dispatch:
+    inputs:
+      game:
+        description: "갱신할 게임 (poe1 | poe2 | all)"
+        required: false
+        default: "all"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: static-data-mirror
+  cancel-in-progress: false
+
+jobs:
+  update-static-mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout main scripts
+        uses: actions/checkout@v7
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: Restore previous static files from static-data branch
+        run: |
+          mkdir -p dist prev
+          if git fetch origin static-data --depth=1 2>/dev/null; then
+            for f in static.json static_poe2.json; do
+              git show "origin/static-data:dist/$f" > "prev/$f" 2>/dev/null || rm -f "prev/$f"
+            done
+          fi
+
+      - name: Build fresh static mirror JSON
+        run: python scripts/build_static_mirror.py --game "${{ inputs.game || 'all' }}" --out-dir dist
+
+      - name: Publish to static-data branch (single orphan commit, only if updated)
+        env:
+          PUSH_URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
+        run: |
+          updated=0
+          for f in static.json static_poe2.json; do
+            if [ -s "dist/$f" ]; then
+              updated=$((updated + 1))
+            elif [ -s "prev/$f" ]; then
+              echo "WARN: $f 새로 받지 못해 직전 파일 유지"
+              cp "prev/$f" "dist/$f"
+            fi
+          done
+          if [ "$updated" -eq 0 ]; then
+            echo "ERROR: 새로 받은 정적 데이터 파일이 없습니다. 기존 static-data 브랜치를 유지합니다."
+            exit 1
+          fi
+          work=$(mktemp -d)
+          cd "$work"
+          git init -q
+          git checkout -q --orphan static-data
+          git remote add origin "$PUSH_URL"
+          mkdir -p dist
+          for f in static.json static_poe2.json; do
+            if [ -s "$GITHUB_WORKSPACE/dist/$f" ]; then
+              cp "$GITHUB_WORKSPACE/dist/$f" "dist/$f"
+            fi
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dist
+          git commit -q -m "chore: update static data mirror ($(date -u +%Y-%m-%dT%H:%MZ))"
+          git push --force origin static-data
