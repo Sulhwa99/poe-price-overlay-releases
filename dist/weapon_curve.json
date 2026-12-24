@@ -3216,248 +3216,277 @@
     "collected_at": "2026-12-24T18:42Z"
    },
    "edps": {
-    "d_top": 581.9,
+    "d_top": 564.5,
     "points": [
      {
       "dps_min": null,
       "total": 10000,
       "n": 10,
-      "min": 1.28,
-      "median": 1.28,
-      "max": 1.28,
+      "min": 1.36,
+      "median": 1.36,
+      "max": 1.36,
       "unknown_currency": 0,
       "sample": {
-       "base": "Medallion Trap",
-       "dps": 0.0,
+       "base": "Refined Trap",
+       "dps": 59.7,
        "price": {
         "amount": 1.0,
         "currency": "regal"
        },
-       "price_ex": 1.28,
+       "price_ex": 1.36,
        "mods": [
-        "37% increased Physical Damage",
-        "+82 to Accuracy Rating",
-        "+14% to Critical Damage Bonus",
-        "Gain 35 Life per enemy killed",
-        "Gain 16 Mana per enemy killed"
+        "+1 to Trap Limit",
+        "Adds 25 to 35 Cold Damage",
+        "17% increased Attack Speed",
+        "Gain 62 Life per enemy killed",
+        "56% increased Critical Hit Chance"
        ]
       }
      },
      {
-      "dps_min": 232.8,
+      "dps_min": 225.8,
       "total": 10000,
       "n": 10,
       "min": 1.0,
-      "median": 1.28,
-      "max": 1.28,
-      "unknown_currency": 0,
-      "sample": {
-       "base": "Voltaic Trap",
-       "dps": 318.5,
-       "price": {
-        "amount": 1.0,
-        "currency": "exalted"
-       },
-       "price_ex": 1.0,
-       "mods": [
-        "Adds 106 to 143 Fire Damage",
-        "Adds 1 to 81 Lightning Damage",
-        "+20% to Critical Damage Bonus",
-        "Leeches 8.72% of Physical Damage as Life",
-        "Grants 5 Life per Enemy Hit"
-       ]
-      }
-     },
-     {
-      "dps_min": 349.2,
-      "total": 8986,
-      "n": 10,
-      "min": 1.0,
-      "median": 1.0,
-      "max": 1.28,
+      "median": 1.1800000000000002,
+      "max": 1.36,
       "unknown_currency": 0,
       "sample": {
        "base": "Amphora Trap",
-       "dps": 415.6,
+       "dps": 280.9,
        "price": {
         "amount": 1.0,
         "currency": "exalted"
        },
        "price_ex": 1.0,
        "mods": [
-        "56% increased Physical Damage",
-        "Adds 83 to 125 Cold Damage",
-        "Adds 13 to 254 Lightning Damage",
-        "+145 to Accuracy Rating",
-        "Grants 5 Life per Enemy Hit",
-        "Gain 39 Mana per enemy killed"
+        "Adds 34 to 65 Physical Damage",
+        "Adds 79 to 147 Cold Damage",
+        "Adds 3 to 92 Lightning Damage",
+        "Leeches 8.8% of Physical Damage as Life"
        ]
       }
      },
      {
-      "dps_min": 465.6,
-      "total": 1911,
+      "dps_min": 338.7,
+      "total": 9905,
       "n": 10,
       "min": 1.0,
       "median": 1.0,
-      "max": 3.0,
+      "max": 1.36,
       "unknown_currency": 0,
       "sample": {
-       "base": "Voltaic Trap",
-       "dps": 487.4,
+       "base": "Masterwork Trap",
+       "dps": 367.2,
        "price": {
         "amount": 1.0,
         "currency": "exalted"
        },
        "price_ex": 1.0,
        "mods": [
-        "Adds 93 to 161 Fire Damage",
-        "Adds 4 to 266 Lightning Damage",
-        "104% increased Elemental Damage with Attacks",
-        "+25 to Intelligence",
-        "Gain 30 Mana per enemy killed",
-        "24% increased Cooldown Recovery Rate for throwing Traps"
+        "+1 to Trap Limit",
+        "Adds 115 to 177 Fire Damage",
+        "Adds 1 to 76 Lightning Damage",
+        "17% increased Attack Speed",
+        "Leeches 8.28% of Physical Damage as Life",
+        "Leeches 7.28% of Physical Damage as Mana"
+       ]
+      }
+     },
+     {
+      "dps_min": 451.6,
+      "total": 2432,
+      "n": 10,
+      "min": 1.0,
+      "median": 1.0,
+      "max": 2.0,
+      "unknown_currency": 0,
+      "sample": {
+       "base": "Heavy Trap",
+       "dps": 475.4,
+       "price": {
+        "amount": 1.0,
+        "currency": "exalted"
+       },
+       "price_ex": 1.0,
+       "mods": [
+        "Trap Rearm time is 4 seconds",
+        "Traps have 100% Surpassing Chance to Rearm",
+        "Adds 78 to 132 Fire Damage",
+        "Adds 37 to 56 Cold Damage",
+        "Adds 9 to 286 Lightning Damage",
+        "6% increased Attack Speed",
+        "Grants 4 Life per Enemy Hit",
+        "Leeches 8.9% of Physical Damage as Mana"
        ]
       }
      }
     ],
     "top": {
      "pages": 1,
-     "n": 50,
-     "unknown_currency": 0,
+     "n": 49,
+     "unknown_currency": 1,
      "buckets": [
       {
-       "dps_lo": 450,
-       "n": 16,
-       "min": 3.0,
-       "p25": 89.32,
-       "median": 290.99,
-       "p75": 945.72,
+       "dps_lo": 425,
+       "n": 9,
+       "min": 12.48,
+       "p25": 24.96,
+       "median": 187.2,
+       "p75": 311.36,
        "sample": {
-        "base": "Voltaic Trap",
-        "dps": 470.8,
+        "base": "Heavy Trap",
+        "dps": 449.8,
+        "price": {
+         "amount": 15.0,
+         "currency": "chaos"
+        },
+        "price_ex": 187.20000000000002,
+        "mods": [
+         "Trap Rearm time is 4 seconds",
+         "Traps have 100% Surpassing Chance to Rearm",
+         "Adds 110 to 146 Fire Damage",
+         "Adds 11 to 250 Lightning Damage",
+         "16% increased Attack Speed",
+         "Gain 34 Mana per enemy killed"
+        ]
+       }
+      },
+      {
+       "dps_lo": 450,
+       "n": 15,
+       "min": 3.0,
+       "p25": 93.6,
+       "median": 311.36,
+       "p75": 934.08,
+       "sample": {
+        "base": "Heavy Trap",
+        "dps": 472.5,
         "price": {
          "amount": 1.0,
          "currency": "divine"
         },
-        "price_ex": 290.99,
+        "price_ex": 311.36,
         "mods": [
-         "Adds 60 to 96 Fire Damage",
-         "Adds 60 to 95 Cold Damage",
-         "Adds 4 to 190 Lightning Damage",
-         "Leeches 8.46% of Physical Damage as Life"
+         "Trap Rearm time is 4 seconds",
+         "Traps have 100% Surpassing Chance to Rearm",
+         "Adds 132 to 193 Fire Damage",
+         "Adds 46 to 69 Cold Damage",
+         "Adds 7 to 183 Lightning Damage",
+         "Grants 5 Life per Enemy Hit"
         ]
        }
       },
       {
        "dps_lo": 475,
-       "n": 11,
-       "min": 12.32,
-       "p25": 40.98,
-       "median": 290.99,
-       "p75": 1163.96,
+       "n": 9,
+       "min": 12.48,
+       "p25": 311.36,
+       "median": 934.08,
+       "p75": 1556.8,
        "sample": {
-        "base": "Voltaic Trap",
-        "dps": 498.1,
+        "base": "Mechanised Trap",
+        "dps": 489.1,
         "price": {
-         "amount": 1.0,
+         "amount": 3.0,
          "currency": "divine"
         },
-        "price_ex": 290.99,
+        "price_ex": 934.08,
         "mods": [
-         "41% increased Physical Damage",
-         "Adds 81 to 120 Fire Damage",
-         "Adds 11 to 241 Lightning Damage",
-         "+96 to Accuracy Rating",
-         "17% increased Attack Speed",
+         "Skills which Throw Traps have +1 Cooldown use",
+         "+465 to Accuracy Rating",
+         "Adds 137 to 205 Fire Damage",
+         "Adds 97 to 120 Cold Damage",
+         "+32 to Dexterity",
          "Grants 5 Life per Enemy Hit",
-         "49% increased Critical Hit Chance"
+         "51% increased Critical Hit Chance"
         ]
        }
       },
       {
        "dps_lo": 500,
-       "n": 4,
-       "min": 61.6,
-       "p25": 107.8,
-       "median": 352.59,
-       "p75": 800.22,
+       "n": 2,
+       "min": 62.4,
+       "p25": 436.0,
+       "median": 809.6,
+       "p75": 1183.2,
        "sample": {
-        "base": "Masterwork Trap",
-        "dps": 507.4,
+        "base": "Voltaic Trap",
+        "dps": 517.3,
         "price": {
-         "amount": 10.0,
+         "amount": 5.0,
          "currency": "chaos"
         },
-        "price_ex": 123.2,
+        "price_ex": 62.400000000000006,
         "mods": [
-         "+1 to Trap Limit",
-         "Adds 115 to 161 Fire Damage",
-         "Adds 93 to 135 Cold Damage",
-         "Grants 5 Life per Enemy Hit",
-         "Gain 81 Life per enemy killed",
-         "120% increased Elemental Damage with Attacks",
-         "+3 to Level of all Attack Skills"
+         "Adds 125 to 204 Fire Damage",
+         "+41 to Accuracy Rating",
+         "19% increased Attack Speed",
+         "Grants 2 Life per Enemy Hit",
+         "15% increased Light Radius",
+         "+200 to Accuracy Rating",
+         "Adds 5 to 128 Lightning Damage"
         ]
        }
       },
       {
        "dps_lo": 525,
        "n": 5,
-       "min": 36.96,
-       "p25": 110.88,
-       "median": 123.2,
-       "p75": 290.99,
+       "min": 62.4,
+       "p25": 112.32,
+       "median": 187.2,
+       "p75": 1556.8,
        "sample": {
         "base": "Voltaic Trap",
-        "dps": 548.6,
+        "dps": 547.0,
         "price": {
-         "amount": 10.0,
+         "amount": 15.0,
          "currency": "chaos"
         },
-        "price_ex": 123.2,
+        "price_ex": 187.20000000000002,
         "mods": [
-         "Adds 17 to 31 Physical Damage",
-         "Adds 115 to 179 Fire Damage",
-         "Adds 3 to 235 Lightning Damage",
-         "Gain 70 Life per enemy killed",
-         "Leeches 8.38% of Physical Damage as Mana",
-         "+3 to Level of all Attack Skills"
+         "Adds 34 to 59 Cold Damage",
+         "Adds 15 to 249 Lightning Damage",
+         "14% increased Attack Speed",
+         "+20 to Dexterity",
+         "30% increased Cooldown Recovery Rate for throwing Traps",
+         "Adds 60 to 97 Fire Damage"
         ]
        }
       },
       {
        "dps_lo": 550,
        "n": 6,
-       "min": 61.6,
-       "p25": 290.99,
-       "median": 436.49,
-       "p75": 1236.71,
+       "min": 62.4,
+       "p25": 311.36,
+       "median": 467.04,
+       "p75": 1323.28,
        "sample": {
-        "base": "Voltaic Trap",
-        "dps": 572.0,
+        "base": "Arsonist's Trap",
+        "dps": 564.5,
         "price": {
-         "amount": 2.0,
+         "amount": 1.0,
          "currency": "divine"
         },
-        "price_ex": 581.98,
+        "price_ex": 311.36,
         "mods": [
-         "Adds 48 to 62 Fire Damage",
-         "Adds 40 to 60 Cold Damage",
-         "Adds 7 to 308 Lightning Damage",
-         "+22% to Critical Damage Bonus",
-         "17% increased Attack Speed",
-         "+1 to Trap Limit"
+         "Ignites you inflict spread to other Enemies that\nstay within 1.5 metres for 0.5 seconds",
+         "Adds 47 to 74 Fire Damage",
+         "Adds 87 to 140 Cold Damage",
+         "Adds 4 to 111 Lightning Damage",
+         "18% increased Attack Speed",
+         "40% increased Critical Hit Chance",
+         "+3 to Level of all Attack Skills"
         ]
        }
       },
       {
        "dps_lo": 575,
-       "n": 5,
-       "min": 246.4,
-       "p25": 290.99,
-       "median": 290.99,
-       "p75": 1454.95,
+       "n": 2,
+       "min": 311.36,
+       "p25": 1790.32,
+       "median": 3269.28,
+       "p75": 4748.24,
        "sample": {
         "base": "Voltaic Trap",
         "dps": 582.8,
@@ -3465,7 +3494,7 @@
          "amount": 1.0,
          "currency": "divine"
         },
-        "price_ex": 290.99,
+        "price_ex": 311.36,
         "mods": [
          "Adds 137 to 208 Fire Damage",
          "Adds 40 to 47 Cold Damage",
@@ -3478,60 +3507,35 @@
       },
       {
        "dps_lo": 600,
-       "n": 2,
-       "min": 581.98,
-       "p25": 1527.7,
-       "median": 2473.41,
-       "p75": 3419.13,
-       "sample": {
-        "base": "Voltaic Trap",
-        "dps": 607.2,
-        "price": {
-         "amount": 2.0,
-         "currency": "divine"
-        },
-        "price_ex": 581.98,
-        "mods": [
-         "Adds 96 to 169 Fire Damage",
-         "Adds 106 to 170 Cold Damage",
-         "Adds 2 to 118 Lightning Damage",
-         "+24% to Critical Damage Bonus",
-         "+28 to Intelligence",
-         "Leeches 9.68% of Physical Damage as Life"
-        ]
-       }
-      },
-      {
-       "dps_lo": 625,
        "n": 1,
-       "min": 2036.93,
-       "p25": 2036.93,
-       "median": 2036.93,
-       "p75": 2036.93,
+       "min": 4670.4,
+       "p25": 4670.4,
+       "median": 4670.4,
+       "p75": 4670.4,
        "sample": {
         "base": "Lethal Trap",
-        "dps": 635.2,
+        "dps": 608.1,
         "price": {
-         "amount": 7.0,
+         "amount": 15.0,
          "currency": "divine"
         },
-        "price_ex": 2036.93,
+        "price_ex": 4670.400000000001,
         "mods": [
-         "Adds 109 to 177 Fire Damage",
-         "Adds 50 to 64 Cold Damage",
-         "Adds 8 to 256 Lightning Damage",
-         "Gain 78 Life per enemy killed",
-         "19% increased Cooldown Recovery Rate for throwing Traps",
-         "+3 to Level of all Attack Skills"
+         "25% reduced Attribute Requirements",
+         "Leeches 7.47% of Physical Damage as Mana",
+         "Adds 115 to 180 Fire Damage",
+         "Adds 102 to 171 Cold Damage",
+         "Adds 1 to 126 Lightning Damage",
+         "+4 to Level of all Trap Skills"
         ]
        }
       }
      ]
     },
-    "collected_at": "2026-12-24T09:42Z"
+    "collected_at": "2026-12-24T18:58Z"
    }
   }
  },
  "host": "https://www.pathofexile.com",
- "updated_at": "2026-12-24T18:42Z"
+ "updated_at": "2026-12-24T18:58Z"
 }
