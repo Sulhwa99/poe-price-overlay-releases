@@ -24,6 +24,7 @@ import statistics
 import time
 import urllib.error
 import urllib.request
+import zlib
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -219,13 +220,19 @@ def init_db(conn: sqlite3.Connection) -> None:
         )
         """
     )
+    # 직거래값은 (리그, 정시)마다 압축 한 덩어리로 둔다. 줄마다 저장했더니 47시간에 20MB라
+    # 이력 파일이 GitHub 한도(100MB)를 넘길 뻔했다 (2026-12-25).
     conn.execute(
-        "CREATE TABLE IF NOT EXISTS quote_prices (league TEXT NOT NULL, hour_ts INTEGER NOT NULL,"
-        " quote TEXT NOT NULL, item_id TEXT NOT NULL, price REAL NOT NULL, volume INTEGER NOT NULL,"
-        " PRIMARY KEY (league, hour_ts, quote, item_id))"
+        "CREATE TABLE IF NOT EXISTS quote_blobs (league TEXT NOT NULL, hour_ts INTEGER NOT NULL,"
+        " data BLOB NOT NULL, PRIMARY KEY (league, hour_ts))"
     )
+    old_rows = conn.execute("SELECT 1 FROM sqlite_master WHERE name = 'quote_prices'").fetchone()
+    old_index = conn.execute("SELECT 1 FROM sqlite_master WHERE name = 'idx_snapshots_league_ts'").fetchone()
+    if old_rows:  # 옛 줄 저장분은 버리고 다시 받는다
+        conn.execute("DROP TABLE quote_prices")
+        conn.execute("DROP TABLE IF EXISTS quote_hours")
     conn.execute("CREATE TABLE IF NOT EXISTS quote_hours (hour_ts INTEGER PRIMARY KEY)")
-    conn.execute("CREATE INDEX IF NOT EXISTS idx_snapshots_league_ts ON snapshots (league, hour_ts)")
+    conn.execute("DROP INDEX IF EXISTS idx_snapshots_league_ts")  # 기본 키와 겹치는 색인
     conn.execute("CREATE INDEX IF NOT EXISTS idx_snapshots_league_item_ts ON snapshots (league, item_id, hour_ts)")
     conn.execute(
         """
@@ -376,11 +383,7 @@ def collect_snapshots(
             rows,
         )
         if game == "poe2":
-            conn.executemany(
-                "INSERT OR REPLACE INTO quote_prices (league, hour_ts, quote, item_id, price, volume)"
-                " VALUES (?, ?, ?, ?, ?, ?)",
-                extract_direct_rows(hour_ts, markets, base_names, game=game),
-            )
+            store_quote_rows(conn, extract_direct_rows(hour_ts, markets, base_names, game=game))
             conn.execute("INSERT OR REPLACE INTO quote_hours (hour_ts) VALUES (?)", (hour_ts,))
         conn.execute(
             "INSERT OR REPLACE INTO collected_hours (hour_ts, fetched_at) VALUES (?, ?)",
@@ -397,11 +400,14 @@ def prune_old_data(conn: sqlite3.Connection, retention_days: int = 14, now_ts: i
     cutoff = now - retention_days * 86400
     cur1 = conn.execute("DELETE FROM snapshots WHERE hour_ts < ?", (cutoff,))
     cur2 = conn.execute("DELETE FROM collected_hours WHERE hour_ts < ?", (cutoff,))
-    conn.execute("DELETE FROM quote_prices WHERE hour_ts < ?", (cutoff,))
-    conn.execute("DELETE FROM quote_hours WHERE hour_ts < ?", (cutoff,))
+    quote_cutoff = now - QUOTE_RETENTION_S
+    conn.execute("DELETE FROM quote_blobs WHERE hour_ts < ?", (quote_cutoff,))
+    conn.execute("DELETE FROM quote_hours WHERE hour_ts < ?", (quote_cutoff,))
     deleted = (cur1.rowcount or 0) + (cur2.rowcount or 0)
     conn.commit()
-    if deleted > 0:
+    # 표·색인을 지운 뒤에도 파일은 그대로라, 빈 자리가 1할을 넘으면 줄인다
+    free = conn.execute("PRAGMA freelist_count").fetchone()[0]
+    if deleted > 0 or free * 10 > conn.execute("PRAGMA page_count").fetchone()[0]:
         conn.execute("VACUUM")
     return deleted
 
@@ -482,6 +488,7 @@ DIRECT_QUOTES: dict[str, str] = {"exalted": EXALTED, "chaos": CHAOS, "divine": D
 DIRECT_MIN_HOUR_VOLUME = 3
 DIRECT_MIN_DAY_VOLUME = 10
 DIRECT_MAX_AGE_S = 6 * 3600
+QUOTE_RETENTION_S = 8 * 86400  # 화면이 쓰는 가장 긴 선이 7일이다
 
 
 def extract_direct_rows(
@@ -511,6 +518,17 @@ def extract_direct_rows(
     return rows
 
 
+def store_quote_rows(conn: sqlite3.Connection, rows: list[tuple[str, int, str, str, float, int]]) -> None:
+    """extract_direct_rows 결과를 (리그, 정시)별 압축 덩어리로 저장한다."""
+    grouped: dict[tuple[str, int], list[list[Any]]] = {}
+    for league, hour_ts, quote, item_id, price, volume in rows:
+        grouped.setdefault((league, hour_ts), []).append([quote, item_id, float(f"{price:.7g}"), volume])
+    conn.executemany(
+        "INSERT OR REPLACE INTO quote_blobs (league, hour_ts, data) VALUES (?, ?, ?)",
+        [(lg, ts, zlib.compress(json.dumps(v, separators=(",", ":")).encode(), 9)) for (lg, ts), v in grouped.items()],
+    )
+
+
 def _sig(v: float) -> float:
     """유효숫자 5자리. 디바인 단가는 0.003처럼 작아서 소수 2자리 반올림은 값을 없앤다."""
     return float(f"{v:.5g}")
@@ -519,12 +537,12 @@ def _sig(v: float) -> float:
 def direct_fields(conn: sqlite3.Connection, league: str, latest_ts: int) -> dict[str, dict[str, Any]]:
     """품목별 `{화폐}_direct*` 필드. 기준에 못 미치는 화폐는 넣지 않는다."""
     grouped: dict[tuple[str, str], list[tuple[int, float, int]]] = {}
-    for item_id, quote, ts, price, vol in conn.execute(
-        "SELECT item_id, quote, hour_ts, price, volume FROM quote_prices"
-        " WHERE league = ? AND hour_ts > ? AND hour_ts <= ? ORDER BY item_id, quote, hour_ts",
+    for ts, blob in conn.execute(
+        "SELECT hour_ts, data FROM quote_blobs WHERE league = ? AND hour_ts > ? AND hour_ts <= ? ORDER BY hour_ts",
         (league, latest_ts - 7 * 86400, latest_ts),
     ):
-        grouped.setdefault((str(item_id), str(quote)), []).append((int(ts), float(price), int(vol)))
+        for quote, item_id, price, vol in json.loads(zlib.decompress(blob)):
+            grouped.setdefault((str(item_id), str(quote)), []).append((int(ts), float(price), int(vol)))
     out: dict[str, dict[str, Any]] = {}
     for (item_id, quote), seq in grouped.items():
         day_volume = sum(v for ts, _p, v in seq if ts > latest_ts - 24 * 3600)
