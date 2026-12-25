@@ -219,6 +219,12 @@ def init_db(conn: sqlite3.Connection) -> None:
         )
         """
     )
+    conn.execute(
+        "CREATE TABLE IF NOT EXISTS quote_prices (league TEXT NOT NULL, hour_ts INTEGER NOT NULL,"
+        " quote TEXT NOT NULL, item_id TEXT NOT NULL, price REAL NOT NULL, volume INTEGER NOT NULL,"
+        " PRIMARY KEY (league, hour_ts, quote, item_id))"
+    )
+    conn.execute("CREATE TABLE IF NOT EXISTS quote_hours (hour_ts INTEGER PRIMARY KEY)")
     conn.execute("CREATE INDEX IF NOT EXISTS idx_snapshots_league_ts ON snapshots (league, hour_ts)")
     conn.execute("CREATE INDEX IF NOT EXISTS idx_snapshots_league_item_ts ON snapshots (league, item_id, hour_ts)")
     conn.execute(
@@ -331,6 +337,9 @@ def collect_snapshots(
     cur = now - (now % 3600)
     candidates = [cur - h * 3600 for h in range(0, max(0, backfill_hours) + 1)]
     existing = {row[0] for row in conn.execute("SELECT hour_ts FROM collected_hours").fetchall()}
+    if game == "poe2":
+        # 직거래 값이 아직 없는 정시는 다시 받는다 (한 번에 max_fetch 시간씩 채워진다).
+        existing &= {row[0] for row in conn.execute("SELECT hour_ts FROM quote_hours").fetchall()}
     missing = [h for h in candidates if h not in existing][: max(1, max_fetch)]
     if not missing:
         return 0
@@ -366,6 +375,13 @@ def collect_snapshots(
             """,
             rows,
         )
+        if game == "poe2":
+            conn.executemany(
+                "INSERT OR REPLACE INTO quote_prices (league, hour_ts, quote, item_id, price, volume)"
+                " VALUES (?, ?, ?, ?, ?, ?)",
+                extract_direct_rows(hour_ts, markets, base_names, game=game),
+            )
+            conn.execute("INSERT OR REPLACE INTO quote_hours (hour_ts) VALUES (?)", (hour_ts,))
         conn.execute(
             "INSERT OR REPLACE INTO collected_hours (hour_ts, fetched_at) VALUES (?, ?)",
             (hour_ts, now),
@@ -381,6 +397,8 @@ def prune_old_data(conn: sqlite3.Connection, retention_days: int = 14, now_ts: i
     cutoff = now - retention_days * 86400
     cur1 = conn.execute("DELETE FROM snapshots WHERE hour_ts < ?", (cutoff,))
     cur2 = conn.execute("DELETE FROM collected_hours WHERE hour_ts < ?", (cutoff,))
+    conn.execute("DELETE FROM quote_prices WHERE hour_ts < ?", (cutoff,))
+    conn.execute("DELETE FROM quote_hours WHERE hour_ts < ?", (cutoff,))
     deleted = (cur1.rowcount or 0) + (cur2.rowcount or 0)
     conn.commit()
     if deleted > 0:
@@ -454,6 +472,79 @@ def pick_league(conn: sqlite3.Connection, preferred: str | None = None, game: st
         if standard and newest_all - mx_by_league[seasonal[0]] > POE2_SEASON_ENDED_GAP_S:
             return standard
     return seasonal[0] if seasonal else leagues[0]
+
+
+# PoE2 직거래가 (제보 2026-12-25): 대표값(chaos/exalted)은 거래가 많은 디바인 페어 환산일 수 있어
+# 거래소에서 보이는 엑잘가와 달랐다(경악의 에센스 293 vs 189). 대표값은 그대로 두고, 화폐마다
+# 그 화폐와 직접 거래한 페어만으로 만든 값을 별도 필드(`exalted_direct`·`chaos_direct`·`divine_direct`)로 낸다.
+# 거래가 아주 적으면 1건짜리 값이 튀므로(실측 107 vs 488) 아래 기준을 넘을 때만 낸다.
+DIRECT_QUOTES: dict[str, str] = {"exalted": EXALTED, "chaos": CHAOS, "divine": DIVINE}
+DIRECT_MIN_HOUR_VOLUME = 3
+DIRECT_MIN_DAY_VOLUME = 10
+DIRECT_MAX_AGE_S = 6 * 3600
+
+
+def extract_direct_rows(
+    hour_ts: int, markets: list[dict[str, Any]], base_names: dict[str, str], game: str = "poe2",
+) -> list[tuple[str, int, str, str, float, int]]:
+    """엑잘·카오스·디바인과 직접 거래한 페어의 (리그, 정시, 화폐, 품목, 그 화폐로 1개 가격, 품목 거래 수).
+
+    화폐끼리의 페어(예: 디바인↔카오스)는 양쪽 방향으로 한 줄씩 낸다.
+    """
+    rows: list[tuple[str, int, str, str, float, int]] = []
+    for m in markets:
+        lg = str(m.get("league") or "").strip()
+        pair = m.get("market_pair") or []
+        if not lg or "(PL" in lg or "PL" in lg.split() or len(pair) != 2:
+            continue
+        vol = m.get("volume_traded") or {}
+        for quote, meta in DIRECT_QUOTES.items():
+            if meta not in pair:
+                continue
+            other = pair[0] if pair[1] == meta else pair[1]
+            if other == meta:
+                continue
+            slug = slugify(base_names.get(other) or KNOWN.get(other) or "")
+            vol_quote, vol_other = vol.get(meta) or 0, vol.get(other) or 0
+            if slug and vol_quote and vol_other:
+                rows.append((lg, hour_ts, quote, slug, float(vol_quote) / float(vol_other), int(vol_other)))
+    return rows
+
+
+def _sig(v: float) -> float:
+    """유효숫자 5자리. 디바인 단가는 0.003처럼 작아서 소수 2자리 반올림은 값을 없앤다."""
+    return float(f"{v:.5g}")
+
+
+def direct_fields(conn: sqlite3.Connection, league: str, latest_ts: int) -> dict[str, dict[str, Any]]:
+    """품목별 `{화폐}_direct*` 필드. 기준에 못 미치는 화폐는 넣지 않는다."""
+    grouped: dict[tuple[str, str], list[tuple[int, float, int]]] = {}
+    for item_id, quote, ts, price, vol in conn.execute(
+        "SELECT item_id, quote, hour_ts, price, volume FROM quote_prices"
+        " WHERE league = ? AND hour_ts > ? AND hour_ts <= ? ORDER BY item_id, quote, hour_ts",
+        (league, latest_ts - 7 * 86400, latest_ts),
+    ):
+        grouped.setdefault((str(item_id), str(quote)), []).append((int(ts), float(price), int(vol)))
+    out: dict[str, dict[str, Any]] = {}
+    for (item_id, quote), seq in grouped.items():
+        day_volume = sum(v for ts, _p, v in seq if ts > latest_ts - 24 * 3600)
+        solid = [(ts, p, v) for ts, p, v in seq if v >= DIRECT_MIN_HOUR_VOLUME]
+        if day_volume < DIRECT_MIN_DAY_VOLUME or not solid or latest_ts - solid[-1][0] > DIRECT_MAX_AGE_S:
+            continue
+        last_ts, last, _vol = solid[-1]
+        before = [p for ts, p, _v in solid if last_ts - 6 * 3600 <= ts < last_ts]
+        avg = sum(before) / len(before) if before else None
+        fields = out.setdefault(item_id, {})
+        key = f"{quote}_direct"
+        fields[key] = _sig(last)
+        fields[f"{key}_change_6h_pct"] = round((last - avg) / avg * 100.0, 2) if avg else None
+        fields[f"{key}_sparkline_24h"] = [_sig(p) for ts, p, _v in solid if ts > latest_ts - 24 * 3600][-24:]
+        if quote == "exalted":  # 7일 선은 엑잘만 (화면이 쓰는 것만 싣는다)
+            buckets: dict[int, list[float]] = {}
+            for ts, p, _v in solid:
+                buckets.setdefault(ts // 21600, []).append(p)
+            fields[f"{key}_sparkline_7d"] = [_sig(sum(b) / len(b)) for _k, b in sorted(buckets.items())][-28:]
+    return out
 
 
 def _sanitize_series(vals: list[float], *, ref_vals: list[float] | None = None) -> list[float]:
@@ -1022,6 +1113,10 @@ def build_summary_poe2(conn: sqlite3.Connection, league: str) -> dict[str, Any]:
             }
         )
 
+    for item_id, fields in direct_fields(conn, league, latest_ts).items():
+        if item_id in items:
+            items[item_id].update(fields)
+
     return {
         "game": "poe2",
         "currency_unit": "ex",
@@ -1030,6 +1125,8 @@ def build_summary_poe2(conn: sqlite3.Connection, league: str) -> dict[str, Any]:
         "league": league,
         "divine_to_exalted": div_exalted,
         "divine_to_chaos": div_exalted,
+        # 이 파일이 화폐별 직거래값을 싣는다는 표시. 표시가 있는데 품목에 값이 없으면 "거래 없음"이다.
+        "direct_quotes": sorted(DIRECT_QUOTES),
         "top_spikes": top_spikes,
         "top_meaningful_spikes": top_meaningful_spikes,
         "items": items,
