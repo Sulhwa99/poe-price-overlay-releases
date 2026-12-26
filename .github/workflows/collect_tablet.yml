@@ -1,0 +1,36 @@
+name: Collect Tablet Prices
+
+# 희귀 서판 예상 금액의 자료 채우기 (2026-12-26). 카카오 거래소를 한 번에 검색 12번 + 조회 12번(약 3분) 부르고
+# 결과의 가격·옵션 id 만 수집 서버로 보낸다. 429·401/403 이 나오면 재시도 없이 멈춘다.
+# 무기 수집이 끝날 때마다(약 한 시간에 한 번) 이어서 돈다. 자동 실행은 저장소 변수 TABLET_COLLECT_ENABLED 가 'true' 일 때만.
+# 끄려면 그 변수를 지우거나 'false' 로 바꾼다. 수동 실행(Run workflow)은 언제든 된다.
+# 공개 저장소(Sulhwa99/poe-price-overlay-releases)에 같은 경로로 복사해 쓴다.
+# 필요한 파일: scripts/test_poe2_trade_access.py, scripts/affix_value/{collect,relay_feed}.py
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Collect Weapon Curve"]
+    types: [completed]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: collect-tablet
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.event_name == 'workflow_dispatch' || (vars.TABLET_COLLECT_ENABLED == 'true' && github.event.workflow_run.conclusion != 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - name: Collect
+        env:
+          POE_UA_VERSION: collector
+          POE_UA_CONTACT: ${{ vars.POE_UA_CONTACT || 'https://github.com/Sulhwa99/poe-price-overlay-releases/issues' }}
+        run: python scripts/affix_value/relay_feed.py
