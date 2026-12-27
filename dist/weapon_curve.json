@@ -2020,7 +2020,7 @@
     "collected_at": "2026-12-27T20:42Z"
    },
    "edps": {
-    "d_top": 491.7,
+    "d_top": 496.5,
     "points": [
      {
       "dps_min": null,
@@ -2031,51 +2031,24 @@
       "max": 1.0,
       "unknown_currency": 0,
       "sample": {
-       "base": "Hungering Longsword",
-       "dps": 68.1,
+       "base": "Dread Longsword",
+       "dps": 0.0,
        "price": {
         "amount": 1.0,
         "currency": "exalted"
        },
        "price_ex": 1.0,
        "mods": [
-        "Leeches 14.58% of Physical Damage as Life",
-        "Adds 43 to 66 Fire Damage",
-        "Gain 56 Life per enemy killed",
-        "Leeches 8.62% of Physical Damage as Mana",
-        "Causes 53% increased Stun Buildup"
+        "Intimidate enemies in your Presence on kill",
+        "Gain 23 Life per enemy killed"
        ]
       }
      },
      {
-      "dps_min": 147.5,
+      "dps_min": 148.9,
       "total": 10000,
       "n": 10,
-      "min": 0.71,
-      "median": 1.0,
-      "max": 1.0,
-      "unknown_currency": 0,
-      "sample": {
-       "base": "Lithe Blade",
-       "dps": 176.8,
-       "price": {
-        "amount": 1.0,
-        "currency": "regal"
-       },
-       "price_ex": 0.71,
-       "mods": [
-        "Adds 36 to 74 Fire Damage",
-        "Adds 59 to 103 Cold Damage",
-        "+29 to Dexterity",
-        "Gain 26 Life per enemy killed"
-       ]
-      }
-     },
-     {
-      "dps_min": 221.3,
-      "total": 10000,
-      "n": 10,
-      "min": 0.71,
+      "min": 0.81,
       "median": 1.0,
       "max": 1.0,
       "unknown_currency": 0,
@@ -2086,7 +2059,7 @@
         "amount": 1.0,
         "currency": "regal"
        },
-       "price_ex": 0.71,
+       "price_ex": 0.81,
        "mods": [
         "Adds 32 to 49 Fire Damage",
         "Adds 50 to 73 Cold Damage",
@@ -2098,7 +2071,33 @@
       }
      },
      {
-      "dps_min": 295.0,
+      "dps_min": 223.4,
+      "total": 10000,
+      "n": 10,
+      "min": 0.81,
+      "median": 1.0,
+      "max": 1.0,
+      "unknown_currency": 0,
+      "sample": {
+       "base": "Lithe Blade",
+       "dps": 263.3,
+       "price": {
+        "amount": 1.0,
+        "currency": "regal"
+       },
+       "price_ex": 0.81,
+       "mods": [
+        "Adds 32 to 49 Fire Damage",
+        "Adds 50 to 73 Cold Damage",
+        "Adds 6 to 132 Lightning Damage",
+        "18% increased Attack Speed",
+        "+17 to Dexterity",
+        "Gain 31 Mana per enemy killed"
+       ]
+      }
+     },
+     {
+      "dps_min": 297.9,
       "total": 10000,
       "n": 10,
       "min": 1.0,
@@ -2106,35 +2105,8 @@
       "max": 1.0,
       "unknown_currency": 0,
       "sample": {
-       "base": "Tyrant Blade",
-       "dps": 324.1,
-       "price": {
-        "amount": 1.0,
-        "currency": "exalted"
-       },
-       "price_ex": 1.0,
-       "mods": [
-        "Intimidate enemies in your Presence on kill",
-        "Adds 16 to 23 Physical Damage",
-        "Adds 110 to 160 Cold Damage",
-        "Adds 11 to 157 Lightning Damage",
-        "23% increased Attack Speed",
-        "Causes 44% increased Stun Buildup",
-        "30% increased Critical Hit Chance"
-       ]
-      }
-     },
-     {
-      "dps_min": 368.8,
-      "total": 9569,
-      "n": 10,
-      "min": 1.0,
-      "median": 10.0,
-      "max": 14.0,
-      "unknown_currency": 0,
-      "sample": {
        "base": "Ornate Longsword",
-       "dps": 371.9,
+       "dps": 322.5,
        "price": {
         "amount": 1.0,
         "currency": "exalted"
@@ -2142,10 +2114,40 @@
        "price_ex": 1.0,
        "mods": [
         "Bejewelled",
-        "Adds 125 to 190 Fire Damage",
-        "Adds 10 to 270 Lightning Damage",
-        "Gain 84 Life per enemy killed",
-        "Gain 23 Mana per enemy killed"
+        "37% increased Physical Damage",
+        "Adds 93 to 150 Fire Damage",
+        "Adds 9 to 264 Lightning Damage",
+        "+90 to Accuracy Rating",
+        "+10% to Critical Damage Bonus",
+        "Leeches 8.03% of Physical Damage as Life",
+        "Causes 51% increased Stun Buildup"
+       ]
+      }
+     },
+     {
+      "dps_min": 372.4,
+      "total": 9461,
+      "n": 10,
+      "min": 5.0,
+      "median": 14.0,
+      "max": 16.42,
+      "unknown_currency": 0,
+      "sample": {
+       "base": "Greatsword",
+       "dps": 388.8,
+       "price": {
+        "amount": 5.0,
+        "currency": "exalted"
+       },
+       "price_ex": 5.0,
+       "mods": [
+        "25% increased Melee Strike Range with this weapon",
+        "Adds 62 to 105 Cold Damage",
+        "Adds 6 to 197 Lightning Damage",
+        "+19% to Critical Damage Bonus",
+        "Gain 19 Mana per enemy killed",
+        "Adds 67 to 130 Fire Damage",
+        "25% increased Attack Speed"
        ]
       }
      }
@@ -2157,23 +2159,23 @@
      "buckets": [
       {
        "dps_lo": 450,
-       "n": 23,
-       "min": 60.16,
-       "p25": 172.96,
-       "median": 300.8,
-       "p75": 697.52,
+       "n": 28,
+       "min": 82.1,
+       "p25": 94.42,
+       "median": 270.93,
+       "p75": 760.24,
        "sample": {
         "base": "Twilight Longsword",
-        "dps": 462.8,
+        "dps": 469.7,
         "price": {
-         "amount": 20.0,
+         "amount": 15.0,
          "currency": "chaos"
         },
-        "price_ex": 300.79999999999995,
+        "price_ex": 246.3,
         "mods": [
          "Bejewelled",
          "No Physical Damage",
-         "Adds 246 to 359 Fire Damage",
+         "Adds 264 to 350 Fire Damage",
          "22% increased Attack Speed",
          "Hits with this Weapon always Ignite targets that are on Full Life",
          "Gain 12% of Damage as Extra Fire Damage per Sacrificial Flame",
@@ -2183,24 +2185,24 @@
       },
       {
        "dps_lo": 475,
-       "n": 19,
-       "min": 60.16,
-       "p25": 210.56,
-       "median": 697.52,
-       "p75": 1046.28,
+       "n": 15,
+       "min": 213.46,
+       "p25": 328.4,
+       "median": 1140.36,
+       "p75": 5131.62,
        "sample": {
         "base": "Twilight Longsword",
-        "dps": 491.4,
+        "dps": 489.8,
         "price": {
-         "amount": 2.0,
+         "amount": 3.0,
          "currency": "divine"
         },
-        "price_ex": 697.52,
+        "price_ex": 1140.3600000000001,
         "mods": [
          "Bejewelled",
          "No Physical Damage",
-         "Adds 260 to 404 Fire Damage",
-         "18% increased Attack Speed",
+         "Adds 265 to 406 Fire Damage",
+         "17% increased Attack Speed",
          "Hits with this Weapon always Ignite targets that are on Full Life",
          "Gain 12% of Damage as Extra Fire Damage per Sacrificial Flame",
          "Gain 1 Frenzy Charge every 1 second while at maximum Sacrificial Flame"
@@ -2209,24 +2211,24 @@
       },
       {
        "dps_lo": 500,
-       "n": 4,
-       "min": 5231.4,
-       "p25": 5231.4,
-       "median": 6452.06,
-       "p75": 44466.9,
+       "n": 3,
+       "min": 5701.8,
+       "p25": 10453.3,
+       "median": 15204.8,
+       "p75": 91989.04,
        "sample": {
         "base": "Twilight Longsword",
-        "dps": 508.0,
+        "dps": 502.9,
         "price": {
-         "amount": 22.0,
+         "amount": 40.0,
          "currency": "divine"
         },
-        "price_ex": 7672.719999999999,
+        "price_ex": 15204.8,
         "mods": [
          "Bejewelled",
          "No Physical Damage",
-         "Adds 267 to 397 Fire Damage",
-         "22% increased Attack Speed",
+         "Adds 268 to 407 Fire Damage",
+         "19% increased Attack Speed",
          "Hits with this Weapon always Ignite targets that are on Full Life",
          "Gain 12% of Damage as Extra Fire Damage per Sacrificial Flame",
          "Gain 1 Frenzy Charge every 1 second while at maximum Sacrificial Flame"
@@ -2235,7 +2237,7 @@
       }
      ]
     },
-    "collected_at": "2026-12-27T13:39Z"
+    "collected_at": "2026-12-27T21:42Z"
    }
   },
   "weapon.dagger": {
@@ -3214,5 +3216,5 @@
   }
  },
  "host": "https://www.pathofexile.com",
- "updated_at": "2026-12-27T20:42Z"
+ "updated_at": "2026-12-27T21:42Z"
 }
