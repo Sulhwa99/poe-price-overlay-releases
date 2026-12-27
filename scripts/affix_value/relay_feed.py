@@ -35,7 +35,7 @@ import test_poe2_trade_access as ta  # noqa: E402
 COLLECT_URL = "https://poe-collect-relay.sulhwa-poe-relay.workers.dev/collect"
 # relay-collect/worker.js 의 MAP_VALUABLE, 앱 map_estimate.py 의 VALUABLE 과 같아야 한다.
 VALUABLE = {
-    "의식 서판": ("stat_4219853180",),
+    "의식 서판": ("stat_120737942", "stat_4219853180"),
     "심연 서판": ("stat_2722831300", "stat_3550168289"),
     "환영 서판": ("stat_900933517", "stat_3962960008", "stat_2065500219"),
     "탐험 서판": ("stat_3653794255",),
@@ -43,7 +43,16 @@ VALUABLE = {
     "감독관 서판": ("stat_588512487", "stat_3550168289"),
     "방사능 노출 서판": ("stat_588512487", "stat_2065500219"),
 }
-JOBS = tuple((name, stat) for name, stats in VALUABLE.items() for stat in (None, *stats))
+# 겹친 옵션 조합의 값. 앱 map_estimate.py 의 BUNDLES, worker.js 의 MAP_BUNDLES 와 같아야 한다.
+_EXP3 = ("stat_3653794255", "stat_2905096233", "stat_2065500219")
+BUNDLES = {
+    "탐험 서판": ((_EXP3, None), (_EXP3 + ("stat_2306002879",), (30, 20, 10, 10))),
+    "심연 서판": ((("stat_2722831300", "stat_588512487"), None),),
+    "방사능 노출 서판": ((("stat_588512487", "stat_3793155082"), None),),
+    "균열 서판": ((("stat_472809816", "stat_2778285247"), None),),
+}
+JOBS = tuple((name, stat) for name, stats in VALUABLE.items() for stat in (None, *stats)) + tuple(
+    (name, bundle) for name, bundles in BUNDLES.items() for bundle in bundles)
 JOBS_PER_RUN = 12
 ROWS = 10
 MIN_ROWS = 3
@@ -58,10 +67,19 @@ def jobs_for(hour: int, count: int = JOBS_PER_RUN) -> list[tuple[str, str | None
     return [JOBS[(start + i) % len(JOBS)] for i in range(min(count, len(JOBS)))]
 
 
-def build_query(name: str, stat: str | None) -> dict:
+def job_filters(stat: str | tuple | None) -> list[list]:
+    """검색 조건 [[옵션 id, 최소값 또는 None]]. stat = 옵션 하나, 조합 (옵션들, 최소값들), 또는 None."""
+    if stat is None:
+        return []
+    ids, mins = ((stat,), None) if isinstance(stat, str) else stat
+    return [[f"explicit.{i}", mins[n] if mins else None] for n, i in enumerate(ids)]
+
+
+def build_query(name: str, stat: str | tuple | None) -> dict:
     """희귀 서판만. 비싼 옵션이 정해지지 않은 검색은 비싼 옵션이 붙은 매물을 빼고 읽는다."""
     if stat:
-        group = {"type": "and", "filters": [{"id": f"explicit.{stat}"}]}
+        group = {"type": "and", "filters": [{"id": i} if v is None else {"id": i, "value": {"min": v}}
+                                             for i, v in job_filters(stat)]}
     else:
         group = {"type": "not", "filters": [{"id": f"explicit.{s}"} for s in VALUABLE[name]]}
     stats = [{"type": "and", "filters": []}, group] if group["type"] == "not" and group["filters"] else (
@@ -113,12 +131,12 @@ def listing(res: dict, rates: dict) -> dict | None:
             "r": rarity if rarity in ("rare", "magic", "normal") else None, "mods": mods[:12], "props": props[:8]}
 
 
-def build_batch(league: str, name: str, stat: str | None, results: list, total: int, rates: dict) -> dict | None:
+def build_batch(league: str, name: str, stat: str | tuple | None, results: list, total: int, rates: dict) -> dict | None:
     rows = [r for r in (listing(x, rates) for x in results[:ROWS]) if r is not None]
     if len(rows) < MIN_ROWS:
         return None
     return {"v": 1, "kind": "map", "league": league, "day": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
-            "type": name, "tier": None, "mode": "instant", "filters": [[f"explicit.{stat}", None]] if stat else [],
+            "type": name, "tier": None, "mode": "instant", "filters": job_filters(stat),
             "total": total, "rows": rows}
 
 
