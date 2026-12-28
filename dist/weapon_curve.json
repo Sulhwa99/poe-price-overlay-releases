@@ -2046,7 +2046,7 @@
     "collected_at": "2026-12-28T11:54Z"
    },
    "edps": {
-    "d_top": 496.5,
+    "d_top": 495.5,
     "points": [
      {
       "dps_min": null,
@@ -2054,88 +2054,89 @@
       "n": 10,
       "min": 1.0,
       "median": 1.0,
-      "max": 1.0,
+      "max": 1.08,
       "unknown_currency": 0,
       "sample": {
-       "base": "Flourished Longsword",
-       "dps": 52.8,
+       "base": "Ritual Sword",
+       "dps": 0.0,
        "price": {
         "amount": 1.0,
         "currency": "exalted"
        },
        "price_ex": 1.0,
        "mods": [
-        "Adds 10 to 21 Fire Damage",
-        "Adds 1 to 56 Lightning Damage",
-        "+140 to Accuracy Rating",
-        "+19 to Dexterity",
-        "Gain 11 Mana per enemy killed",
-        "Causes 36% increased Stun Buildup"
+        "Breaks 10 Armour on Hit",
+        "17% increased Physical Damage",
+        "+155 to Accuracy Rating",
+        "10% increased Attack Speed",
+        "Gain 9 Life per enemy killed"
        ]
       }
      },
      {
-      "dps_min": 148.9,
+      "dps_min": 148.7,
       "total": 10000,
       "n": 10,
-      "min": 1.0,
+      "min": 0.34,
       "median": 1.0,
-      "max": 1.03,
+      "max": 1.08,
       "unknown_currency": 0,
       "sample": {
        "base": "Flamberge",
-       "dps": 169.4,
+       "dps": 170.8,
        "price": {
         "amount": 1.0,
-        "currency": "exalted"
+        "currency": "transmute"
        },
-       "price_ex": 1.0,
+       "price_ex": 0.34,
        "mods": [
-        "Hits have 10% chance to refresh Bleeding Duration",
-        "Adds 82 to 128 Fire Damage",
-        "Adds 26 to 35 Cold Damage",
-        "94% increased Elemental Damage with Attacks",
-        "35% reduced Attribute Requirements"
+        "Hits have 14% chance to refresh Bleeding Duration",
+        "61% increased Physical Damage",
+        "Adds 8 to 247 Lightning Damage",
+        "+147 to Accuracy Rating",
+        "7% increased Attack Speed",
+        "Gain 25 Mana per enemy killed"
        ]
       }
      },
      {
-      "dps_min": 223.4,
+      "dps_min": 223.0,
       "total": 10000,
       "n": 10,
       "min": 1.0,
       "median": 1.0,
-      "max": 1.0,
+      "max": 1.08,
       "unknown_currency": 0,
       "sample": {
-       "base": "Lithe Blade",
-       "dps": 224.2,
+       "base": "Holy Longsword",
+       "dps": 265.6,
        "price": {
         "amount": 1.0,
         "currency": "exalted"
        },
        "price_ex": 1.0,
        "mods": [
-        "15% increased Physical Damage",
-        "Adds 72 to 98 Cold Damage",
-        "Adds 8 to 167 Lightning Damage",
-        "+38 to Accuracy Rating",
-        "+20% to Critical Damage Bonus",
-        "10% increased Light Radius"
+        "Purifies on Killing Blow",
+        "Adds 5 to 10 Physical Damage",
+        "Adds 60 to 84 Fire Damage",
+        "Adds 14 to 267 Lightning Damage",
+        "25% reduced Attribute Requirements",
+        "Grants 4 Life per Enemy Hit",
+        "Leeches 5.13% of Physical Damage as Mana"
        ]
       }
      },
      {
-      "dps_min": 297.9,
+      "dps_min": 297.3,
       "total": 10000,
       "n": 10,
       "min": 1.0,
       "median": 1.0,
-      "max": 1.0,
+      "max": 2.0,
       "unknown_currency": 0,
       "sample": {
        "base": "Ancestral Sword",
-       "dps": 323.0,
+       "dps": 297.5,
        "price": {
         "amount": 1.0,
         "currency": "exalted"
@@ -2143,39 +2144,39 @@
        "price_ex": 1.0,
        "mods": [
         "Buried Blades are Ancestrally Boosted",
-        "Adds 51 to 97 Fire Damage",
-        "Adds 16 to 25 Cold Damage",
-        "Adds 13 to 273 Lightning Damage",
-        "+17% to Critical Damage Bonus",
-        "Causes 31% increased Stun Buildup",
-        "9% increased Attack Speed"
+        "69% increased Physical Damage",
+        "Adds 104 to 163 Cold Damage",
+        "Adds 5 to 130 Lightning Damage",
+        "+159 to Accuracy Rating",
+        "18% increased Attack Speed",
+        "+31 to Dexterity",
+        "Gain 25 Mana per enemy killed"
        ]
       }
      },
      {
-      "dps_min": 372.4,
-      "total": 9315,
+      "dps_min": 371.6,
+      "total": 9218,
       "n": 10,
-      "min": 8.0,
-      "median": 10.0,
-      "max": 15.89,
+      "min": 10.0,
+      "median": 17.87,
+      "max": 17.87,
       "unknown_currency": 0,
       "sample": {
-       "base": "Twilight Longsword",
-       "dps": 422.6,
+       "base": "Lithe Blade",
+       "dps": 406.6,
        "price": {
-        "amount": 8.0,
+        "amount": 10.0,
         "currency": "exalted"
        },
-       "price_ex": 8.0,
+       "price_ex": 10.0,
        "mods": [
-        "Bejewelled",
-        "No Physical Damage",
-        "Adds 250 to 341 Fire Damage",
-        "14% increased Attack Speed",
-        "Hits with this Weapon always Ignite targets that are on Full Life",
-        "Gain 12% of Damage as Extra Fire Damage per Sacrificial Flame",
-        "Gain 1 Frenzy Charge every 1 second while at maximum Sacrificial Flame"
+        "Adds 98 to 156 Fire Damage",
+        "Adds 11 to 162 Lightning Damage",
+        "+25% to Critical Damage Bonus",
+        "21% increased Attack Speed",
+        "Leeches 9.26% of Physical Damage as Life",
+        "Adds 30 to 61 Cold Damage"
        ]
       }
      }
@@ -2187,24 +2188,24 @@
      "buckets": [
       {
        "dps_lo": 450,
-       "n": 28,
-       "min": 63.56,
-       "p25": 91.37,
-       "median": 286.02,
-       "p75": 710.06,
+       "n": 24,
+       "min": 89.35,
+       "p25": 174.23,
+       "median": 294.86,
+       "p75": 347.63,
        "sample": {
         "base": "Twilight Longsword",
-        "dps": 468.9,
+        "dps": 466.5,
         "price": {
          "amount": 18.0,
          "currency": "chaos"
         },
-        "price_ex": 286.02,
+        "price_ex": 321.66,
         "mods": [
          "Bejewelled",
          "No Physical Damage",
-         "Adds 261 to 352 Fire Damage",
-         "22% increased Attack Speed",
+         "Adds 261 to 361 Fire Damage",
+         "20% increased Attack Speed",
          "Hits with this Weapon always Ignite targets that are on Full Life",
          "Gain 12% of Damage as Extra Fire Damage per Sacrificial Flame",
          "Gain 1 Frenzy Charge every 1 second while at maximum Sacrificial Flame"
@@ -2213,24 +2214,24 @@
       },
       {
        "dps_lo": 475,
-       "n": 15,
-       "min": 206.57,
-       "p25": 929.79,
-       "median": 1065.09,
-       "p75": 3550.3,
+       "n": 19,
+       "min": 232.31,
+       "p25": 402.08,
+       "median": 695.26,
+       "p75": 1042.89,
        "sample": {
         "base": "Twilight Longsword",
-        "dps": 489.8,
+        "dps": 493.8,
         "price": {
-         "amount": 3.0,
+         "amount": 2.0,
          "currency": "divine"
         },
-        "price_ex": 1065.09,
+        "price_ex": 695.26,
         "mods": [
          "Bejewelled",
          "No Physical Damage",
-         "Adds 265 to 406 Fire Damage",
-         "17% increased Attack Speed",
+         "Adds 251 to 403 Fire Damage",
+         "21% increased Attack Speed",
          "Hits with this Weapon always Ignite targets that are on Full Life",
          "Gain 12% of Damage as Extra Fire Damage per Sacrificial Flame",
          "Gain 1 Frenzy Charge every 1 second while at maximum Sacrificial Flame"
@@ -2240,23 +2241,23 @@
       {
        "dps_lo": 500,
        "n": 3,
-       "min": 5325.45,
-       "p25": 5325.45,
-       "median": 5325.45,
-       "p75": 81479.38,
+       "min": 5214.45,
+       "p25": 6431.15,
+       "median": 7647.86,
+       "p75": 80997.79,
        "sample": {
         "base": "Twilight Longsword",
-        "dps": 503.6,
+        "dps": 508.0,
         "price": {
-         "amount": 15.0,
+         "amount": 22.0,
          "currency": "divine"
         },
-        "price_ex": 5325.45,
+        "price_ex": 7647.86,
         "mods": [
          "Bejewelled",
          "No Physical Damage",
-         "Adds 257 to 410 Fire Damage",
-         "21% increased Attack Speed",
+         "Adds 267 to 397 Fire Damage",
+         "22% increased Attack Speed",
          "Hits with this Weapon always Ignite targets that are on Full Life",
          "Gain 12% of Damage as Extra Fire Damage per Sacrificial Flame",
          "Gain 1 Frenzy Charge every 1 second while at maximum Sacrificial Flame"
@@ -2265,7 +2266,7 @@
       }
      ]
     },
-    "collected_at": "2026-12-28T05:42Z"
+    "collected_at": "2026-12-28T13:42Z"
    }
   },
   "weapon.dagger": {
@@ -3391,5 +3392,5 @@
   }
  },
  "host": "https://www.pathofexile.com",
- "updated_at": "2026-12-28T11:54Z"
+ "updated_at": "2026-12-28T13:42Z"
 }
