@@ -4,8 +4,8 @@
 카카오 거래소에서 희귀 서판의 싼 매물을 검색해, 앱의 Ctrl+D 수집(pricing/affix_collect.py)과
 같은 모양의 묶음을 수집 서버(/collect)로 보낸다. 표준 라이브러리만 쓴다.
 
-- 한 번 실행 = 검색 16번 + 조회 16번. 32개 검색(종류별 '비싼 옵션 없는 싼 매물' 7 + 비싼 옵션 13
-  + 옵션 조합 12)을 시각에 따라 돌아가며 하므로 두 시간이면 한 바퀴다.
+- 한 번 실행 = 검색 16번 + 조회 16번. 45개 검색(종류별 '비싼 옵션 없는 싼 매물' 7 + 비싼 옵션 13
+  + 수치 구간 13 + 옵션 조합 12)을 시각에 따라 돌아가며 하므로 세 번이면 한 바퀴다.
 - 보내는 것은 가격·희귀도·옵션 id와 수치·접두/접미뿐이다. 판매자·매물 id·아이템 이름은 남기지 않는다.
 - 429·401/403·HTML·5xx 가 나오면 재시도 없이 그 자리에서 멈춘다.
 
@@ -69,6 +69,22 @@ BUNDLES = {
 }
 JOBS = tuple((name, stat) for name, stats in VALUABLE.items() for stat in (None, *stats)) + tuple(
     (name, bundle) for name, bundles in BUNDLES.items() for bundle in bundles)
+# 수치가 가격에 영향을 주는 옵션만 중위·상위 최소값을 더 본다 (2026-12-29). 최하위는 위의 최소값 없는 검색이 맡는다.
+# 맥롤은 상위 구간에 포함한다 (맥롤 전용 검색은 같은 매물만 반복돼 표본이 쌓이지 않는다).
+THRESHOLDS = {
+    "탐험 서판": (("stat_3653794255", (35, 38)),),
+    "의식 서판": (("stat_4219853180", (50, 60)),),
+    "심연 서판": (("stat_2722831300", (14, 18)),),
+    "방사능 노출 서판": (("stat_2065500219", (12, 14)),),
+    "환영 서판": (("stat_3962960008", (20, 25)), ("stat_2065500219", (12, 14))),
+    "균열 서판": (("stat_3762913035", (2,)),),
+}
+JOBS += tuple(
+    (name, ((stat_id,), (minimum,)))
+    for name, entries in THRESHOLDS.items()
+    for stat_id, minimums in entries
+    for minimum in minimums
+)
 JOBS_PER_RUN = 16
 ROWS = 10
 MIN_ROWS = 3
@@ -77,7 +93,7 @@ _MARKUP_RE = re.compile(r"\[(?:([^\]|]*)\|)?([^\]]*)\]")
 _NUM_RE = re.compile(r"-?\d+(?:\.\d+)?")
 
 
-def jobs_for(hour: int, count: int = JOBS_PER_RUN) -> list[tuple[str, str | None]]:
+def jobs_for(hour: int, count: int = JOBS_PER_RUN) -> list[tuple[str, object]]:
     """시각(1970년부터 몇 번째 시간)마다 이어지는 검색 묶음. 상태 파일 없이 돌아가며 한다."""
     start = hour * count % len(JOBS)
     return [JOBS[(start + i) % len(JOBS)] for i in range(min(count, len(JOBS)))]
@@ -152,7 +168,7 @@ def build_batch(league: str, name: str, stat: str | tuple | None, results: list,
     if len(rows) < MIN_ROWS:
         return None
     return {"v": 1, "kind": "map", "league": league, "day": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
-            "type": name, "tier": None, "mode": "instant", "filters": job_filters(stat),
+            "type": name, "tier": None, "mode": "instant", "src": "c", "filters": job_filters(stat),
             "total": total, "rows": rows}
 
 
