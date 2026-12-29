@@ -506,27 +506,25 @@
       "dps_min": null,
       "total": 10000,
       "n": 10,
-      "min": 0.38,
+      "min": 1.0,
       "median": 1.0,
-      "max": 1.0,
+      "max": 1.12,
       "unknown_currency": 0,
       "sample": {
-       "base": "Cumbrous Crossbow",
-       "dps": 168.0,
+       "base": "Esoteric Crossbow",
+       "dps": 157.3,
        "price": {
         "amount": 1.0,
-        "currency": "transmute"
+        "currency": "exalted"
        },
-       "price_ex": 0.38,
+       "price_ex": 1.0,
        "mods": [
-        "+1 to Ballista Totem Limit",
-        "Adds 22 to 52 Physical Damage",
-        "Adds 5 to 9 Fire Damage",
-        "Adds 5 to 11 Cold Damage",
-        "+31 to Accuracy Rating",
-        "+23 to Strength",
-        "Gain 26 Life per enemy killed",
-        "10% increased Light Radius"
+        "18% chance to double Projectiles of Merging Skills",
+        "Adds 27 to 38 Physical Damage",
+        "Adds 6 to 12 Cold Damage",
+        "+14% to Critical Damage Bonus",
+        "+10 to Dexterity",
+        "25% increased Critical Hit Chance"
        ]
       }
      },
@@ -536,23 +534,25 @@
       "n": 10,
       "min": 1.0,
       "median": 1.0,
-      "max": 1.0,
+      "max": 1.12,
       "unknown_currency": 0,
       "sample": {
-       "base": "Trarthan Cannon",
-       "dps": 329.7,
+       "base": "Extravagant Crossbow",
+       "dps": 300.9,
        "price": {
         "amount": 1.0,
-        "currency": "regal"
+        "currency": "exalted"
        },
        "price_ex": 1.0,
        "mods": [
-        "25% increased Cooldown Recovery Rate for Grenade Skills",
-        "Cannot load or fire Ammunition",
-        "123% increased Physical Damage",
-        "+14% to Critical Damage Bonus",
-        "15% reduced Attribute Requirements",
-        "Grants 5 Life per Enemy Hit"
+        "16% chance to double Projectiles of Merging Skills",
+        "56% increased Physical Damage",
+        "Adds 20 to 28 Physical Damage",
+        "Adds 34 to 52 Fire Damage",
+        "+136 to Accuracy Rating",
+        "17% increased Attack Speed",
+        "Gain 36 Life per enemy killed",
+        "28% increased Critical Hit Chance"
        ]
       }
      },
@@ -566,45 +566,46 @@
       "unknown_currency": 0,
       "sample": {
        "base": "Trarthan Cannon",
-       "dps": 432.6,
+       "dps": 492.1,
        "price": {
         "amount": 1.0,
         "currency": "exalted"
        },
        "price_ex": 1.0,
        "mods": [
-        "35% increased Cooldown Recovery Rate for Grenade Skills",
+        "31% increased Cooldown Recovery Rate for Grenade Skills",
         "Cannot load or fire Ammunition",
-        "88% increased Physical Damage",
-        "Adds 33 to 65 Physical Damage",
-        "15% reduced Attribute Requirements",
-        "Leeches 7.55% of Physical Damage as Life"
+        "138% increased Physical Damage",
+        "Adds 26 to 44 Physical Damage",
+        "+90 to Accuracy Rating",
+        "Gain 28 Life per enemy killed",
+        "55% increased Critical Hit Chance"
        ]
       }
      },
      {
       "dps_min": 573.4,
-      "total": 8737,
+      "total": 8796,
       "n": 10,
       "min": 5.0,
-      "median": 5.5,
-      "max": 9.0,
+      "median": 5.0,
+      "max": 10.0,
       "unknown_currency": 0,
       "sample": {
        "base": "Desolate Crossbow",
-       "dps": 585.4,
+       "dps": 574.0,
        "price": {
         "amount": 5.0,
         "currency": "exalted"
        },
        "price_ex": 5.0,
        "mods": [
-        "17% increased Cooldown Recovery Rate",
-        "295% increased Physical Damage",
+        "22% increased Cooldown Recovery Rate",
+        "288% increased Physical Damage",
         "13% increased Attack Speed",
-        "43% reduced Reload speed",
-        "Leeches 5.63% of Physical Damage as Life",
-        "10% chance to load a bolt into all Crossbow skills on Kill",
+        "53% reduced Reload speed",
+        "Leeches 6.16% of Physical Damage as Life",
+        "18% chance to load a bolt into all Crossbow skills on Kill",
         "Sacrifice 300 Life to not consume the last bolt when firing"
        ]
       }
@@ -616,158 +617,133 @@
      "unknown_currency": 0,
      "buckets": [
       {
-       "dps_lo": 600,
-       "n": 1,
-       "min": 77.88,
-       "p25": 77.88,
-       "median": 77.88,
-       "p75": 77.88,
-       "sample": {
-        "base": "Trarthan Cannon",
-        "dps": 623.7,
-        "price": {
-         "amount": 4.0,
-         "currency": "chaos"
-        },
-        "price_ex": 77.88,
-        "mods": [
-         "25% increased Cooldown Recovery Rate for Grenade Skills",
-         "Cannot load or fire Ammunition",
-         "322% increased Physical Damage",
-         "Hits with this Weapon have no Critical Damage Bonus",
-         "39% reduced Cooldown Recovery Rate",
-         "Gain 1 Explosive Rhythm every 2 times you use a Grenade Skill\n Remove all Explosive Rhythm on reaching 10 to gain Explosive Fervour for 10 Seconds"
-        ]
-       }
-      },
-      {
        "dps_lo": 625,
-       "n": 12,
-       "min": 77.88,
-       "p25": 139.07,
-       "median": 359.03,
-       "p75": 2944.86,
+       "n": 8,
+       "min": 140.0,
+       "p25": 363.35,
+       "median": 928.57,
+       "p75": 5342.18,
        "sample": {
         "base": "Trarthan Cannon",
-        "dps": 643.3,
+        "dps": 635.6,
         "price": {
-         "amount": 1.0,
+         "amount": 2.0,
          "currency": "divine"
         },
-        "price_ex": 359.03,
+        "price_ex": 749.78,
         "mods": [
-         "35% increased Cooldown Recovery Rate for Grenade Skills",
+         "30% increased Cooldown Recovery Rate for Grenade Skills",
          "Cannot load or fire Ammunition",
-         "335% increased Physical Damage",
+         "330% increased Physical Damage",
          "Hits with this Weapon have no Critical Damage Bonus",
-         "40% reduced Cooldown Recovery Rate",
+         "20% reduced Cooldown Recovery Rate",
          "Gain 1 Explosive Rhythm every 2 times you use a Grenade Skill\n Remove all Explosive Rhythm on reaching 10 to gain Explosive Fervour for 10 Seconds"
         ]
        }
       },
       {
        "dps_lo": 650,
-       "n": 14,
-       "min": 77.88,
-       "p25": 366.62,
-       "median": 718.06,
-       "p75": 718.06,
+       "n": 15,
+       "min": 46.14,
+       "p25": 115.35,
+       "median": 749.78,
+       "p75": 937.23,
        "sample": {
         "base": "Trarthan Cannon",
-        "dps": 674.1,
+        "dps": 667.8,
         "price": {
          "amount": 2.0,
          "currency": "divine"
         },
-        "price_ex": 718.06,
+        "price_ex": 749.78,
         "mods": [
-         "29% increased Cooldown Recovery Rate for Grenade Skills",
+         "35% increased Cooldown Recovery Rate for Grenade Skills",
          "Cannot load or fire Ammunition",
-         "356% increased Physical Damage",
+         "352% increased Physical Damage",
          "Hits with this Weapon have no Critical Damage Bonus",
-         "34% reduced Cooldown Recovery Rate",
-         "Gain 1 Explosive Rhythm every 2 times you use a Grenade Skill\n Remove all Explosive Rhythm on reaching 10 to gain Explosive Fervour for 10 Seconds"
+         "27% reduced Cooldown Recovery Rate",
+         "Gain 1 Explosive Rhythm every 1 time you use a Grenade Skill\nRemove all Explosive Rhythm on reaching 10 to gain Explosive Fervour for 10 Seconds"
         ]
        }
       },
       {
        "dps_lo": 675,
-       "n": 14,
-       "min": 136.29,
-       "p25": 390.96,
-       "median": 718.06,
-       "p75": 1346.36,
+       "n": 16,
+       "min": 161.49,
+       "p25": 374.89,
+       "median": 663.26,
+       "p75": 951.64,
        "sample": {
         "base": "Trarthan Cannon",
-        "dps": 699.3,
+        "dps": 695.1,
         "price": {
-         "amount": 2.0,
-         "currency": "divine"
+         "amount": 25.0,
+         "currency": "chaos"
         },
-        "price_ex": 718.06,
+        "price_ex": 576.75,
         "mods": [
-         "30% increased Cooldown Recovery Rate for Grenade Skills",
+         "34% increased Cooldown Recovery Rate for Grenade Skills",
          "Cannot load or fire Ammunition",
-         "373% increased Physical Damage",
+         "370% increased Physical Damage",
          "Hits with this Weapon have no Critical Damage Bonus",
-         "34% reduced Cooldown Recovery Rate",
+         "31% reduced Cooldown Recovery Rate",
          "Gain 1 Explosive Rhythm every 1 time you use a Grenade Skill\nRemove all Explosive Rhythm on reaching 10 to gain Explosive Fervour for 10 Seconds"
         ]
        }
       },
       {
        "dps_lo": 700,
-       "n": 6,
-       "min": 359.03,
-       "p25": 718.06,
-       "median": 1256.61,
-       "p75": 2064.42,
+       "n": 7,
+       "min": 749.78,
+       "p25": 749.78,
+       "median": 1499.56,
+       "p75": 2061.89,
        "sample": {
         "base": "Trarthan Cannon",
-        "dps": 715.4,
+        "dps": 707.0,
         "price": {
-         "amount": 5.0,
+         "amount": 4.0,
          "currency": "divine"
         },
-        "price_ex": 1795.1499999999999,
+        "price_ex": 1499.56,
         "mods": [
-         "25% increased Cooldown Recovery Rate for Grenade Skills",
+         "32% increased Cooldown Recovery Rate for Grenade Skills",
          "Cannot load or fire Ammunition",
-         "384% increased Physical Damage",
+         "378% increased Physical Damage",
          "Hits with this Weapon have no Critical Damage Bonus",
-         "32% reduced Cooldown Recovery Rate",
+         "20% reduced Cooldown Recovery Rate",
          "Gain 1 Explosive Rhythm every 2 times you use a Grenade Skill\n Remove all Explosive Rhythm on reaching 10 to gain Explosive Fervour for 10 Seconds"
         ]
        }
       },
       {
        "dps_lo": 725,
-       "n": 3,
-       "min": 1795.15,
-       "p25": 2692.72,
-       "median": 3590.3,
-       "p75": 3590.3,
+       "n": 4,
+       "min": 1874.45,
+       "p25": 1874.45,
+       "median": 2811.67,
+       "p75": 3748.9,
        "sample": {
         "base": "Trarthan Cannon",
-        "dps": 736.4,
+        "dps": 725.9,
         "price": {
-         "amount": 10.0,
+         "amount": 5.0,
          "currency": "divine"
         },
-        "price_ex": 3590.2999999999997,
+        "price_ex": 1874.4499999999998,
         "mods": [
-         "30% increased Cooldown Recovery Rate for Grenade Skills",
+         "31% increased Cooldown Recovery Rate for Grenade Skills",
          "Cannot load or fire Ammunition",
-         "398% increased Physical Damage",
+         "391% increased Physical Damage",
          "Hits with this Weapon have no Critical Damage Bonus",
-         "30% reduced Cooldown Recovery Rate",
+         "23% reduced Cooldown Recovery Rate",
          "Gain 1 Explosive Rhythm every 2 times you use a Grenade Skill\n Remove all Explosive Rhythm on reaching 10 to gain Explosive Fervour for 10 Seconds"
         ]
        }
       }
      ]
     },
-    "collected_at": "2026-12-29T03:41Z"
+    "collected_at": "2026-12-29T12:41Z"
    },
    "edps": {
     "d_top": 471.0,
@@ -3498,5 +3474,5 @@
   }
  },
  "host": "https://www.pathofexile.com",
- "updated_at": "2026-12-29T11:42Z"
+ "updated_at": "2026-12-29T12:41Z"
 }
