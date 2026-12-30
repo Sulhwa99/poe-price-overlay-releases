@@ -1073,15 +1073,15 @@
     "collected_at": "2026-12-30T21:41Z"
    },
    "edps": {
-    "d_top": 611.3,
+    "d_top": 668.5,
     "points": [
      {
       "dps_min": null,
       "total": 100000,
       "n": 10,
-      "min": 0.14,
-      "median": 0.14,
-      "max": 0.29,
+      "min": 0.1,
+      "median": 0.1,
+      "max": 0.1,
       "unknown_currency": 0,
       "sample": {
        "base": "Trarthan Cannon",
@@ -1090,93 +1090,91 @@
         "amount": 1.0,
         "currency": "transmute"
        },
-       "price_ex": 0.14,
+       "price_ex": 0.1,
        "mods": [
-        "31% increased Cooldown Recovery Rate for Grenade Skills",
+        "26% increased Cooldown Recovery Rate for Grenade Skills",
         "Cannot load or fire Ammunition",
-        "15% increased Physical Damage",
-        "+19 to Accuracy Rating",
-        "Gain 9 Mana per enemy killed"
+        "+127 to Accuracy Rating"
        ]
       }
      },
      {
-      "dps_min": 244.5,
-      "total": 38049,
+      "dps_min": 267.4,
+      "total": 28181,
       "n": 10,
-      "min": 0.14,
-      "median": 0.65,
-      "max": 0.65,
-      "unknown_currency": 0,
-      "sample": {
-       "base": "Esoteric Crossbow",
-       "dps": 246.5,
-       "price": {
-        "amount": 1.0,
-        "currency": "transmute"
-       },
-       "price_ex": 0.14,
-       "mods": [
-        "18% chance to double Projectiles of Merging Skills",
-        "41% increased Physical Damage",
-        "Adds 74 to 112 Fire Damage",
-        "Adds 5 to 149 Lightning Damage",
-        "+40 to Accuracy Rating",
-        "Grants 5 Life per Enemy Hit",
-        "10% increased Light Radius"
-       ]
-      }
-     },
-     {
-      "dps_min": 366.8,
-      "total": 7807,
-      "n": 10,
-      "min": 0.65,
+      "min": 0.49,
       "median": 1.0,
-      "max": 1.0,
+      "max": 1.39,
       "unknown_currency": 0,
       "sample": {
-       "base": "Intricate Crossbow",
-       "dps": 377.0,
+       "base": "Gemini Crossbow",
+       "dps": 323.9,
        "price": {
         "amount": 1.0,
         "currency": "regal"
        },
-       "price_ex": 0.65,
+       "price_ex": 0.49,
        "mods": [
-        "15% reduced Movement Speed Penalty from using Skills while moving",
-        "Adds 86 to 135 Fire Damage",
-        "Adds 38 to 45 Cold Damage",
-        "Adds 7 to 146 Lightning Damage",
-        "Leeches 8.55% of Physical Damage as Life",
-        "Leeches 7.75% of Physical Damage as Mana",
-        "Gain 27 Mana per enemy killed"
+        "Rain Skills fire an additional Projectile",
+        "Adds 14 to 24 Physical Damage",
+        "Adds 123 to 208 Fire Damage",
+        "+16% to Critical Damage Bonus",
+        "Leeches 7.7% of Physical Damage as Mana",
+        "Adds 35 to 52 Cold Damage"
        ]
       }
      },
      {
-      "dps_min": 489.0,
-      "total": 1099,
+      "dps_min": 401.1,
+      "total": 4738,
       "n": 10,
-      "min": 124.5,
-      "median": 211.64999999999998,
-      "max": 298.79999999999995,
+      "min": 1.0,
+      "median": 5.0,
+      "max": 7.0,
       "unknown_currency": 0,
       "sample": {
        "base": "Infernal Crossbow",
-       "dps": 494.2,
+       "dps": 470.2,
        "price": {
-        "amount": 5.0,
-        "currency": "chaos"
+        "amount": 1.0,
+        "currency": "exalted"
        },
-       "price_ex": 124.5,
+       "price_ex": 1.0,
        "mods": [
         "20% more Ignite duration",
-        "Adds 111 to 178 Fire Damage",
-        "Adds 39 to 48 Cold Damage",
-        "Adds 12 to 204 Lightning Damage",
-        "Leeches 8.69% of Physical Damage as Life",
-        "Leeches 8.75% of Physical Damage as Mana"
+        "Adds 44 to 62 Fire Damage",
+        "Adds 80 to 128 Cold Damage",
+        "Adds 7 to 239 Lightning Damage",
+        "30% reduced Attribute Requirements",
+        "Gain 24 Mana per enemy killed"
+       ]
+      }
+     },
+     {
+      "dps_min": 534.8,
+      "total": 440,
+      "n": 10,
+      "min": 422.40000000000003,
+      "median": 824.575,
+      "max": 1319.32,
+      "unknown_currency": 0,
+      "sample": {
+       "base": "Flexed Crossbow",
+       "dps": 540.0,
+       "price": {
+        "amount": 20.0,
+        "currency": "chaos"
+       },
+       "price_ex": 422.40000000000003,
+       "mods": [
+        "24% increased Bolt Speed",
+        "Adds 129 to 216 Fire Damage",
+        "Adds 7 to 261 Lightning Damage",
+        "+56 to Accuracy Rating",
+        "35% reduced Attribute Requirements",
+        "Gain 45 Mana per enemy killed",
+        "15% increased Light Radius",
+        "Adds 3 to 6 Physical Damage"
        ]
       }
      }
@@ -1187,138 +1185,113 @@
      "unknown_currency": 0,
      "buckets": [
       {
-       "dps_lo": 500,
-       "n": 13,
-       "min": 1374.08,
-       "p25": 1717.6,
-       "median": 5152.8,
-       "p75": 6870.4,
-       "sample": {
-        "base": "Elegant Crossbow",
-        "dps": 523.9,
-        "price": {
-         "amount": 15.0,
-         "currency": "divine"
-        },
-        "price_ex": 5152.799999999999,
-        "mods": [
-         "Bolts Pierce 1 additional target",
-         "Adds 8 to 135 Lightning Damage",
-         "The final bolt of Crossbow Attacks inflicts Bleeding on Hit",
-         "Adds 211 to 322 Fire Damage",
-         "30% increased effect of Socketed Augment Items",
-         "29% increased Magnitude of Ailments you inflict"
-        ]
-       }
-      },
-      {
        "dps_lo": 525,
-       "n": 14,
-       "min": 2404.64,
-       "p25": 4895.16,
-       "median": 6870.4,
-       "p75": 12796.12,
+       "n": 17,
+       "min": 989.49,
+       "p25": 4617.62,
+       "median": 6596.6,
+       "p75": 12533.54,
        "sample": {
-        "base": "Gemini Crossbow",
-        "dps": 527.2,
+        "base": "Intricate Crossbow",
+        "dps": 542.9,
         "price": {
          "amount": 20.0,
          "currency": "divine"
         },
-        "price_ex": 6870.4,
+        "price_ex": 6596.599999999999,
         "mods": [
-         "Rain Skills fire an additional Projectile",
-         "The final bolt of Crossbow Attacks inflicts Bleeding on Hit",
-         "Adds 14 to 272 Lightning Damage",
-         "+21% to Critical Damage Bonus",
-         "19% increased Attack Speed",
-         "Leeches 8.13% of Physical Damage as Mana",
-         "Adds 44 to 76 Cold Damage",
-         "Adds 56 to 84 Fire Damage"
+         "14% reduced Movement Speed Penalty from using Skills while moving",
+         "Adds 270 to 388 Fire Damage",
+         "Leeches 7.37% of Physical Damage as Mana",
+         "+3 to Level of all Attack Skills",
+         "30% increased Magnitude of Ailments you inflict"
         ]
        }
       },
       {
        "dps_lo": 550,
-       "n": 10,
-       "min": 2404.64,
-       "p25": 3778.72,
-       "median": 6011.6,
-       "p75": 12194.96,
+       "n": 11,
+       "min": 2308.81,
+       "p25": 3628.13,
+       "median": 6969.6,
+       "p75": 20944.21,
        "sample": {
-        "base": "Infernal Crossbow",
-        "dps": 551.0,
+        "base": "Siege Crossbow",
+        "dps": 550.4,
         "price": {
-         "amount": 20.0,
-         "currency": "divine"
+         "amount": 330.0,
+         "currency": "chaos"
         },
-        "price_ex": 6870.4,
+        "price_ex": 6969.6,
         "mods": [
-         "20% more Ignite duration",
-         "Adds 28 to 38 Cold Damage",
-         "Adds 104 to 169 Fire Damage",
-         "Adds 13 to 253 Lightning Damage",
-         "+17 to Strength",
-         "9% increased Attack Speed",
-         "+3 to Level of all Attack Skills"
+         "Grenade Skills Fire an additional Projectile",
+         "+543 to Accuracy Rating",
+         "Adds 137 to 198 Fire Damage",
+         "Adds 4 to 202 Lightning Damage",
+         "Grants 5 Life per Enemy Hit",
+         "21% increased Critical Hit Chance",
+         "15% increased Attack Speed"
         ]
        }
       },
       {
        "dps_lo": 575,
-       "n": 6,
-       "min": 8588.0,
-       "p25": 9017.4,
-       "median": 11679.68,
-       "p75": 23874.64,
+       "n": 8,
+       "min": 2638.64,
+       "p25": 7586.09,
+       "median": 9894.9,
+       "p75": 16161.67,
        "sample": {
-        "base": "Flexed Crossbow",
-        "dps": 579.6,
+        "base": "Siege Crossbow",
+        "dps": 598.3,
         "price": {
-         "amount": 38.0,
+         "amount": 30.0,
          "currency": "divine"
         },
-        "price_ex": 13053.759999999998,
+        "price_ex": 9894.9,
         "mods": [
-         "22% increased Bolt Speed",
-         "Gain 47 Life per enemy killed",
-         "Adds 241 to 360 Fire Damage",
-         "+3 to Level of all Projectile Skills",
-         "15% increased Attack Speed"
+         "Grenade Skills Fire an additional Projectile",
+         "Adds 130 to 213 Fire Damage",
+         "Adds 65 to 95 Cold Damage",
+         "Adds 2 to 205 Lightning Damage",
+         "+10% to Critical Damage Bonus",
+         "Gain 62 Life per enemy killed",
+         "Gain 19 Mana per enemy killed"
         ]
        }
       },
       {
        "dps_lo": 600,
        "n": 5,
-       "min": 12023.2,
-       "p25": 17176.0,
-       "median": 23359.36,
-       "p75": 48092.8,
+       "min": 10554.56,
+       "p25": 11544.05,
+       "median": 26386.4,
+       "p75": 32983.0,
        "sample": {
-        "base": "Desolate Crossbow",
-        "dps": 612.2,
+        "base": "Extravagant Crossbow",
+        "dps": 609.0,
         "price": {
-         "amount": 68.0,
+         "amount": 80.0,
          "currency": "divine"
         },
-        "price_ex": 23359.36,
+        "price_ex": 26386.399999999998,
         "mods": [
-         "16% increased Cooldown Recovery Rate",
-         "Adds 313 to 477 Fire Damage",
-         "Gain 37 Life per enemy killed",
+         "17% chance to double Projectiles of Merging Skills",
+         "The final bolt of Crossbow Attacks inflicts Bleeding on Hit",
+         "Adds 219 to 321 Fire Damage",
+         "Adds 138 to 192 Fire Damage",
          "+3 to Level of all Attack Skills",
-         "29% increased Magnitude of Ailments you inflict"
+         "21% increased Magnitude of Ailments you inflict"
         ]
        }
       },
       {
        "dps_lo": 625,
-       "n": 1,
-       "min": 37100.16,
-       "p25": 37100.16,
-       "median": 37100.16,
-       "p75": 37100.16,
+       "n": 3,
+       "min": 13193.2,
+       "p25": 24407.42,
+       "median": 35621.64,
+       "p75": 50793.82,
        "sample": {
         "base": "Infernal Crossbow",
         "dps": 633.8,
@@ -1326,7 +1299,7 @@
          "amount": 108.0,
          "currency": "divine"
         },
-        "price_ex": 37100.159999999996,
+        "price_ex": 35621.64,
         "mods": [
          "20% more Ignite duration",
          "Adds 102 to 159 Fire Damage",
@@ -1341,30 +1314,131 @@
       {
        "dps_lo": 650,
        "n": 1,
-       "min": 80727.2,
-       "p25": 80727.2,
-       "median": 80727.2,
-       "p75": 80727.2,
+       "min": 39579.6,
+       "p25": 39579.6,
+       "median": 39579.6,
+       "p75": 39579.6,
        "sample": {
-        "base": "Elegant Crossbow",
-        "dps": 674.8,
+        "base": "Desolate Crossbow",
+        "dps": 661.1,
         "price": {
-         "amount": 235.0,
+         "amount": 120.0,
          "currency": "divine"
         },
-        "price_ex": 80727.2,
+        "price_ex": 39579.6,
         "mods": [
-         "Bolts Pierce 1 additional target",
-         "+28 to Dexterity",
-         "Adds 17 to 737 Lightning Damage",
+         "23% increased Cooldown Recovery Rate",
+         "Adds 47 to 69 Cold Damage",
+         "Adds 6 to 306 Lightning Damage",
          "+5 to Level of all Projectile Skills",
-         "15% increased Attack Speed"
+         "Leeches 8.24% of Physical Damage as Mana",
+         "Gain 41 Mana per enemy killed",
+         "Adds 133 to 210 Fire Damage"
+        ]
+       }
+      },
+      {
+       "dps_lo": 675,
+       "n": 2,
+       "min": 18800.31,
+       "p25": 20696.83,
+       "median": 22593.35,
+       "p75": 24489.88,
+       "sample": {
+        "base": "Gemini Crossbow",
+        "dps": 675.9,
+        "price": {
+         "amount": 57.0,
+         "currency": "divine"
+        },
+        "price_ex": 18800.309999999998,
+        "mods": [
+         "Rain Skills fire an additional Projectile",
+         "Adds 29 to 59 Cold Damage",
+         "Adds 270 to 393 Fire Damage",
+         "+3 to Level of all Projectile Skills",
+         "Grants 5 Life per Enemy Hit",
+         "16% increased Attack Speed"
+        ]
+       }
+      },
+      {
+       "dps_lo": 725,
+       "n": 1,
+       "min": 62008.04,
+       "p25": 62008.04,
+       "median": 62008.04,
+       "p75": 62008.04,
+       "sample": {
+        "base": "Siege Crossbow",
+        "dps": 737.2,
+        "price": {
+         "amount": 188.0,
+         "currency": "divine"
+        },
+        "price_ex": 62008.03999999999,
+        "mods": [
+         "Grenade Skills Fire an additional Projectile",
+         "Adds 305 to 492 Fire Damage",
+         "19% increased Attack Speed",
+         "Gain 43 Mana per enemy killed",
+         "+3 to Level of all Attack Skills"
+        ]
+       }
+      },
+      {
+       "dps_lo": 750,
+       "n": 1,
+       "min": 219666.78,
+       "p25": 219666.78,
+       "median": 219666.78,
+       "p75": 219666.78,
+       "sample": {
+        "base": "Extravagant Crossbow",
+        "dps": 751.6,
+        "price": {
+         "amount": 666.0,
+         "currency": "divine"
+        },
+        "price_ex": 219666.78,
+        "mods": [
+         "20% chance to double Projectiles of Merging Skills",
+         "Adds 13 to 323 Lightning Damage",
+         "Adds 129 to 214 Fire Damage",
+         "Adds 88 to 144 Cold Damage",
+         "Loads an additional bolt",
+         "18% increased Attack Speed",
+         "+3 to Level of all Attack Skills"
+        ]
+       }
+      },
+      {
+       "dps_lo": 775,
+       "n": 1,
+       "min": 65966.0,
+       "p25": 65966.0,
+       "median": 65966.0,
+       "p75": 65966.0,
+       "sample": {
+        "base": "Intricate Crossbow",
+        "dps": 782.0,
+        "price": {
+         "amount": 200.0,
+         "currency": "divine"
+        },
+        "price_ex": 65966.0,
+        "mods": [
+         "10% reduced Movement Speed Penalty from using Skills while moving",
+         "Adds 303 to 458 Fire Damage",
+         "19% increased Attack Speed",
+         "35% reduced Attribute Requirements",
+         "+3 to Level of all Attack Skills"
         ]
        }
       }
      ]
     },
-    "collected_at": "2026-12-30T14:41Z"
+    "collected_at": "2026-12-30T22:41Z"
    }
   },
   "weapon.spear": {
@@ -4037,5 +4111,5 @@
   }
  },
  "host": "https://www.pathofexile.com",
- "updated_at": "2026-12-30T21:41Z"
+ "updated_at": "2026-12-30T22:41Z"
 }
