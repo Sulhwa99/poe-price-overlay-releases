@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """서판 예상 금액의 초기 자료 채우기 (2026-12-26 사용자 승인: 깃액션에서 한 시간 24번).
 
-카카오 거래소에서 희귀 서판의 싼 매물을 검색해, 앱의 Ctrl+D 수집(pricing/affix_collect.py)과
+카카오 거래소에서 희귀·마법 서판의 싼 매물을 검색해, 앱의 Ctrl+D 수집(pricing/affix_collect.py)과
 같은 모양의 묶음을 수집 서버(/collect)로 보낸다. 표준 라이브러리만 쓴다.
 
-- 한 번 실행 = 검색 16번 + 조회 16번. 45개 검색(종류별 '비싼 옵션 없는 싼 매물' 7 + 비싼 옵션 13
-  + 수치 구간 13 + 옵션 조합 12)을 시각에 따라 돌아가며 하므로 세 번이면 한 바퀴다.
+- 한 번 실행 = 검색 16번 + 조회 16번. 희귀 서판 검색(비싼 옵션 없는 싼 매물 7 + 비싼 옵션 13
+  + 수치 구간 13 + 옵션 조합 15)과 마법 서판 검색(옵션 0개 7 + 1개 13 + 2개 7)을 시각에 따라
+  돌아가며 하므로 다섯 번이면 한 바퀴다.
+- 마법 서판은 옵션이 2줄까지라 타입만 거는 0옵션(바닥값), 가치 옵션 1개, 2개 조합만 검색한다.
+  GGG 비로그인 제한이 빡빡해져도 옵션 필터 2개 이하로 안전하다.
 - 보내는 것은 가격·희귀도·옵션 id와 수치·접두/접미뿐이다. 판매자·매물 id·아이템 이름은 남기지 않는다.
 - 429·401/403·HTML·5xx 가 나오면 재시도 없이 그 자리에서 멈춘다.
 
@@ -16,6 +19,7 @@
 from __future__ import annotations
 
 import argparse
+from itertools import combinations
 import json
 import os
 import re
@@ -51,7 +55,12 @@ BUNDLES = {
         (("stat_2722831300", "stat_588512487"), None),
         (("stat_2722831300", "stat_3550168289"), None),
     ),
-    "환영 서판": ((("stat_900933517", "stat_3962960008"), None),),
+    "환영 서판": (
+        (("stat_900933517", "stat_3962960008"), None),
+        (("stat_900933517", "stat_2065500219"), None),
+        (("stat_3962960008", "stat_2065500219"), None),
+        (("stat_900933517", "stat_3962960008", "stat_2065500219"), None),
+    ),
     "탐험 서판": (
         (_EXP3, None),
         (_EXP3 + ("stat_2306002879",), (30, 20, 10, 10)),
@@ -67,8 +76,8 @@ BUNDLES = {
         (("stat_3762913035", "stat_472809816"), None),
     ),
 }
-JOBS = tuple((name, stat) for name, stats in VALUABLE.items() for stat in (None, *stats)) + tuple(
-    (name, bundle) for name, bundles in BUNDLES.items() for bundle in bundles)
+JOBS = tuple((name, stat, "rare") for name, stats in VALUABLE.items() for stat in (None, *stats)) + tuple(
+    (name, bundle, "rare") for name, bundles in BUNDLES.items() for bundle in bundles)
 # 수치가 가격에 영향을 주는 옵션만 중위·상위 최소값을 더 본다 (2026-12-29). 최하위는 위의 최소값 없는 검색이 맡는다.
 # 맥롤은 상위 구간에 포함한다 (맥롤 전용 검색은 같은 매물만 반복돼 표본이 쌓이지 않는다).
 THRESHOLDS = {
@@ -80,10 +89,20 @@ THRESHOLDS = {
     "균열 서판": (("stat_3762913035", (2,)),),
 }
 JOBS += tuple(
-    (name, ((stat_id,), (minimum,)))
+    (name, ((stat_id,), (minimum,)), "rare")
     for name, entries in THRESHOLDS.items()
     for stat_id, minimums in entries
     for minimum in minimums
+)
+# 마법 서판 (2026-12-31): 옵션이 2줄까지라 0옵션(바닥값) + 가치 옵션 1개 + 2개 조합만.
+# 0옵션은 타입만 걸고 가격 낮은 순으로 읽어, 매물에 붙은 실제 옵션을 Worker가 cheap/mods/combos로 나눈다.
+# 조합은 1옵션 검색에도 섞여 나오지만 비싼 조합이 상위 10개 밖으로 밀릴 수 있어 따로 검색한다.
+JOBS += tuple((name, None, "magic") for name in VALUABLE)
+JOBS += tuple((name, stat, "magic") for name, stats in VALUABLE.items() for stat in stats)
+JOBS += tuple(
+    (name, ((a, b), None), "magic")
+    for name, stats in VALUABLE.items()
+    for a, b in combinations(stats, 2)
 )
 JOBS_PER_RUN = 16
 ROWS = 10
@@ -93,7 +112,7 @@ _MARKUP_RE = re.compile(r"\[(?:([^\]|]*)\|)?([^\]]*)\]")
 _NUM_RE = re.compile(r"-?\d+(?:\.\d+)?")
 
 
-def jobs_for(hour: int, count: int = JOBS_PER_RUN) -> list[tuple[str, object]]:
+def jobs_for(hour: int, count: int = JOBS_PER_RUN) -> list[tuple[str, object, str]]:
     """시각(1970년부터 몇 번째 시간)마다 이어지는 검색 묶음. 상태 파일 없이 돌아가며 한다."""
     start = hour * count % len(JOBS)
     return [JOBS[(start + i) % len(JOBS)] for i in range(min(count, len(JOBS)))]
@@ -107,17 +126,19 @@ def job_filters(stat: str | tuple | None) -> list[list]:
     return [[f"explicit.{i}", mins[n] if mins else None] for n, i in enumerate(ids)]
 
 
-def build_query(name: str, stat: str | tuple | None) -> dict:
-    """희귀 서판만. 비싼 옵션이 정해지지 않은 검색은 비싼 옵션이 붙은 매물을 빼고 읽는다."""
+def build_query(name: str, stat: str | tuple | None, rarity: str = "rare") -> dict:
+    """서판 검색. 희귀의 싼 매물은 비싼 옵션이 붙은 매물을 빼고 읽고, 마법 0옵션은 타입만 건다."""
     if stat:
-        group = {"type": "and", "filters": [{"id": i} if v is None else {"id": i, "value": {"min": v}}
-                                             for i, v in job_filters(stat)]}
+        stats = [{"type": "and", "filters": [{"id": i} if v is None else {"id": i, "value": {"min": v}}
+                                             for i, v in job_filters(stat)]}]
+    elif rarity == "magic":
+        stats = [{"type": "and", "filters": []}]
     else:
-        group = {"type": "not", "filters": [{"id": f"explicit.{s}"} for s in VALUABLE[name]]}
-    stats = [{"type": "and", "filters": []}, group] if group["type"] == "not" and group["filters"] else (
-        [group] if stat else [{"type": "and", "filters": []}])
+        not_filters = [{"id": f"explicit.{s}"} for s in VALUABLE[name]]
+        stats = [{"type": "and", "filters": []}, {"type": "not", "filters": not_filters}] if not_filters else [
+            {"type": "and", "filters": []}]
     return {"query": {"status": {"option": "securable"}, "type": name, "stats": stats,
-                      "filters": {"type_filters": {"filters": {"rarity": {"option": "rare"}}}}},
+                      "filters": {"type_filters": {"filters": {"rarity": {"option": rarity}}}}},
             "sort": {"price": "asc"}}
 
 
@@ -192,19 +213,21 @@ def main(argv=None) -> int:
     rates = collect.load_rates()
     trade = collect.Trade(args.league, len(jobs) * 2)
     sent = failed = 0
-    for name, stat in jobs:
+    for name, stat, rarity in jobs:
+        label = f"{name}(마법)" if rarity == "magic" else name
+        stat_label = "(바닥값)" if rarity == "magic" and stat is None else (stat or "(싼 매물)")
         try:
-            results, total = trade.listings(build_query(name, stat), ROWS)
+            results, total = trade.listings(build_query(name, stat, rarity), ROWS)
         except ta.HostStop as exc:
             print(f"멈춤: {exc} (보낸 묶음 {sent}개, 호출 {trade.host.calls}회)")
             return 1
         batch = build_batch(args.league, name, stat, results, total, rates)
         if batch is None:
-            print(f"{name} {stat or '(싼 매물)'}: 매물 {len(results)}개뿐이라 건너뜀")
+            print(f"{label} {stat_label}: 매물 {len(results)}개뿐이라 건너뜀")
             continue
         prices = sorted(r["ex"] for r in batch["rows"] if r["ex"] is not None)
         status = "시험(보내지 않음)" if args.dry_run else send(batch)
-        print(f"{name} {stat or '(싼 매물)'}: 전체 {total}개, 읽음 {len(batch['rows'])}개, "
+        print(f"{label} {stat_label}: 전체 {total}개, 읽음 {len(batch['rows'])}개, "
               f"가장 싼 {prices[0] if prices else '-'} / 가운데 {prices[len(prices) // 2] if prices else '-'} ex → {status}", flush=True)
         if not args.dry_run:
             if status == 200:
