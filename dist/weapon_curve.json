@@ -1778,138 +1778,138 @@
   },
   "weapon.twosword": {
    "pdps": {
-    "d_top": 894.6,
+    "d_top": 802.7,
     "points": [
      {
       "dps_min": null,
       "total": 100000,
       "n": 10,
-      "min": 1.01,
-      "median": 1.01,
-      "max": 1.01,
+      "min": 1.12,
+      "median": 1.12,
+      "max": 1.12,
       "unknown_currency": 0,
       "sample": {
-       "base": "Dread Longsword",
-       "dps": 153.0,
+       "base": "Montante",
+       "dps": 136.8,
        "price": {
         "amount": 1.0,
         "currency": "regal"
        },
-       "price_ex": 1.01,
+       "price_ex": 1.12,
        "mods": [
-        "Intimidate enemies in your Presence on kill",
-        "Adds 19 to 27 Physical Damage",
-        "Adds 31 to 46 Fire Damage",
-        "+147 to Accuracy Rating",
-        "15% reduced Attribute Requirements",
-        "Leeches 7.66% of Physical Damage as Life",
-        "Gain 13 Life per enemy killed"
+        "16% increased Area of Effect for Attacks",
+        "Adds 11 to 20 Physical Damage",
+        "Adds 3 to 80 Lightning Damage",
+        "Grants 4 Life per Enemy Hit",
+        "Causes 31% increased Stun Buildup"
        ]
       }
      },
      {
-      "dps_min": 268.4,
+      "dps_min": 240.8,
       "total": 100000,
       "n": 10,
-      "min": 0.06,
-      "median": 1.0,
-      "max": 1.33,
-      "unknown_currency": 0,
-      "sample": {
-       "base": "Khanda",
-       "dps": 295.2,
-       "price": {
-        "amount": 1.0,
-        "currency": "transmute"
-       },
-       "price_ex": 0.06,
-       "mods": [
-        "Breaks 109 Armour on Hit",
-        "48% increased Physical Damage",
-        "+100 to Accuracy Rating",
-        "+22 to Dexterity",
-        "Gain 80 Life per enemy killed",
-        "Gain 20 Mana per enemy killed",
-        "Adds 27 to 42 Fire Damage",
-        "Adds 32 to 40 Physical Damage"
-       ]
-      }
-     },
-     {
-      "dps_min": 402.6,
-      "total": 88211,
-      "n": 10,
       "min": 1.0,
-      "median": 2.5,
-      "max": 3.0,
+      "median": 1.465,
+      "max": 1.81,
       "unknown_currency": 0,
       "sample": {
-       "base": "Khanda",
-       "dps": 407.4,
+       "base": "Hungering Longsword",
+       "dps": 249.0,
        "price": {
         "amount": 1.0,
         "currency": "exalted"
        },
        "price_ex": 1.0,
        "mods": [
-        "Breaks 149 Armour on Hit",
-        "146% increased Physical Damage",
-        "Adds 7 to 18 Physical Damage",
-        "Adds 33 to 51 Fire Damage",
-        "Causes 23% increased Stun Buildup"
+        "Leeches 12.48% of Physical Damage as Life",
+        "62% increased Physical Damage",
+        "+142 to Accuracy Rating",
+        "+11% to Critical Damage Bonus",
+        "20% increased Attack Speed",
+        "20% reduced Attribute Requirements"
        ]
       }
      },
      {
-      "dps_min": 536.8,
-      "total": 26006,
+      "dps_min": 361.2,
+      "total": 100000,
       "n": 10,
-      "min": 98.0,
-      "median": 98.0,
-      "max": 100.0,
+      "min": 1.0,
+      "median": 1.0,
+      "max": 1.0,
       "unknown_currency": 0,
       "sample": {
-       "base": "Balanced Longsword",
-       "dps": 577.8,
-       "price": {
-        "amount": 5.0,
-        "currency": "chaos"
-       },
-       "price_ex": 98.0,
-       "mods": [
-        "79% increased Physical Damage",
-        "+198 to Accuracy Rating",
-        "Grants 5 Life per Enemy Hit",
-        "Gain 71 Life per enemy killed",
-        "Causes 53% increased Stun Buildup",
-        "59% increased Physical Damage",
-        "Adds 23 to 54 Physical Damage"
-       ]
-      }
-     },
-     {
-      "dps_min": 671.0,
-      "total": 5784,
-      "n": 10,
-      "min": 319.08,
-      "median": 1435.86,
-      "max": 1595.3999999999999,
-      "unknown_currency": 0,
-      "sample": {
-       "base": "Balanced Longsword",
-       "dps": 675.0,
+       "base": "Holy Longsword",
+       "dps": 362.4,
        "price": {
         "amount": 1.0,
-        "currency": "divine"
+        "currency": "exalted"
        },
-       "price_ex": 319.08,
+       "price_ex": 1.0,
        "mods": [
-        "141% increased Physical Damage",
-        "+234 to Accuracy Rating",
+        "Purifies on Killing Blow",
+        "60% increased Physical Damage",
+        "Adds 17 to 23 Physical Damage",
+        "+349 to Accuracy Rating",
         "21% increased Attack Speed",
-        "Gain 9 Life per enemy killed",
-        "Leeches 7.88% of Physical Damage as Life",
-        "Adds 21 to 43 Physical Damage"
+        "Leeches 7.59% of Physical Damage as Life",
+        "Gain 41 Life per enemy killed"
+       ]
+      }
+     },
+     {
+      "dps_min": 481.6,
+      "total": 45146,
+      "n": 10,
+      "min": 18.08,
+      "median": 18.08,
+      "max": 20.0,
+      "unknown_currency": 0,
+      "sample": {
+       "base": "Tyrant Blade",
+       "dps": 485.3,
+       "price": {
+        "amount": 1.0,
+        "currency": "chaos"
+       },
+       "price_ex": 18.08,
+       "mods": [
+        "Intimidate enemies in your Presence on kill",
+        "76% increased Physical Damage",
+        "+183 to Accuracy Rating",
+        "20% increased Attack Speed",
+        "+23 to Dexterity",
+        "Leeches 7.06% of Physical Damage as Mana",
+        "Channelling Skills deal 87% increased Damage",
+        "Adds 22 to 39 Physical Damage"
+       ]
+      }
+     },
+     {
+      "dps_min": 602.0,
+      "total": 12235,
+      "n": 10,
+      "min": 361.59999999999997,
+      "median": 361.59999999999997,
+      "max": 361.59999999999997,
+      "unknown_currency": 0,
+      "sample": {
+       "base": "Holy Longsword",
+       "dps": 610.6,
+       "price": {
+        "amount": 20.0,
+        "currency": "chaos"
+       },
+       "price_ex": 361.59999999999997,
+       "mods": [
+        "Purifies on Killing Blow",
+        "Adds 27 to 48 Fire Damage",
+        "Gain 53 Life per enemy killed",
+        "Causes 70% increased Stun Buildup",
+        "158% increased Physical Damage",
+        "Leeches 6.8% of Physical Damage as Life",
+        "Adds 27 to 40 Physical Damage"
        ]
       }
      }
@@ -1920,91 +1920,117 @@
      "unknown_currency": 0,
      "buckets": [
       {
-       "dps_lo": 700,
-       "n": 4,
-       "min": 6381.6,
-       "p25": 14039.52,
-       "median": 24250.08,
-       "p75": 34301.1,
+       "dps_lo": 675,
+       "n": 19,
+       "min": 3333.7,
+       "p25": 7167.45,
+       "median": 21669.05,
+       "p75": 35837.28,
        "sample": {
         "base": "Greatsword",
-        "dps": 724.5,
+        "dps": 681.0,
         "price": {
-         "amount": 100.0,
+         "amount": 65.0,
          "currency": "divine"
         },
-        "price_ex": 31908.0,
+        "price_ex": 21669.05,
         "mods": [
          "25% increased Melee Strike Range with this weapon",
-         "Your Sand Disks are Vampiric",
-         "Trigger Blood Pool when your Sand Disks expire",
-         "177% increased Physical Damage",
-         "Leeches 8.75% of Physical Damage as Mana",
-         "48% increased Physical Damage",
-         "+121 to Accuracy Rating",
-         "Adds 32 to 47 Physical Damage"
-        ]
-       }
-      },
-      {
-       "dps_lo": 725,
-       "n": 11,
-       "min": 4786.2,
-       "p25": 9093.78,
-       "median": 15954.0,
-       "p75": 52648.2,
-       "sample": {
-        "base": "Holy Longsword",
-        "dps": 733.1,
-        "price": {
-         "amount": 50.0,
-         "currency": "divine"
-        },
-        "price_ex": 15954.0,
-        "mods": [
-         "Purifies on Killing Blow",
-         "+30 to Strength",
-         "38% increased Critical Hit Chance",
-         "172% increased Physical Damage",
-         "61% increased Physical Damage",
-         "+146 to Accuracy Rating",
-         "Adds 28 to 39 Physical Damage",
+         "50% increased Physical Damage",
+         "+120 to Accuracy Rating",
+         "143% increased Physical Damage",
+         "Causes 80% increased Stun Buildup",
+         "43% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge",
+         "Adds 29 to 45 Physical Damage",
          "+3 to Level of all Attack Skills"
         ]
        }
       },
       {
-       "dps_lo": 750,
+       "dps_lo": 700,
        "n": 13,
-       "min": 7977.0,
-       "p25": 20421.12,
-       "median": 38289.6,
-       "p75": 89023.32,
+       "min": 6667.4,
+       "p25": 10001.1,
+       "median": 33337.0,
+       "p75": 60006.6,
        "sample": {
-        "base": "Greatsword",
-        "dps": 771.2,
+        "base": "Balanced Longsword",
+        "dps": 719.2,
         "price": {
-         "amount": 120.0,
+         "amount": 100.0,
          "currency": "divine"
         },
-        "price_ex": 38289.6,
+        "price_ex": 33337.0,
         "mods": [
-         "25% increased Melee Strike Range with this weapon",
-         "Adds 5 to 112 Lightning Damage",
-         "167% increased Physical Damage",
-         "Adds 29 to 45 Physical Damage",
-         "30% reduced Attribute Requirements",
-         "23% increased Attack Speed"
+         "18% increased Attack Speed",
+         "54% increased Physical Damage",
+         "+105 to Accuracy Rating",
+         "+3 to Level of all Melee Skills",
+         "Leeches 8.52% of Physical Damage as Mana",
+         "99% increased Physical Damage",
+         "Adds 30 to 42 Physical Damage"
+        ]
+       }
+      },
+      {
+       "dps_lo": 725,
+       "n": 7,
+       "min": 6667.4,
+       "p25": 21502.36,
+       "median": 30003.3,
+       "p75": 56672.9,
+       "sample": {
+        "base": "Lithe Blade",
+        "dps": 744.8,
+        "price": {
+         "amount": 90.0,
+         "currency": "divine"
+        },
+        "price_ex": 30003.3,
+        "mods": [
+         "151% increased Physical Damage",
+         "Adds 37 to 60 Physical Damage",
+         "19% increased Attack Speed",
+         "Leeches 7.47% of Physical Damage as Life",
+         "Leeches 8.59% of Physical Damage as Mana",
+         "90% increased Damage if you have used a skill from Ready Stance Recently"
+        ]
+       }
+      },
+      {
+       "dps_lo": 750,
+       "n": 4,
+       "min": 8334.25,
+       "p25": 18085.32,
+       "median": 23169.22,
+       "p75": 26252.89,
+       "sample": {
+        "base": "Tyrant Blade",
+        "dps": 768.8,
+        "price": {
+         "amount": 75.0,
+         "currency": "divine"
+        },
+        "price_ex": 25002.75,
+        "mods": [
+         "Intimidate enemies in your Presence on kill",
+         "Your Sand Disks are Vampiric",
+         "Trigger Blood Pool when your Sand Disks expire",
+         "189% increased Physical Damage",
+         "Adds 20 to 39 Physical Damage",
+         "+77 to Accuracy Rating",
+         "+3 to Buried Blade Limit",
+         "25% increased Attack Speed"
         ]
        }
       },
       {
        "dps_lo": 775,
-       "n": 5,
-       "min": 12763.2,
-       "p25": 21378.36,
-       "median": 22335.6,
-       "p75": 25526.4,
+       "n": 1,
+       "min": 23335.9,
+       "p25": 23335.9,
+       "median": 23335.9,
+       "p75": 23335.9,
        "sample": {
         "base": "Greatsword",
         "dps": 787.4,
@@ -2012,7 +2038,7 @@
          "amount": 70.0,
          "currency": "divine"
         },
-        "price_ex": 22335.6,
+        "price_ex": 23335.9,
         "mods": [
          "25% increased Melee Strike Range with this weapon",
          "Trigger Impaling Blade when you Heavy Stun an enemy",
@@ -2027,132 +2053,81 @@
       },
       {
        "dps_lo": 800,
-       "n": 7,
-       "min": 10529.64,
-       "p25": 15156.3,
-       "median": 19144.8,
-       "p75": 75621.96,
+       "n": 3,
+       "min": 11001.21,
+       "p25": 12168.01,
+       "median": 13334.8,
+       "p75": 73174.71,
        "sample": {
-        "base": "Holy Longsword",
-        "dps": 815.0,
+        "base": "Ancestral Sword",
+        "dps": 800.6,
         "price": {
-         "amount": 60.0,
+         "amount": 40.0,
          "currency": "divine"
         },
-        "price_ex": 19144.8,
+        "price_ex": 13334.8,
         "mods": [
-         "Purifies on Killing Blow",
-         "Grants 5 Life per Enemy Hit",
-         "+25 to Dexterity",
-         "206% increased Physical Damage",
-         "+88 to Accuracy Rating",
-         "15% increased Attack Speed",
-         "Adds 32 to 49 Physical Damage"
+         "Buried Blades are Ancestrally Boosted",
+         "+24 to Strength",
+         "Grants 4 Life per Enemy Hit",
+         "74% increased Physical Damage",
+         "Adds 43 to 83 Physical Damage",
+         "+162 to Accuracy Rating",
+         "82% increased Physical Damage",
+         "24% increased Attack Speed"
+        ]
+       }
+      },
+      {
+       "dps_lo": 825,
+       "n": 1,
+       "min": 33003.63,
+       "p25": 33003.63,
+       "median": 33003.63,
+       "p75": 33003.63,
+       "sample": {
+        "base": "Tyrant Blade",
+        "dps": 825.4,
+        "price": {
+         "amount": 99.0,
+         "currency": "divine"
+        },
+        "price_ex": 33003.63,
+        "mods": [
+         "Intimidate enemies in your Presence on kill",
+         "122% increased Physical Damage",
+         "62% increased Physical Damage",
+         "+142 to Accuracy Rating",
+         "27% increased Attack Speed",
+         "Leeches 9.72% of Physical Damage as Life",
+         "Grants 4 Life per Enemy Hit",
+         "Adds 26 to 51 Physical Damage"
         ]
        }
       },
       {
        "dps_lo": 850,
-       "n": 3,
-       "min": 17549.4,
-       "p25": 72590.7,
-       "median": 127632.0,
-       "p75": 141671.52,
-       "sample": {
-        "base": "Greatsword",
-        "dps": 854.5,
-        "price": {
-         "amount": 400.0,
-         "currency": "divine"
-        },
-        "price_ex": 127632.0,
-        "mods": [
-         "25% increased Melee Strike Range with this weapon",
-         "Gain 15 Mana per enemy killed",
-         "Trigger Flesh Chunks on kill",
-         "168% increased Physical Damage",
-         "73% increased Physical Damage",
-         "Adds 37 to 66 Physical Damage",
-         "+162 to Accuracy Rating",
-         "+4 to Level of all Melee Skills"
-        ]
-       }
-      },
-      {
-       "dps_lo": 875,
-       "n": 3,
-       "min": 57434.4,
-       "p25": 68602.2,
-       "median": 79770.0,
-       "p75": 93011.82,
-       "sample": {
-        "base": "Balanced Longsword",
-        "dps": 893.5,
-        "price": {
-         "amount": 250.0,
-         "currency": "divine"
-        },
-        "price_ex": 79770.0,
-        "mods": [
-         "114% increased Elemental Damage with Attacks",
-         "Trigger Flesh Chunks on kill",
-         "148% increased Physical Damage",
-         "Adds 39 to 83 Physical Damage",
-         "27% increased Attack Speed",
-         "+3 to Level of all Attack Skills"
-        ]
-       }
-      },
-      {
-       "dps_lo": 900,
        "n": 1,
-       "min": 47862.0,
-       "p25": 47862.0,
-       "median": 47862.0,
-       "p75": 47862.0,
+       "min": 162684.56,
+       "p25": 162684.56,
+       "median": 162684.56,
+       "p75": 162684.56,
        "sample": {
         "base": "Greatsword",
-        "dps": 909.5,
+        "dps": 862.0,
         "price": {
-         "amount": 150.0,
+         "amount": 488.0,
          "currency": "divine"
         },
-        "price_ex": 47862.0,
+        "price_ex": 162684.56,
         "mods": [
          "25% increased Melee Strike Range with this weapon",
-         "+18% to Critical Damage Bonus",
-         "22% increased Attack Speed",
-         "Gain 41 Life per enemy killed",
-         "168% increased Physical Damage",
-         "49% increased Physical Damage",
-         "+122 to Accuracy Rating",
-         "Adds 32 to 45 Physical Damage"
-        ]
-       }
-      },
-      {
-       "dps_lo": 950,
-       "n": 1,
-       "min": 127632.0,
-       "p25": 127632.0,
-       "median": 127632.0,
-       "p75": 127632.0,
-       "sample": {
-        "base": "Greatsword",
-        "dps": 967.7,
-        "price": {
-         "amount": 400.0,
-         "currency": "divine"
-        },
-        "price_ex": 127632.0,
-        "mods": [
-         "25% increased Melee Strike Range with this weapon",
+         "163% increased Physical Damage",
+         "51% increased Critical Hit Chance",
          "Trigger Flesh Chunks on kill",
-         "28% increased Attack Speed",
-         "47% increased Physical Damage",
-         "Adds 28 to 50 Physical Damage",
-         "+118 to Accuracy Rating",
-         "174% increased Physical Damage",
+         "Adds 42 to 63 Physical Damage",
+         "79% increased Physical Damage",
+         "+185 to Accuracy Rating",
          "+3 to Level of all Attack Skills"
         ]
        }
@@ -2160,10 +2135,10 @@
       {
        "dps_lo": 975,
        "n": 1,
-       "min": 255264.0,
-       "p25": 255264.0,
-       "median": 255264.0,
-       "p75": 255264.0,
+       "min": 266696.0,
+       "p25": 266696.0,
+       "median": 266696.0,
+       "p75": 266696.0,
        "sample": {
         "base": "Greatsword",
         "dps": 990.6,
@@ -2171,7 +2146,7 @@
          "amount": 800.0,
          "currency": "divine"
         },
-        "price_ex": 255264.0,
+        "price_ex": 266696.0,
         "mods": [
          "25% increased Melee Strike Range with this weapon",
          "72% increased Physical Damage",
@@ -2183,37 +2158,10 @@
          "17% increased Physical Damage"
         ]
        }
-      },
-      {
-       "dps_lo": 1050,
-       "n": 1,
-       "min": 255264.0,
-       "p25": 255264.0,
-       "median": 255264.0,
-       "p75": 255264.0,
-       "sample": {
-        "base": "Greatsword",
-        "dps": 1065.7,
-        "price": {
-         "amount": 800.0,
-         "currency": "divine"
-        },
-        "price_ex": 255264.0,
-        "mods": [
-         "25% increased Melee Strike Range with this weapon",
-         "157% increased Physical Damage",
-         "75% increased Physical Damage",
-         "+196 to Accuracy Rating",
-         "22% increased Attack Speed",
-         "+4 to Level of all Melee Skills",
-         "65% increased Critical Hit Chance",
-         "Adds 49 to 77 Physical Damage"
-        ]
-       }
       }
      ]
     },
-    "collected_at": "2026-12-31T07:42Z"
+    "collected_at": "2026-12-31T15:42Z"
    },
    "edps": {
     "d_top": 504.2,
@@ -3666,5 +3614,5 @@
   }
  },
  "host": "https://www.pathofexile.com",
- "updated_at": "2026-12-31T15:29Z"
+ "updated_at": "2026-12-31T15:42Z"
 }
