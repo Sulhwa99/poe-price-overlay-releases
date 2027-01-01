@@ -3474,7 +3474,7 @@
     "collected_at": "2027-01-01T01:42Z"
    },
    "edps": {
-    "d_top": 694.7,
+    "d_top": 648.5,
     "points": [
      {
       "dps_min": null,
@@ -3485,91 +3485,90 @@
       "max": 0.11,
       "unknown_currency": 0,
       "sample": {
-       "base": "Jaw Trap",
-       "dps": 133.4,
+       "base": "Clockwork Trap",
+       "dps": 23.4,
        "price": {
         "amount": 1.0,
         "currency": "transmute"
        },
        "price_ex": 0.11,
-       "mods": [
-        "Physical Damage is Pinning",
-        "Adds 33 to 51 Cold Damage",
-        "Adds 4 to 69 Lightning Damage",
-        "+121 to Accuracy Rating",
-        "15% reduced Attribute Requirements",
-        "Grants 5 Life per Enemy Hit",
-        "Gain 23 Life per enemy killed"
-       ]
-      }
-     },
-     {
-      "dps_min": 277.9,
-      "total": 27721,
-      "n": 10,
-      "min": 0.11,
-      "median": 0.515,
-      "max": 0.69,
-      "unknown_currency": 0,
-      "sample": {
-       "base": "Hook Trap",
-       "dps": 297.5,
-       "price": {
-        "amount": 1.0,
-        "currency": "transmute"
-       },
-       "price_ex": 0.11,
-       "mods": [
-        "Snares targets Hit",
-        "Adds 86 to 130 Fire Damage",
-        "Adds 4 to 130 Lightning Damage",
-        "Grants 5 Life per Enemy Hit",
-        "Gain 61 Life per enemy killed"
-       ]
-      }
-     },
-     {
-      "dps_min": 416.8,
-      "total": 5116,
-      "n": 10,
-      "min": 1.0,
-      "median": 1.0,
-      "max": 1.0,
-      "unknown_currency": 0,
-      "sample": {
-       "base": "Mechanised Trap",
-       "dps": 441.0,
-       "price": {
-        "amount": 1.0,
-        "currency": "exalted"
-       },
-       "price_ex": 1.0,
        "mods": [
         "Skills which Throw Traps have +1 Cooldown use",
-        "Adds 89 to 122 Fire Damage",
-        "Adds 16 to 29 Cold Damage",
-        "Adds 5 to 243 Lightning Damage",
-        "+26 to Dexterity",
-        "+23 to Intelligence"
+        "Adds 10 to 20 Physical Damage",
+        "Adds 2 to 24 Lightning Damage",
+        "Grants 5 Life per Enemy Hit",
+        "Gain 20 Life per enemy killed",
+        "Leeches 8.78% of Physical Damage as Mana"
        ]
       }
      },
      {
-      "dps_min": 555.8,
-      "total": 605,
+      "dps_min": 259.4,
+      "total": 34499,
       "n": 10,
-      "min": 7.0,
-      "median": 17.9,
-      "max": 20.0,
+      "min": 0.11,
+      "median": 0.74,
+      "max": 0.74,
+      "unknown_currency": 0,
+      "sample": {
+       "base": "Lethal Trap",
+       "dps": 373.5,
+       "price": {
+        "amount": 1.0,
+        "currency": "transmute"
+       },
+       "price_ex": 0.11,
+       "mods": [
+        "Adds 81 to 114 Fire Damage",
+        "Adds 26 to 35 Cold Damage",
+        "Adds 5 to 107 Lightning Damage",
+        "16% increased Attack Speed",
+        "Leeches 7.03% of Physical Damage as Life",
+        "Gain 64 Life per enemy killed"
+       ]
+      }
+     },
+     {
+      "dps_min": 389.1,
+      "total": 7436,
+      "n": 10,
+      "min": 0.74,
+      "median": 1.0,
+      "max": 1.46,
+      "unknown_currency": 0,
+      "sample": {
+       "base": "Arsonist's Trap",
+       "dps": 398.5,
+       "price": {
+        "amount": 1.0,
+        "currency": "regal"
+       },
+       "price_ex": 0.74,
+       "mods": [
+        "Ignites you inflict spread to other Enemies that\nstay within 1.5 metres for 0.5 seconds",
+        "85% increased Physical Damage",
+        "Adds 112 to 157 Fire Damage",
+        "Adds 66 to 94 Cold Damage",
+        "30% reduced Attribute Requirements"
+       ]
+      }
+     },
+     {
+      "dps_min": 518.8,
+      "total": 1150,
+      "n": 10,
+      "min": 3.0,
+      "median": 6.0,
+      "max": 10.0,
       "unknown_currency": 0,
       "sample": {
        "base": "Masterwork Trap",
        "dps": 569.1,
        "price": {
-        "amount": 7.0,
+        "amount": 3.0,
         "currency": "exalted"
        },
-       "price_ex": 7.0,
+       "price_ex": 3.0,
        "mods": [
         "+1 to Trap Limit",
         "Adds 77 to 104 Fire Damage",
@@ -3590,60 +3589,61 @@
      "buckets": [
       {
        "dps_lo": 575,
-       "n": 18,
-       "min": 268.5,
-       "p25": 410.02,
-       "median": 984.06,
-       "p75": 4428.27,
+       "n": 27,
+       "min": 44.0,
+       "p25": 337.76,
+       "median": 675.52,
+       "p75": 2026.56,
        "sample": {
-        "base": "Lethal Trap",
-        "dps": 591.5,
+        "base": "Voltaic Trap",
+        "dps": 598.6,
         "price": {
-         "amount": 3.0,
+         "amount": 2.0,
          "currency": "divine"
         },
-        "price_ex": 984.06,
+        "price_ex": 675.52,
         "mods": [
-         "Adds 25 to 40 Physical Damage",
-         "39% Surpassing chance to extract an additional Impale",
-         "Adds 129 to 215 Fire Damage",
-         "Adds 9 to 323 Lightning Damage",
-         "25% increased Cooldown Recovery Rate for throwing Traps",
-         "+3 to Level of all Attack Skills"
+         "Adds 135 to 198 Fire Damage",
+         "Adds 26 to 42 Cold Damage",
+         "Adds 7 to 143 Lightning Damage",
+         "17% increased Attack Speed",
+         "35% reduced Attribute Requirements"
         ]
        }
       },
       {
        "dps_lo": 600,
-       "n": 14,
-       "min": 214.8,
-       "p25": 344.46,
-       "median": 2370.87,
-       "p75": 14350.88,
+       "n": 11,
+       "min": 337.76,
+       "p25": 597.06,
+       "median": 3039.84,
+       "p75": 14354.8,
        "sample": {
-        "base": "Amphora Trap",
-        "dps": 606.8,
+        "base": "Mechanised Trap",
+        "dps": 609.0,
         "price": {
-         "amount": 45.0,
-         "currency": "chaos"
+         "amount": 9.0,
+         "currency": "divine"
         },
-        "price_ex": 805.4999999999999,
+        "price_ex": 3039.84,
         "mods": [
-         "Adds 125 to 211 Fire Damage",
-         "Adds 6 to 250 Lightning Damage",
-         "17% increased Attack Speed",
-         "Gain 27 Mana per enemy killed",
-         "30% increased Critical Hit Chance"
+         "Skills which Throw Traps have +1 Cooldown use",
+         "Adds 112 to 159 Fire Damage",
+         "Adds 60 to 92 Cold Damage",
+         "Adds 12 to 208 Lightning Damage",
+         "+25 to Intelligence",
+         "Leeches 8.48% of Physical Damage as Mana",
+         "+3 to Level of all Attack Skills"
         ]
        }
       },
       {
        "dps_lo": 625,
-       "n": 6,
-       "min": 328.02,
-       "p25": 410.02,
-       "median": 820.05,
-       "p75": 3936.24,
+       "n": 7,
+       "min": 337.76,
+       "p25": 337.76,
+       "median": 675.52,
+       "p75": 4728.64,
        "sample": {
         "base": "Lethal Trap",
         "dps": 638.8,
@@ -3651,7 +3651,7 @@
          "amount": 2.0,
          "currency": "divine"
         },
-        "price_ex": 656.04,
+        "price_ex": 675.52,
         "mods": [
          "Adds 93 to 169 Fire Damage",
          "Adds 74 to 100 Cold Damage",
@@ -3664,11 +3664,11 @@
       },
       {
        "dps_lo": 650,
-       "n": 6,
-       "min": 1640.1,
-       "p25": 9512.58,
-       "median": 24601.5,
-       "p75": 69704.25,
+       "n": 2,
+       "min": 7430.72,
+       "p25": 9795.04,
+       "median": 12159.36,
+       "p75": 14523.68,
        "sample": {
         "base": "Amphora Trap",
         "dps": 655.6,
@@ -3676,7 +3676,7 @@
          "amount": 50.0,
          "currency": "divine"
         },
-        "price_ex": 16401.0,
+        "price_ex": 16888.0,
         "mods": [
          "Adds 128 to 215 Fire Damage",
          "Adds 96 to 145 Cold Damage",
@@ -3689,11 +3689,11 @@
       },
       {
        "dps_lo": 675,
-       "n": 1,
-       "min": 65604.0,
-       "p25": 65604.0,
-       "median": 65604.0,
-       "p75": 65604.0,
+       "n": 2,
+       "min": 10132.8,
+       "p25": 24487.6,
+       "median": 38842.4,
+       "p75": 53197.2,
        "sample": {
         "base": "Arsonist's Trap",
         "dps": 678.8,
@@ -3701,7 +3701,7 @@
          "amount": 200.0,
          "currency": "divine"
         },
-        "price_ex": 65604.0,
+        "price_ex": 67552.0,
         "mods": [
          "Ignites you inflict spread to other Enemies that\nstay within 1.5 metres for 0.5 seconds",
          "Adds 134 to 200 Fire Damage",
@@ -3714,87 +3714,36 @@
        }
       },
       {
-       "dps_lo": 700,
-       "n": 2,
-       "min": 87253.32,
-       "p25": 90041.49,
-       "median": 92829.66,
-       "p75": 95617.83,
-       "sample": {
-        "base": "Mechanised Trap",
-        "dps": 720.1,
-        "price": {
-         "amount": 300.0,
-         "currency": "divine"
-        },
-        "price_ex": 98406.0,
-        "mods": [
-         "Skills which Throw Traps have +1 Cooldown use",
-         "Adds 11 to 269 Lightning Damage",
-         "33% Surpassing chance to extract an additional Impale",
-         "Adds 97 to 168 Fire Damage",
-         "Adds 112 to 166 Cold Damage",
-         "65% increased Critical Hit Chance",
-         "+3 to Level of all Attack Skills"
-        ]
-       }
-      },
-      {
-       "dps_lo": 775,
-       "n": 2,
-       "min": 4264.26,
-       "p25": 27799.69,
-       "median": 51335.13,
-       "p75": 74870.57,
-       "sample": {
-        "base": "Voltaic Trap",
-        "dps": 792.8,
-        "price": {
-         "amount": 13.0,
-         "currency": "divine"
-        },
-        "price_ex": 4264.26,
-        "mods": [
-         "Adds 138 to 213 Fire Damage",
-         "Adds 96 to 133 Cold Damage",
-         "Adds 5 to 86 Lightning Damage",
-         "18% increased Attack Speed",
-         "+31 to Intelligence"
-        ]
-       }
-      },
-      {
-       "dps_lo": 825,
+       "dps_lo": 800,
        "n": 1,
-       "min": 164010.0,
-       "p25": 164010.0,
-       "median": 164010.0,
-       "p75": 164010.0,
+       "min": 33776.0,
+       "p25": 33776.0,
+       "median": 33776.0,
+       "p75": 33776.0,
        "sample": {
-        "base": "Hook Trap",
-        "dps": 837.2,
+        "base": "Masterwork Trap",
+        "dps": 801.5,
         "price": {
-         "amount": 500.0,
+         "amount": 100.0,
          "currency": "divine"
         },
-        "price_ex": 164010.0,
+        "price_ex": 33776.0,
         "mods": [
-         "Snares targets Hit",
-         "Adds 11 to 283 Lightning Damage",
-         "31% Surpassing chance to extract an additional Impale",
-         "Adds 137 to 209 Fire Damage",
-         "Adds 110 to 173 Cold Damage",
-         "66% increased Critical Hit Chance",
+         "+1 to Trap Limit",
+         "Gain 22 Mana per enemy killed",
+         "Adds 80 to 116 Cold Damage",
+         "Adds 18 to 321 Lightning Damage",
+         "Adds 131 to 215 Fire Damage",
          "+3 to Level of all Attack Skills"
         ]
        }
       }
      ]
     },
-    "collected_at": "2026-12-31T19:41Z"
+    "collected_at": "2027-01-01T02:54Z"
    }
   }
  },
  "host": "https://www.pathofexile.com",
- "updated_at": "2027-01-01T01:42Z"
+ "updated_at": "2027-01-01T02:54Z"
 }
