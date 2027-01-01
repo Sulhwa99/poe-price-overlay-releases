@@ -2114,25 +2114,22 @@
       "dps_min": null,
       "total": 100000,
       "n": 10,
-      "min": 1.54,
-      "median": 1.54,
-      "max": 1.54,
+      "min": 1.41,
+      "median": 1.41,
+      "max": 1.41,
       "unknown_currency": 0,
       "sample": {
-       "base": "Chieftain Sword",
-       "dps": 23.1,
+       "base": "Dread Longsword",
+       "dps": 89.4,
        "price": {
         "amount": 1.0,
         "currency": "regal"
        },
-       "price_ex": 1.54,
+       "price_ex": 1.41,
        "mods": [
-        "Buried Blades are Ancestrally Boosted",
-        "Adds 11 to 18 Cold Damage",
-        "Adds 1 to 7 Lightning Damage",
-        "20% reduced Attribute Requirements",
-        "Causes 60% increased Stun Buildup",
-        "Break 55% increased Armour"
+        "Intimidate enemies in your Presence on kill",
+        "Adds 53 to 96 Fire Damage",
+        "40% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge"
        ]
       }
      },
@@ -2140,60 +2137,55 @@
       "dps_min": 151.7,
       "total": 100000,
       "n": 10,
-      "min": 1.54,
-      "median": 1.54,
-      "max": 1.54,
+      "min": 1.41,
+      "median": 1.41,
+      "max": 1.41,
       "unknown_currency": 0,
       "sample": {
-       "base": "Ancestral Sword",
-       "dps": 156.2,
+       "base": "Balanced Longsword",
+       "dps": 171.6,
        "price": {
         "amount": 1.0,
         "currency": "regal"
        },
-       "price_ex": 1.54,
+       "price_ex": 1.41,
        "mods": [
-        "Buried Blades are Ancestrally Boosted",
-        "36% increased Physical Damage",
-        "Adds 59 to 78 Fire Damage",
-        "Adds 2 to 111 Lightning Damage",
-        "+83 to Accuracy Rating",
-        "+25 to Strength",
-        "Leeches 7.07% of Physical Damage as Mana",
-        "47% increased Critical Hit Chance"
+        "Adds 104 to 182 Fire Damage",
+        "+142 to Accuracy Rating",
+        "20% reduced Attribute Requirements",
+        "Gain 80 Life per enemy killed",
+        "Gain 16 Mana per enemy killed"
        ]
       }
      },
      {
       "dps_min": 227.5,
-      "total": 38697,
+      "total": 39275,
       "n": 10,
-      "min": 0.26,
-      "median": 1.54,
-      "max": 1.54,
+      "min": 0.21,
+      "median": 1.205,
+      "max": 1.41,
       "unknown_currency": 0,
       "sample": {
-       "base": "Dread Longsword",
-       "dps": 230.4,
+       "base": "Ancestral Sword",
+       "dps": 250.0,
        "price": {
-        "amount": 2.0,
+        "amount": 1.0,
         "currency": "transmute"
        },
-       "price_ex": 0.26,
+       "price_ex": 0.21,
        "mods": [
-        "Intimidate enemies in your Presence on kill",
-        "Adds 108 to 143 Fire Damage",
-        "Adds 3 to 130 Lightning Damage",
-        "+46 to Accuracy Rating",
+        "Buried Blades are Ancestrally Boosted",
+        "Adds 118 to 149 Fire Damage",
+        "Adds 7 to 126 Lightning Damage",
         "30% reduced Attribute Requirements",
-        "15% increased Light Radius",
-        "30% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge"
+        "Leeches 9.9% of Physical Damage as Life"
        ]
       }
      },
      {
       "dps_min": 303.3,
-      "total": 16073,
+      "total": 16430,
       "n": 10,
       "min": 1.0,
       "median": 1.0,
@@ -2201,7 +2193,7 @@
       "unknown_currency": 0,
       "sample": {
        "base": "Holy Longsword",
-       "dps": 305.6,
+       "dps": 352.5,
        "price": {
         "amount": 1.0,
         "currency": "exalted"
@@ -2209,36 +2201,37 @@
        "price_ex": 1.0,
        "mods": [
         "Purifies on Killing Blow",
-        "Adds 133 to 191 Fire Damage",
-        "Adds 63 to 102 Cold Damage",
-        "Grants 5 Life per Enemy Hit",
-        "Gain 62 Life per enemy killed",
-        "Gain 29 Mana per enemy killed"
+        "Adds 46 to 57 Fire Damage",
+        "Adds 103 to 167 Cold Damage",
+        "Adds 8 to 183 Lightning Damage",
+        "+27 to Dexterity",
+        "Leeches 9.09% of Physical Damage as Life",
+        "Gain 35 Mana per enemy killed"
        ]
       }
      },
      {
       "dps_min": 379.1,
-      "total": 9226,
-      "n": 9,
+      "total": 9536,
+      "n": 10,
       "min": 10.0,
-      "median": 18.55,
-      "max": 22.0,
-      "unknown_currency": 1,
+      "median": 18.05,
+      "max": 20.0,
+      "unknown_currency": 0,
       "sample": {
-       "base": "Lithe Blade",
-       "dps": 401.1,
+       "base": "Ancestral Sword",
+       "dps": 385.6,
        "price": {
         "amount": 10.0,
         "currency": "exalted"
        },
        "price_ex": 10.0,
        "mods": [
-        "Adds 10 to 19 Physical Damage",
-        "Adds 128 to 202 Fire Damage",
-        "Adds 15 to 272 Lightning Damage",
-        "+19 to Strength",
-        "Causes 53% increased Stun Buildup"
+        "Buried Blades are Ancestrally Boosted",
+        "Adds 115 to 174 Fire Damage",
+        "Adds 14 to 314 Lightning Damage",
+        "+117 to Accuracy Rating",
+        "Gain 34 Life per enemy killed"
        ]
       }
      }
@@ -2250,11 +2243,11 @@
      "buckets": [
       {
        "dps_lo": 475,
-       "n": 38,
-       "min": 333.9,
-       "p25": 658.6,
-       "median": 1646.5,
-       "p75": 3128.35,
+       "n": 40,
+       "min": 397.1,
+       "p25": 925.7,
+       "median": 1656.0,
+       "p75": 2732.4,
        "sample": {
         "base": "Twilight Longsword",
         "dps": 496.5,
@@ -2262,7 +2255,7 @@
          "amount": 5.0,
          "currency": "divine"
         },
-        "price_ex": 1646.5,
+        "price_ex": 1656.0,
         "mods": [
          "Bejewelled",
          "No Physical Damage",
@@ -2276,11 +2269,11 @@
       },
       {
        "dps_lo": 500,
-       "n": 9,
-       "min": 3951.6,
-       "p25": 5927.4,
-       "median": 6586.0,
-       "p75": 19758.0,
+       "n": 8,
+       "min": 3312.0,
+       "p25": 4719.6,
+       "median": 6292.8,
+       "p75": 11592.0,
        "sample": {
         "base": "Twilight Longsword",
         "dps": 504.3,
@@ -2288,7 +2281,7 @@
          "amount": 20.0,
          "currency": "divine"
         },
-        "price_ex": 6586.0,
+        "price_ex": 6624.0,
         "mods": [
          "Bejewelled",
          "No Physical Damage",
@@ -2302,37 +2295,37 @@
       },
       {
        "dps_lo": 525,
-       "n": 2,
-       "min": 3293.0,
-       "p25": 9055.75,
-       "median": 14818.5,
-       "p75": 20581.25,
+       "n": 1,
+       "min": 2649.6,
+       "p25": 2649.6,
+       "median": 2649.6,
+       "p75": 2649.6,
        "sample": {
-        "base": "Ancestral Sword",
-        "dps": 528.8,
+        "base": "Flamberge",
+        "dps": 545.9,
         "price": {
-         "amount": 10.0,
+         "amount": 8.0,
          "currency": "divine"
         },
-        "price_ex": 3293.0,
+        "price_ex": 2649.6,
         "mods": [
-         "Buried Blades are Ancestrally Boosted",
-         "Adds 84 to 120 Fire Damage",
-         "Adds 11 to 317 Lightning Damage",
-         "28% increased Attack Speed",
-         "Gain 35 Mana per enemy killed",
-         "Adds 26 to 41 Cold Damage",
-         "+3 to Level of all Attack Skills"
+         "Hits have 12% chance to refresh Bleeding Duration",
+         "Adds 110 to 164 Fire Damage",
+         "Adds 98 to 128 Cold Damage",
+         "+24% to Critical Damage Bonus",
+         "+26 to Dexterity",
+         "Adds 5 to 142 Lightning Damage",
+         "23% increased Attack Speed"
         ]
        }
       },
       {
        "dps_lo": 625,
        "n": 1,
-       "min": 55651.7,
-       "p25": 55651.7,
-       "median": 55651.7,
-       "p75": 55651.7,
+       "min": 55972.8,
+       "p25": 55972.8,
+       "median": 55972.8,
+       "p75": 55972.8,
        "sample": {
         "base": "Balanced Longsword",
         "dps": 641.1,
@@ -2340,7 +2333,7 @@
          "amount": 169.0,
          "currency": "divine"
         },
-        "price_ex": 55651.700000000004,
+        "price_ex": 55972.799999999996,
         "mods": [
          "Trigger Impaling Blade when you Heavy Stun an enemy",
          "Adds 83 to 127 Fire Damage",
@@ -2353,7 +2346,7 @@
       }
      ]
     },
-    "collected_at": "2027-01-01T00:42Z"
+    "collected_at": "2027-01-01T09:41Z"
    }
   },
   "weapon.dagger": {
@@ -3623,5 +3616,5 @@
   }
  },
  "host": "https://www.pathofexile.com",
- "updated_at": "2027-01-01T08:42Z"
+ "updated_at": "2027-01-01T09:41Z"
 }
