@@ -2230,130 +2230,137 @@
     "collected_at": "2026-12-31T23:42Z"
    },
    "edps": {
-    "d_top": 502.4,
+    "d_top": 505.5,
     "points": [
      {
       "dps_min": null,
       "total": 100000,
       "n": 10,
-      "min": 0.08,
-      "median": 1.16,
-      "max": 1.16,
+      "min": 1.54,
+      "median": 1.54,
+      "max": 1.54,
       "unknown_currency": 0,
       "sample": {
-       "base": "Twilight Longsword",
-       "dps": 0.0,
-       "price": {
-        "amount": 1.0,
-        "currency": "transmute"
-       },
-       "price_ex": 0.08,
-       "mods": [
-        "Bejewelled",
-        "Leeches 7.44% of Physical Damage as Life"
-       ]
-      }
-     },
-     {
-      "dps_min": 150.7,
-      "total": 100000,
-      "n": 10,
-      "min": 1.16,
-      "median": 1.16,
-      "max": 1.16,
-      "unknown_currency": 0,
-      "sample": {
-       "base": "Flamberge",
-       "dps": 151.2,
+       "base": "Chieftain Sword",
+       "dps": 23.1,
        "price": {
         "amount": 1.0,
         "currency": "regal"
        },
-       "price_ex": 1.16,
+       "price_ex": 1.54,
        "mods": [
-        "Hits have 10% chance to refresh Bleeding Duration",
-        "Adds 46 to 59 Fire Damage",
-        "Adds 7 to 130 Lightning Damage",
-        "+26 to Strength",
-        "Gain 30 Life per enemy killed",
-        "Gain 12 Mana per enemy killed"
+        "Buried Blades are Ancestrally Boosted",
+        "Adds 11 to 18 Cold Damage",
+        "Adds 1 to 7 Lightning Damage",
+        "20% reduced Attribute Requirements",
+        "Causes 60% increased Stun Buildup",
+        "Break 55% increased Armour"
        ]
       }
      },
      {
-      "dps_min": 226.1,
-      "total": 39098,
+      "dps_min": 151.7,
+      "total": 100000,
       "n": 10,
-      "min": 0.24,
-      "median": 1.16,
-      "max": 1.16,
+      "min": 1.54,
+      "median": 1.54,
+      "max": 1.54,
       "unknown_currency": 0,
       "sample": {
-       "base": "Balanced Longsword",
-       "dps": 275.4,
+       "base": "Ancestral Sword",
+       "dps": 156.2,
        "price": {
-        "amount": 3.0,
-        "currency": "transmute"
+        "amount": 1.0,
+        "currency": "regal"
        },
-       "price_ex": 0.24,
+       "price_ex": 1.54,
        "mods": [
-        "Adds 48 to 62 Fire Damage",
-        "Adds 68 to 106 Cold Damage",
-        "Adds 6 to 169 Lightning Damage",
-        "+24% to Critical Damage Bonus",
-        "Gain 74 Life per enemy killed"
+        "Buried Blades are Ancestrally Boosted",
+        "36% increased Physical Damage",
+        "Adds 59 to 78 Fire Damage",
+        "Adds 2 to 111 Lightning Damage",
+        "+83 to Accuracy Rating",
+        "+25 to Strength",
+        "Leeches 7.07% of Physical Damage as Mana",
+        "47% increased Critical Hit Chance"
        ]
       }
      },
      {
-      "dps_min": 301.4,
-      "total": 16261,
+      "dps_min": 227.5,
+      "total": 38697,
+      "n": 10,
+      "min": 0.26,
+      "median": 1.54,
+      "max": 1.54,
+      "unknown_currency": 0,
+      "sample": {
+       "base": "Dread Longsword",
+       "dps": 230.4,
+       "price": {
+        "amount": 2.0,
+        "currency": "transmute"
+       },
+       "price_ex": 0.26,
+       "mods": [
+        "Intimidate enemies in your Presence on kill",
+        "Adds 108 to 143 Fire Damage",
+        "Adds 3 to 130 Lightning Damage",
+        "+46 to Accuracy Rating",
+        "30% reduced Attribute Requirements",
+        "15% increased Light Radius",
+        "30% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge"
+       ]
+      }
+     },
+     {
+      "dps_min": 303.3,
+      "total": 16073,
       "n": 10,
       "min": 1.0,
       "median": 1.0,
       "max": 1.0,
       "unknown_currency": 0,
       "sample": {
-       "base": "Balanced Longsword",
-       "dps": 323.4,
+       "base": "Holy Longsword",
+       "dps": 305.6,
        "price": {
         "amount": 1.0,
         "currency": "exalted"
        },
        "price_ex": 1.0,
        "mods": [
-        "+31 to Strength",
-        "Causes 53% increased Stun Buildup",
-        "Adds 115 to 153 Fire Damage",
-        "Adds 9 to 262 Lightning Damage",
-        "+32 to Dexterity",
-        "97% increased Damage if you have used a skill from Ready Stance Recently"
+        "Purifies on Killing Blow",
+        "Adds 133 to 191 Fire Damage",
+        "Adds 63 to 102 Cold Damage",
+        "Grants 5 Life per Enemy Hit",
+        "Gain 62 Life per enemy killed",
+        "Gain 29 Mana per enemy killed"
        ]
       }
      },
      {
-      "dps_min": 376.8,
-      "total": 9274,
+      "dps_min": 379.1,
+      "total": 9226,
       "n": 9,
-      "min": 3.0,
-      "median": 15.0,
-      "max": 20.0,
+      "min": 10.0,
+      "median": 18.55,
+      "max": 22.0,
       "unknown_currency": 1,
       "sample": {
-       "base": "Balanced Longsword",
-       "dps": 380.2,
+       "base": "Lithe Blade",
+       "dps": 401.1,
        "price": {
-        "amount": 3.0,
+        "amount": 10.0,
         "currency": "exalted"
        },
-       "price_ex": 3.0,
+       "price_ex": 10.0,
        "mods": [
-        "Adds 84 to 109 Fire Damage",
-        "Adds 85 to 118 Cold Damage",
-        "Adds 6 to 149 Lightning Damage",
-        "15% increased Attack Speed",
-        "30% reduced Attribute Requirements",
-        "Leeches 5.52% of Physical Damage as Mana"
+        "Adds 10 to 19 Physical Damage",
+        "Adds 128 to 202 Fire Damage",
+        "Adds 15 to 272 Lightning Damage",
+        "+19 to Strength",
+        "Causes 53% increased Stun Buildup"
        ]
       }
      }
@@ -2365,24 +2372,24 @@
      "buckets": [
       {
        "dps_lo": 475,
-       "n": 42,
-       "min": 366.8,
-       "p25": 1014.51,
-       "median": 1690.85,
-       "p75": 2705.36,
+       "n": 38,
+       "min": 333.9,
+       "p25": 658.6,
+       "median": 1646.5,
+       "p75": 3128.35,
        "sample": {
         "base": "Twilight Longsword",
-        "dps": 496.2,
+        "dps": 496.5,
         "price": {
          "amount": 5.0,
          "currency": "divine"
         },
-        "price_ex": 1690.8500000000001,
+        "price_ex": 1646.5,
         "mods": [
          "Bejewelled",
          "No Physical Damage",
-         "Adds 258 to 408 Fire Damage",
-         "19% increased Attack Speed",
+         "Adds 261 to 410 Fire Damage",
+         "18% increased Attack Speed",
          "Hits with this Weapon always Ignite targets that are on Full Life",
          "Gain 12% of Damage as Extra Fire Damage per Sacrificial Flame",
          "Gain 1 Frenzy Charge every 1 second while at maximum Sacrificial Flame"
@@ -2391,23 +2398,23 @@
       },
       {
        "dps_lo": 500,
-       "n": 6,
-       "min": 4058.04,
-       "p25": 6763.4,
-       "median": 7608.83,
-       "p75": 8961.51,
+       "n": 9,
+       "min": 3951.6,
+       "p25": 5927.4,
+       "median": 6586.0,
+       "p75": 19758.0,
        "sample": {
         "base": "Twilight Longsword",
-        "dps": 507.4,
+        "dps": 504.3,
         "price": {
-         "amount": 25.0,
+         "amount": 20.0,
          "currency": "divine"
         },
-        "price_ex": 8454.25,
+        "price_ex": 6586.0,
         "mods": [
          "Bejewelled",
          "No Physical Damage",
-         "Adds 267 to 405 Fire Damage",
+         "Adds 265 to 403 Fire Damage",
          "21% increased Attack Speed",
          "Hits with this Weapon always Ignite targets that are on Full Life",
          "Gain 12% of Damage as Extra Fire Damage per Sacrificial Flame",
@@ -2417,57 +2424,58 @@
       },
       {
        "dps_lo": 525,
-       "n": 1,
-       "min": 2705.36,
-       "p25": 2705.36,
-       "median": 2705.36,
-       "p75": 2705.36,
+       "n": 2,
+       "min": 3293.0,
+       "p25": 9055.75,
+       "median": 14818.5,
+       "p75": 20581.25,
        "sample": {
-        "base": "Flamberge",
-        "dps": 545.9,
+        "base": "Ancestral Sword",
+        "dps": 528.8,
         "price": {
-         "amount": 8.0,
+         "amount": 10.0,
          "currency": "divine"
         },
-        "price_ex": 2705.36,
+        "price_ex": 3293.0,
         "mods": [
-         "Hits have 12% chance to refresh Bleeding Duration",
-         "Adds 110 to 164 Fire Damage",
-         "Adds 98 to 128 Cold Damage",
-         "+24% to Critical Damage Bonus",
-         "+26 to Dexterity",
-         "Adds 5 to 142 Lightning Damage",
-         "23% increased Attack Speed"
+         "Buried Blades are Ancestrally Boosted",
+         "Adds 84 to 120 Fire Damage",
+         "Adds 11 to 317 Lightning Damage",
+         "28% increased Attack Speed",
+         "Gain 35 Mana per enemy killed",
+         "Adds 26 to 41 Cold Damage",
+         "+3 to Level of all Attack Skills"
         ]
        }
       },
       {
-       "dps_lo": 850,
+       "dps_lo": 625,
        "n": 1,
-       "min": 2394216.14,
-       "p25": 2394216.14,
-       "median": 2394216.14,
-       "p75": 2394216.14,
+       "min": 55651.7,
+       "p25": 55651.7,
+       "median": 55651.7,
+       "p75": 55651.7,
        "sample": {
-        "base": "Lithe Blade",
-        "dps": 856.6,
+        "base": "Balanced Longsword",
+        "dps": 641.1,
         "price": {
-         "amount": 2.0,
-         "currency": "mirror"
+         "amount": 169.0,
+         "currency": "divine"
         },
-        "price_ex": 2394216.14,
+        "price_ex": 55651.700000000004,
         "mods": [
-         "+18 to Maximum Rage",
-         "Adds 257 to 417 Fire Damage",
-         "25% increased Attack Speed",
-         "+5 to Level of all Melee Skills",
-         "Adds 143 to 205 Fire Damage"
+         "Trigger Impaling Blade when you Heavy Stun an enemy",
+         "Adds 83 to 127 Fire Damage",
+         "Adds 98 to 131 Cold Damage",
+         "27% increased Attack Speed",
+         "Adds 9 to 267 Lightning Damage",
+         "+3 to Level of all Attack Skills"
         ]
        }
       }
      ]
     },
-    "collected_at": "2026-12-31T16:42Z"
+    "collected_at": "2027-01-01T00:42Z"
    }
   },
   "weapon.dagger": {
@@ -3763,5 +3771,5 @@
   }
  },
  "host": "https://www.pathofexile.com",
- "updated_at": "2026-12-31T23:42Z"
+ "updated_at": "2027-01-01T00:42Z"
 }
