@@ -2140,133 +2140,132 @@
     "collected_at": "2027-01-02T07:54Z"
    },
    "edps": {
-    "d_top": 508.1,
+    "d_top": 505.9,
     "points": [
      {
       "dps_min": null,
       "total": 100000,
       "n": 10,
-      "min": 0.86,
-      "median": 0.86,
-      "max": 0.86,
+      "min": 0.14,
+      "median": 0.74,
+      "max": 0.74,
       "unknown_currency": 0,
       "sample": {
-       "base": "Ornate Longsword",
-       "dps": 50.0,
-       "price": {
-        "amount": 1.0,
-        "currency": "regal"
-       },
-       "price_ex": 0.86,
-       "mods": [
-        "Bejewelled",
-        "Adds 32 to 48 Cold Damage",
-        "+43 to Accuracy Rating",
-        "125% increased Elemental Damage with Attacks",
-        "Leeches 7.89% of Physical Damage as Mana",
-        "15% increased Light Radius"
-       ]
-      }
-     },
-     {
-      "dps_min": 152.4,
-      "total": 100000,
-      "n": 10,
-      "min": 0.86,
-      "median": 0.86,
-      "max": 0.86,
-      "unknown_currency": 0,
-      "sample": {
-       "base": "Hungering Longsword",
-       "dps": 200.6,
-       "price": {
-        "amount": 1.0,
-        "currency": "regal"
-       },
-       "price_ex": 0.86,
-       "mods": [
-        "Leeches 14.61% of Physical Damage as Life",
-        "Adds 80 to 118 Fire Damage",
-        "Adds 1 to 122 Lightning Damage",
-        "Leeches 6.46% of Physical Damage as Life",
-        "40% increased Critical Hit Chance"
-       ]
-      }
-     },
-     {
-      "dps_min": 228.6,
-      "total": 39796,
-      "n": 10,
-      "min": 0.16,
-      "median": 0.86,
-      "max": 1.63,
-      "unknown_currency": 0,
-      "sample": {
-       "base": "Lithe Blade",
-       "dps": 235.3,
+       "base": "Twilight Longsword",
+       "dps": 0.0,
        "price": {
         "amount": 1.0,
         "currency": "transmute"
        },
-       "price_ex": 0.16,
+       "price_ex": 0.14,
        "mods": [
-        "Adds 25 to 29 Fire Damage",
-        "Adds 1 to 205 Lightning Damage",
-        "91% increased Elemental Damage with Attacks",
-        "14% increased Attack Speed",
-        "+13 to Strength",
-        "Gain 14 Mana per enemy killed"
+        "Bejewelled",
+        "+114 to Accuracy Rating"
        ]
       }
      },
      {
-      "dps_min": 304.8,
-      "total": 16745,
+      "dps_min": 151.8,
+      "total": 100000,
+      "n": 10,
+      "min": 0.18,
+      "median": 0.74,
+      "max": 0.74,
+      "unknown_currency": 0,
+      "sample": {
+       "base": "Dread Longsword",
+       "dps": 161.4,
+       "price": {
+        "amount": 1.0,
+        "currency": "aug"
+       },
+       "price_ex": 0.18,
+       "mods": [
+        "Intimidate enemies in your Presence on kill",
+        "Adds 70 to 122 Fire Damage",
+        "Adds 2 to 75 Lightning Damage",
+        "+141 to Accuracy Rating",
+        "+15% to Critical Damage Bonus",
+        "+22 to Strength",
+        "29% increased Critical Hit Chance"
+       ]
+      }
+     },
+     {
+      "dps_min": 227.6,
+      "total": 40295,
+      "n": 10,
+      "min": 0.74,
+      "median": 0.87,
+      "max": 1.71,
+      "unknown_currency": 0,
+      "sample": {
+       "base": "Khanda",
+       "dps": 259.8,
+       "price": {
+        "amount": 1.0,
+        "currency": "regal"
+       },
+       "price_ex": 0.74,
+       "mods": [
+        "Breaks 113 Armour on Hit",
+        "Adds 28 to 42 Fire Damage",
+        "Adds 40 to 51 Cold Damage",
+        "Adds 10 to 262 Lightning Damage",
+        "Gain 37 Life per enemy killed"
+       ]
+      }
+     },
+     {
+      "dps_min": 303.5,
+      "total": 16978,
       "n": 10,
       "min": 1.0,
       "median": 1.0,
       "max": 1.0,
       "unknown_currency": 0,
       "sample": {
-       "base": "Khanda",
-       "dps": 316.2,
+       "base": "Holy Longsword",
+       "dps": 334.1,
        "price": {
         "amount": 1.0,
         "currency": "exalted"
        },
        "price_ex": 1.0,
        "mods": [
-        "Breaks 103 Armour on Hit",
-        "Adds 47 to 57 Fire Damage",
-        "Adds 113 to 169 Cold Damage",
-        "Adds 5 to 136 Lightning Damage",
-        "+31 to Strength"
+        "Purifies on Killing Blow",
+        "Adds 100 to 148 Fire Damage",
+        "Adds 11 to 205 Lightning Damage",
+        "15% increased Attack Speed",
+        "Gain 22 Mana per enemy killed",
+        "Causes 43% increased Stun Buildup"
        ]
       }
      },
      {
-      "dps_min": 381.0,
-      "total": 9800,
+      "dps_min": 379.4,
+      "total": 9812,
       "n": 10,
       "min": 5.0,
-      "median": 12.5,
+      "median": 18.61,
       "max": 20.0,
       "unknown_currency": 0,
       "sample": {
-       "base": "Dread Longsword",
-       "dps": 396.0,
+       "base": "Ornate Longsword",
+       "dps": 398.1,
        "price": {
         "amount": 5.0,
         "currency": "exalted"
        },
        "price_ex": 5.0,
        "mods": [
-        "Intimidate enemies in your Presence on kill",
-        "Adds 114 to 157 Fire Damage",
-        "Adds 51 to 77 Cold Damage",
-        "Adds 1 to 128 Lightning Damage",
-        "25% increased Attack Speed",
-        "Causes 43% increased Stun Buildup"
+        "Bejewelled",
+        "Adds 11 to 24 Physical Damage",
+        "Adds 139 to 211 Fire Damage",
+        "Leeches 9.88% of Physical Damage as Life",
+        "Gain 75 Life per enemy killed",
+        "Leeches 8.32% of Physical Damage as Mana",
+        "Adds 12 to 275 Lightning Damage"
        ]
       }
      }
@@ -2279,23 +2278,23 @@
       {
        "dps_lo": 475,
        "n": 39,
-       "min": 410.08,
-       "p25": 683.38,
-       "median": 1366.76,
-       "p75": 2733.52,
+       "min": 223.32,
+       "p25": 664.16,
+       "median": 996.24,
+       "p75": 2988.72,
        "sample": {
         "base": "Twilight Longsword",
-        "dps": 494.5,
+        "dps": 493.4,
         "price": {
-         "amount": 4.0,
+         "amount": 3.0,
          "currency": "divine"
         },
-        "price_ex": 1366.76,
+        "price_ex": 996.24,
         "mods": [
          "Bejewelled",
          "No Physical Damage",
-         "Adds 245 to 410 Fire Damage",
-         "21% increased Attack Speed",
+         "Adds 237 to 408 Fire Damage",
+         "22% increased Attack Speed",
          "Hits with this Weapon always Ignite targets that are on Full Life",
          "Gain 12% of Damage as Extra Fire Damage per Sacrificial Flame",
          "Gain 1 Frenzy Charge every 1 second while at maximum Sacrificial Flame"
@@ -2305,22 +2304,22 @@
       {
        "dps_lo": 500,
        "n": 9,
-       "min": 3416.9,
-       "p25": 7858.87,
-       "median": 10250.7,
-       "p75": 18792.95,
+       "min": 3320.8,
+       "p25": 6641.6,
+       "median": 16604.0,
+       "p75": 23245.6,
        "sample": {
         "base": "Twilight Longsword",
-        "dps": 509.5,
+        "dps": 512.5,
         "price": {
-         "amount": 30.0,
+         "amount": 50.0,
          "currency": "divine"
         },
-        "price_ex": 10250.7,
+        "price_ex": 16604.0,
         "mods": [
          "Bejewelled",
          "No Physical Damage",
-         "Adds 257 to 409 Fire Damage",
+         "Adds 262 to 408 Fire Damage",
          "22% increased Attack Speed",
          "Hits with this Weapon always Ignite targets that are on Full Life",
          "Gain 12% of Damage as Extra Fire Damage per Sacrificial Flame",
@@ -2331,10 +2330,10 @@
       {
        "dps_lo": 525,
        "n": 1,
-       "min": 41002.8,
-       "p25": 41002.8,
-       "median": 41002.8,
-       "p75": 41002.8,
+       "min": 39849.6,
+       "p25": 39849.6,
+       "median": 39849.6,
+       "p75": 39849.6,
        "sample": {
         "base": "Khanda",
         "dps": 532.5,
@@ -2342,7 +2341,7 @@
          "amount": 120.0,
          "currency": "divine"
         },
-        "price_ex": 41002.8,
+        "price_ex": 39849.6,
         "mods": [
          "Breaks 130 Armour on Hit",
          "+46 to Accuracy Rating",
@@ -2357,10 +2356,10 @@
       {
        "dps_lo": 850,
        "n": 1,
-       "min": 2264934.3,
-       "p25": 2264934.3,
-       "median": 2264934.3,
-       "p75": 2264934.3,
+       "min": 2165289.08,
+       "p25": 2165289.08,
+       "median": 2165289.08,
+       "p75": 2165289.08,
        "sample": {
         "base": "Lithe Blade",
         "dps": 856.6,
@@ -2368,7 +2367,7 @@
          "amount": 2.0,
          "currency": "mirror"
         },
-        "price_ex": 2264934.3,
+        "price_ex": 2165289.08,
         "mods": [
          "+18 to Maximum Rage",
          "Adds 257 to 417 Fire Damage",
@@ -2380,7 +2379,7 @@
       }
      ]
     },
-    "collected_at": "2027-01-02T01:20Z"
+    "collected_at": "2027-01-02T08:42Z"
    }
   },
   "weapon.dagger": {
@@ -3639,5 +3638,5 @@
   }
  },
  "host": "https://www.pathofexile.com",
- "updated_at": "2027-01-02T07:54Z"
+ "updated_at": "2027-01-02T08:42Z"
 }
